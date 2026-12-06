@@ -1,0 +1,57 @@
+{
+ "version": 2,
+ "style": "food",
+ "note": "For the sweets pack. Pop hook, a leak into a drift round the chicken, a focus pull onto the rice, an arch into a tilt down to the meat; the arch end card.",
+ "scenes": [
+  {
+   "block": "hook",
+   "beats": 4,
+   "words": [
+    "صينية",
+    "الخير"
+   ],
+   "sub": "تمن ودجاج ولحم"
+  },
+  {
+   "block": "closeup",
+   "beats": 4,
+   "in": "leak",
+   "focus": "chicken",
+   "callout": true
+  },
+  {
+   "block": "spotlight",
+   "beats": 4,
+   "in": "leak",
+   "move": "focus",
+   "focus": "rice"
+  },
+  {
+   "block": "closeup",
+   "beats": 5,
+   "in": "arch",
+   "move": "tilt",
+   "focus": "meat",
+   "callout": true
+  },
+  {
+   "block": "end_card",
+   "beats": 7,
+   "summary": "تمن  •  دجاج  •  لحم",
+   "cta": "اطلب هسه"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "title",
+   "text": "غدا اليوم",
+   "scene": 1
+  },
+  {
+   "type": "watermark"
+  },
+  {
+   "type": "steam"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+  "about": "TEST INPUTS ONLY. Stage 2.5 paid test 1 (2026-10-14): 2 videos, model chosen by Hassan (H3 Max on fal, 10 s, 768P, reference mode). Prompts and {product} values written from the photos. Paths are relative to this file.",
+  "tasks": [
+    {
+      "name": "shoe",
+      "provider": "fal",
+      "model": "minimax/h3-max/reference-to-video",
+      "mode": "reference",
+      "seconds": 10,
+      "resolution": "768P",
+      "extra": { "prompt_expansion_mode": "disabled" },
+      "product": "lace-up ankle boot",
+      "promptFile": "generated-prompts/shoe.txt",
+      "photos": ["photo_2026-10-14_14-51-51.jpg", "photo_2026-10-14_14-51-55.jpg", "photo_2026-10-14_15-08-41.jpg"]
+    },
+    {
+      "name": "food",
+      "provider": "fal",
+      "model": "minimax/h3-max/reference-to-video",
+      "mode": "reference",
+      "seconds": 10,
+      "resolution": "768P",
+      "extra": { "prompt_expansion_mode": "disabled" },
+      "product": "assorted fried appetizers",
+      "promptFile": "generated-prompts/food.txt",
+      "photos": ["photo_2026-10-14_03-15-33.jpg"]
+    }
+  ]
+}

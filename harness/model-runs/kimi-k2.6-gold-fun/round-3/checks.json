@@ -1,0 +1,2217 @@
+{
+ "video": "~\\reel-harness\\model-runs\\kimi-k2.6-gold-fun\\round-3\\reel.mp4",
+ "events_json": "~\\reel-harness\\model-runs\\kimi-k2.6-gold-fun\\round-3\\events.json",
+ "mode": "events.json + frames",
+ "duration": 15.0,
+ "beats": {
+  "source": "harness list",
+  "bpm": 100.0
+ },
+ "checks": [
+  {
+   "id": "contract",
+   "title": "events.json is there and complete",
+   "status": "pass",
+   "source": "events.json",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "events_true",
+   "title": "events.json matches the text seen in the video",
+   "status": "fail",
+   "source": "events.json against frames (OCR)",
+   "note": "",
+   "findings": [
+    {
+     "check": "events_true",
+     "t": 0.73,
+     "src": "frames",
+     "fix": "The video shows text at x 604 to 829, y 1109 to 1317 (0.73 to 2.23 s) that no text entry in events.json covers. The nearest entry is «دجاج مشوي» with x 41, y 176, width 996, height 268, 1.8 to 4.2 s. Compute x, y, width and height from the picture you really draw (top-left corner = centre minus half the size, at the final scale) and list every string."
+    },
+    {
+     "check": "events_true",
+     "t": 6.23,
+     "src": "frames",
+     "fix": "The video shows text at x 528 to 1080, y 827 to 1099 (6.23 s) that no text entry in events.json covers. The nearest entry is «بالأرز» with x 80, y 434, width 359, height 232, 2.4 to 4.2 s. Compute x, y, width and height from the picture you really draw (top-left corner = centre minus half the size, at the final scale) and list every string."
+    },
+    {
+     "check": "events_true",
+     "t": 7.73,
+     "src": "frames",
+     "fix": "The video shows text at x 540 to 1080, y 835 to 1103 (7.73 s) that no text entry in events.json covers. The nearest entry is «والخير كله» with x 192, y 246, width 694, height 188, 9.6 to 12.6 s. Compute x, y, width and height from the picture you really draw (top-left corner = centre minus half the size, at the final scale) and list every string."
+    }
+   ]
+  },
+  {
+   "id": "text_in_frame",
+   "title": "text fully inside the frame",
+   "status": "fail",
+   "source": "events.json + frames (OCR)",
+   "note": "",
+   "findings": [
+    {
+     "check": "text_in_frame",
+     "t": 10.23,
+     "src": "frames",
+     "fix": "The text read as «والحي كلي \"» (at 10.23 s, still there at 11.73 s) runs into the right edge of the frame (seen at x 152 to 1080, y 171 to 431): it is cut off or has no margin. It is at least 928 px wide, too wide for the safe area: make the font smaller or break the line so it is at most 838 px wide, and its box starts at x >= 40 and ends at x <= 918 (if you position text by its centre, x = centre - width / 2)."
+    }
+   ]
+  },
+  {
+   "id": "text_safe",
+   "title": "text inside the top 80% and left 85%",
+   "status": "fail",
+   "source": "events.json + frames (OCR)",
+   "note": "",
+   "findings": [
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «دجاج مشوي» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1037 is in the right 15% (x above 918). Make it narrower (it is 996 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 6.23,
+     "src": "frames",
+     "fix": "The text read as «لا ل ي» (6.23 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Shift it left by 162 px or more."
+    },
+    {
+     "check": "text_safe",
+     "t": 7.73,
+     "src": "frames",
+     "fix": "The text read as «لا ل عي» (7.73 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Shift it left by 162 px or more."
+    }
+   ]
+  },
+  {
+   "id": "text_off_dish",
+   "title": "text not over the dish's central area",
+   "status": "fail",
+   "source": "events.json boxes, dish from frames + frames (OCR)",
+   "note": "",
+   "findings": [
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «مطعم الواحة» (at 13.73 s) lies over the middle of the dish: its box x 245 to 834, y 211 to 507 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 336, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 13.73,
+     "src": "events.json + frames",
+     "fix": "The text «تابعونا» (at 13.73 s) lies over the middle of the dish: its box x 318 to 762, y 523 to 756 reaches into the dish's central area (centre 854, 578; 226 x 578 px). Move the text up so its bottom is at y <= 273, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 0.73,
+     "src": "frames",
+     "fix": "The text read as «، فر» (at 0.73 s) lies over the middle of the dish: its box x 604 to 829, y 1109 to 1317 reaches into the dish's central area (centre 538, 978; 410 x 398 px). Move the text up so its bottom is at y <= 759, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 6.23,
+     "src": "frames",
+     "fix": "The text read as «لا ل ي» (at 6.23 s) lies over the middle of the dish: its box x 528 to 1080, y 827 to 1099 reaches into the dish's central area (centre 548, 940; 532 x 524 px). Move the text up so its bottom is at y <= 658, or lower or shrink the dish while the text is on screen."
+    },
+    {
+     "check": "text_off_dish",
+     "t": 7.73,
+     "src": "frames",
+     "fix": "The text read as «لا ل عي» (at 7.73 s) lies over the middle of the dish: its box x 540 to 1080, y 835 to 1103 reaches into the dish's central area (centre 554, 946; 526 x 522 px). Move the text up so its bottom is at y <= 665, or lower or shrink the dish while the text is on screen."
+    }
+   ]
+  },
+  {
+   "id": "on_beat",
+   "title": "every event within 0.05 s of a beat",
+   "status": "fail",
+   "source": "events.json against the beat list + audio against the beat list",
+   "note": "83% of the listed beats carry an audible hit.",
+   "findings": [
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text change (مطعم الواحة) is at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text change (تابعونا) is at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    },
+    {
+     "check": "on_beat",
+     "t": 13.5,
+     "src": "events.json",
+     "fix": "The text «تابعونا» starts at 13.5 s, 0.30 s off the beat. Move it to 13.2 or 13.8 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    }
+   ]
+  },
+  {
+   "id": "hard_cuts",
+   "title": "hard cuts only into the end card",
+   "status": "fail",
+   "source": "frames + events.json",
+   "note": "",
+   "findings": [
+    {
+     "check": "hard_cuts",
+     "t": 4.2,
+     "src": "frames",
+     "fix": "Hard cut at 4.2 s (the whole picture changes inside one frame). A hard cut is allowed only into the end card (12.6 s). Keep the tray drawn through the change and hand over around it: move the background, the light or the camera over 0.3 to 0.6 s instead of swapping the whole picture between two frames."
+    },
+    {
+     "check": "hard_cuts",
+     "t": 8.4,
+     "src": "frames",
+     "fix": "Hard cut at 8.4 s (the whole picture changes inside one frame). A hard cut is allowed only into the end card (12.6 s). Keep the tray drawn through the change and hand over around it: move the background, the light or the camera over 0.3 to 0.6 s instead of swapping the whole picture between two frames."
+    },
+    {
+     "check": "hard_cuts",
+     "t": 13.53,
+     "src": "frames",
+     "fix": "Hard cut at 13.53 s (the whole picture changes inside one frame). A hard cut is allowed only into the end card (12.6 s). Keep the tray drawn through the change and hand over around it: move the background, the light or the camera over 0.3 to 0.6 s instead of swapping the whole picture between two frames."
+    }
+   ]
+  },
+  {
+   "id": "shot_length",
+   "title": "shots last 4 to 6 s",
+   "status": "pass",
+   "source": "events.json",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "change_every_2s",
+   "title": "a visible change at least every 2 s",
+   "status": "fail",
+   "source": "video_measure.py + events.json",
+   "note": "",
+   "findings": [
+    {
+     "check": "change_every_2s",
+     "t": 4.8,
+     "src": "events.json",
+     "fix": "Nothing new starts between 4.8 and 8.4 s (3.6 s). Something new must start at least every 2 s: add one change (light, background, camera or a text item) on the beat at 6.6 s and list it in events.json."
+    },
+    {
+     "check": "change_every_2s",
+     "t": 9.6,
+     "src": "events.json",
+     "fix": "Nothing new starts between 9.6 and 12.6 s (3.0 s). Something new must start at least every 2 s: add one change (light, background, camera or a text item) on the beat at 10.8 s and list it in events.json."
+    }
+   ]
+  },
+  {
+   "id": "audio_peak",
+   "title": "audio peak under -1 dBFS",
+   "status": "pass",
+   "source": "decoded audio",
+   "note": "peak -3.8 dBFS.",
+   "findings": []
+  }
+ ],
+ "failed": [
+  "events_true",
+  "text_in_frame",
+  "text_safe",
+  "text_off_dish",
+  "on_beat",
+  "hard_cuts",
+  "change_every_2s"
+ ],
+ "not_checked": [],
+ "passed_checks": [
+  "contract",
+  "shot_length",
+  "audio_peak"
+ ],
+ "n_findings": 335,
+ "ok": false,
+ "text_seen": [
+  {
+   "words": "، فر",
+   "box": [
+    604,
+    1109,
+    829,
+    1317
+   ],
+   "t0": 0.73,
+   "t1": 2.23
+  },
+  {
+   "words": "دجاج مشوي",
+   "box": [
+    44,
+    180,
+    1036,
+    516
+   ],
+   "t0": 2.23,
+   "t1": 3.73
+  },
+  {
+   "words": "لا ل ي",
+   "box": [
+    528,
+    827,
+    1080,
+    1099
+   ],
+   "t0": 6.23,
+   "t1": 6.23
+  },
+  {
+   "words": "لا ل عي",
+   "box": [
+    540,
+    835,
+    1080,
+    1103
+   ],
+   "t0": 7.73,
+   "t1": 7.73
+  },
+  {
+   "words": "والحي كلي \"",
+   "box": [
+    156,
+    186,
+    888,
+    431
+   ],
+   "t0": 9.73,
+   "t1": 12.23
+  },
+  {
+   "words": "تا بعو",
+   "box": [
+    552,
+    658,
+    674,
+    803
+   ],
+   "t0": 12.73,
+   "t1": 14.73
+  },
+  {
+   "words": "مطعى الفر",
+   "box": [
+    252,
+    215,
+    831,
+    482
+   ],
+   "t0": 13.23,
+   "t1": 14.73
+  },
+  {
+   "words": "تا بعونا",
+   "box": [
+    260,
+    556,
+    820,
+    732
+   ],
+   "t0": 14.23,
+   "t1": 14.73
+  }
+ ],
+ "ocr": true
+}

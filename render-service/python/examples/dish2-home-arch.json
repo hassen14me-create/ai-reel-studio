@@ -1,0 +1,64 @@
+{
+ "version": 2,
+ "style": "food",
+ "note": "For the home pack. Calligraphy hook, a tilt down onto the tray, a spotlight through an arch, the list of what is on it; the arch end card.",
+ "scenes": [
+  {
+   "block": "hook",
+   "beats": 6,
+   "style": "calligraphy",
+   "words": [
+    "غدا",
+    "اليوم؟"
+   ],
+   "sub": "تمن ودجاج ولحم"
+  },
+  {
+   "block": "overview",
+   "beats": 8,
+   "in": "dip",
+   "move": "tilt",
+   "callouts": [
+    "chicken",
+    "meat",
+    "rice"
+   ]
+  },
+  {
+   "block": "spotlight",
+   "beats": 6,
+   "in": "arch",
+   "focus": "chicken"
+  },
+  {
+   "block": "list",
+   "beats": 8,
+   "in": "dip",
+   "title": "بالصينية",
+   "lines": [
+    "تمن بالشعرية",
+    "دجاج محمّر",
+    "لحم",
+    "زبيب"
+   ]
+  },
+  {
+   "block": "end_card",
+   "beats": 9,
+   "summary": "تمن  •  دجاج  •  لحم",
+   "cta": "اطلب هسه"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "title",
+   "text": "صينية الخير"
+  },
+  {
+   "type": "watermark"
+  },
+  {
+   "type": "steam"
+  }
+ ]
+}

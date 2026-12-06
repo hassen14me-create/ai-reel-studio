@@ -1,0 +1,19 @@
+round-1/reel.mp4: events.json + frames; beats: harness list (100.0 BPM); 5 checks FAIL
+ ok   contract         events.json is there and complete  [events.json]
+ FAIL events_true      events.json matches the text seen in the video  [events.json against frames (OCR)]
+        - The video shows text at x 31 to 1003, y 378 to 506 (9.23 s) that no text entry in events.json covers. The nearest entry is «مطعم الواحة» with x 260, y 219, width 559, height 282, 12.9 to 15 s. Compute x, y, width and height from the picture you really draw (top-left corner = centre minus half the size, at the final scale) and list every string.
+        - The video shows text at x 238 to 842, y 303 to 401 (9.23 to 12.23 s) that no text entry in events.json covers. The nearest entry is «مطعم الواحة» with x 260, y 219, width 559, height 282, 12.9 to 15 s. Compute x, y, width and height from the picture you really draw (top-left corner = centre minus half the size, at the final scale) and list every string.
+ ok   text_in_frame    text fully inside the frame  [events.json + frames (OCR)]
+ FAIL text_safe        text inside the top 80% and left 85%  [events.json + frames (OCR)]
+        - The text read as «بالأ» (9.23 s) sits in a phone-UI zone: its right end x = 1003 is in the right 15% (x above 918). Make it narrower (it is 972 px wide; at most 838 px fits between x = 40 and x = 918).
+ ok   text_off_dish    text not over the dish's central area  [events.json boxes, dish from frames + frames (OCR)]
+ FAIL on_beat          every event within 0.05 s of a beat  [events.json against the beat list + audio against the beat list]  79% of the listed beats carry an audible hit.
+        - The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...).
+ FAIL hard_cuts        hard cuts only into the end card  [frames + events.json]
+        - Hard cut at 4.2 s (the whole picture changes inside one frame). A hard cut is allowed only into the end card (12.6 s). Keep the tray drawn through the change and hand over around it: move the background, the light or the camera over 0.3 to 0.6 s instead of swapping the whole picture between two frames.
+        - Hard cut at 8.4 s (the whole picture changes inside one frame). A hard cut is allowed only into the end card (12.6 s). Keep the tray drawn through the change and hand over around it: move the background, the light or the camera over 0.3 to 0.6 s instead of swapping the whole picture between two frames.
+ ok   shot_length      shots last 4 to 6 s  [events.json]
+ FAIL change_every_2s  a visible change at least every 2 s  [video_measure.py + events.json]
+        - Nothing new starts between 4.2 and 8.4 s (4.2 s). Something new must start at least every 2 s: add one change (light, background, camera or a text item) on the beat at 6.6 s and list it in events.json.
+        - Nothing new starts between 8.4 and 12.6 s (4.2 s). Something new must start at least every 2 s: add one change (light, background, camera or a text item) on the beat at 10.2 s and list it in events.json.
+ ok   audio_peak       audio peak under -1 dBFS  [decoded audio]  peak -2.5 dBFS.

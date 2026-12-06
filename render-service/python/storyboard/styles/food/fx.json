@@ -1,0 +1,68 @@
+{
+  "about": "Shot effects of storyboard version 8 (storyboard/fx.py). Every number the engine uses for them is here; nothing is drawn unless a shot asks for it (scene.fx), so versions 1-7 never read this file. 'events' are the things that START inside a shot: the engine keeps them on the pack's beat, one at a time, and drops any that break the rule (timeline.tl['fx']['dropped'] says which and why). 'grade' presets are applied to light and contrast only: the dish keeps its own hue (tone curve, never a tint) whenever the shot has a cut-out; without one a mild food-safe grade is used.",
+  "events": {
+    "types": ["move", "callout", "phrase", "ingredient", "sweep", "focus", "grade", "bg", "layers", "turn"],
+    "len": {"move": 0.9, "callout": 0.5, "phrase": 0.7, "ingredient": 0.5, "sweep": 1.0, "focus": 0.8, "grade": 0.9, "bg": 0.9, "layers": 0.9, "turn": 3.0},
+    "needs_matte": ["focus", "bg", "layers", "turn"],
+    "gap_s": 1.0,
+    "tail_s": 0.3,
+    "head_s": 0.5
+  },
+  "flow": {"len": 0.9},
+  "grade": {
+    "about": "tone: gamma (>1 deepens the shadows), contrast (an S curve around the middle), lift (black point). warm: red/blue channel gamma split (+ warms, - cools) and saturation, applied to the BACKDROP and, with no cut-out, to the whole frame in the 'safe' strength.",
+    "presets": {
+      "warm":  {"gamma": 1.07, "contrast": 0.10, "lift": 0.012, "warm": 0.060, "sat": 1.07, "vignette": 0.30},
+      "rich":  {"gamma": 1.12, "contrast": 0.16, "lift": 0.018, "warm": 0.085, "sat": 1.12, "vignette": 0.36},
+      "plain": {"gamma": 1.00, "contrast": 0.00, "lift": 0.000, "warm": 0.000, "sat": 1.00, "vignette": 0.0}
+    },
+    "safe_scale": {"warm": 0.5, "sat": 0.45},
+    "dish_keeps": ["gamma", "contrast", "lift"]
+  },
+  "vignette": {"soft": 0.24, "from": 0.5},
+  "backdrop": {
+    "about": "photo: the shot's own photo (the cut-out is not needed). blur: that photo blurred (the dish stays sharp on top). scene:<source>: another photo of the order, blurred. motion:<id>: drawn by code every frame. sigma is in 1080-wide screen pixels.",
+    "sigma": {"photo": 0, "soft": 9, "blur": 24, "scene": 20},
+    "dim": {"blur": 0.80, "scene": 0.80},
+    "scene_parallax": 0.55,
+    "scene_scale": 1.14,
+    "shadow": {"blur": 0.012, "dy": 0.018, "alpha": 0.5},
+    "wipe_soft": 0.22
+  },
+  "motion": {
+    "about": "Animated backgrounds drawn by code: a slowly drifting gradient, soft light rays and floating bokeh, all from the pack's palette. 'glows' orbit slowly (orbit: how far, in screen widths; period: seconds per turn). 'rays' fan out from 'at' (screen fractions) and sweep slowly. 'bokeh' discs float up and twinkle.",
+    "presets": {
+      "ember_haze": {
+        "top": "deep", "bottom": "tint+shade:0.35", "drift": 0.06, "period": 14,
+        "glows": [{"c": "gold@0.34", "r": 0.85, "at": [0.30, 0.62], "orbit": [0.16, 0.08], "period": 17, "phase": 0.0},
+                  {"c": "leak@0.24", "r": 0.7, "at": [0.74, 0.34], "orbit": [0.12, 0.10], "period": 21, "phase": 2.1}],
+        "rays": {"n": 5, "c": "sheen@0.10", "at": [0.5, -0.12], "sweep_deg": 9, "period": 13, "width": 0.07, "len": 1.5},
+        "bokeh": {"n": 16, "c": ["gold@0.5", "cream@0.34"], "size": [16, 52], "rise": 0.010, "twinkle": 0.35}
+      },
+      "golden_rays": {
+        "top": "tint+deep:0.4", "bottom": "deep", "drift": 0.05, "period": 16,
+        "glows": [{"c": "gold@0.30", "r": 0.9, "at": [0.52, 0.30], "orbit": [0.10, 0.06], "period": 19, "phase": 1.0}],
+        "rays": {"n": 7, "c": "sheen@0.15", "at": [0.5, -0.18], "sweep_deg": 12, "period": 11, "width": 0.06, "len": 1.7},
+        "bokeh": {"n": 9, "c": ["cream@0.30", "gold@0.40"], "size": [20, 60], "rise": 0.008, "twinkle": 0.3}
+      },
+      "bokeh_dusk": {
+        "top": "shade", "bottom": "tint+deep:0.5", "drift": 0.07, "period": 12,
+        "glows": [{"c": "particle@0.26", "r": 0.8, "at": [0.28, 0.70], "orbit": [0.18, 0.06], "period": 15, "phase": 0.5},
+                  {"c": "gold@0.20", "r": 0.7, "at": [0.78, 0.50], "orbit": [0.14, 0.09], "period": 20, "phase": 3.0}],
+        "rays": null,
+        "bokeh": {"n": 26, "c": ["gold@0.46", "cream@0.30", "particle@0.4"], "size": [14, 64], "rise": 0.013, "twinkle": 0.4}
+      }
+    }
+  },
+  "sweep": {"color": "sheen", "alpha": 0.34, "width": 0.20, "tilt_deg": -16, "frame_alpha": 0.06, "from": -0.35, "to": 1.35},
+  "phrase": {"blur": 16, "scale_from": 0.86, "overshoot": 2.0, "reveal_frac": 0.7, "rise": 26, "hold_s": 1.5},
+  "ingredient": {"hold_s": 1.4, "offsets": [[-160, -110], [160, -110], [-160, 110], [160, 110], [-230, 0], [230, 0], [0, -190], [0, 190], [-260, -170], [260, -170], [-260, 170], [260, 170]]},
+  "bg_change": {"fade": 0.9, "wipe": 1.0},
+  "depth": {
+    "about": "The 3D camera moves (storyboard/depth.py): 'layers' (the cut-out dish and the table behind it are two layers; the table follows the camera `lag` of the way behind the dish) and 'turn' (a top-down dish turns in the table plane, under max_deg, over the photo's own table, which stays: the turn keeps the dish inside its silhouette, so it needs no fill and works on any table). All lengths are in 1080-wide screen pixels. The dish's silhouette is the smallest ellipse around the cut-out's mask plus `pad`; the table's hole is that ellipse plus `hole_extra`, filled from the table around it. 'gate': layers only where the table is plain (texture = the spread of its fine detail, in a band outside the hole) and the fill leaves no pale ring (its colour against the real table beside it); turn only where the plate is nearly round (short axis over long axis at least min_aspect, 0.95: measured 0.99 top-down, 0.96 and 0.93 on two slightly angled views).",
+    "plate": {"pad": 12, "hole_extra": 26, "hole_feather": 5, "analysis_w": 540, "fill_w": 270, "shadow": {"dx": 0, "dy": 8, "blur": 9, "alpha": 0.30}},
+    "layers": {"len": 0.9, "lag": 0.35},
+    "turn": {"len": 3.0, "deg": 34, "max_deg": 40, "min_aspect": 0.95},
+    "gate": {"texture_sigma": 8, "band": [10, 120], "near": 30, "sectors": 12, "max_texture": 3.3, "max_pale": 7.0, "max_colour_gap": 8.0}
+  }
+}

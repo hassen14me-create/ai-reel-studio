@@ -1,0 +1,17 @@
+{
+  "about": "TEST INPUTS ONLY. Stage 2.5 test 2 (2026-10-16): 1 video, H3 Max on fal, 8 s, 768P, 9:16. Prompt written with the video-prompting skill (styles restaurant-food + real-shop, reference mode). Paths are relative to this file.",
+  "tasks": [
+    {
+      "name": "food",
+      "provider": "fal",
+      "model": "minimax/h3-max/reference-to-video",
+      "mode": "reference",
+      "seconds": 8,
+      "resolution": "768P",
+      "extra": { "prompt_expansion_mode": "disabled" },
+      "product": "platter of assorted fried appetizers",
+      "promptFile": "generated-prompts/food-test2.txt",
+      "photos": ["photo_2026-10-14_03-15-33.jpg"]
+    }
+  ]
+}

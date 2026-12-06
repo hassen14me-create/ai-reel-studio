@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "style": "food",
+  "note": "Short and fast: a kinetic hook, a three-step punch-in on the chicken, a spotlight on the rice, the overview with bars, then the end card.",
+  "scenes": [
+    { "block": "hook", "beats": 6, "style": "kinetic", "words": ["جوعان؟", "تعال"], "sub": "تمن ودجاج ولحم" },
+    { "block": "punch", "beats": 5, "focus": "chicken", "steps": 3 },
+    { "block": "spotlight", "beats": 6, "focus": "rice" },
+    { "block": "overview", "beats": 8, "callouts": ["chicken", "meat", "rice"] },
+    { "block": "end_card", "beats": 10, "summary": "تمن  •  دجاج  •  لحم", "cta": "اطلب هسه" }
+  ],
+  "overlays": [{ "type": "title", "text": "صينية الخير" }, { "type": "watermark" }, { "type": "steam" }]
+}

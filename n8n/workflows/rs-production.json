@@ -1,0 +1,1069 @@
+{
+  "id": "CDGXg7CshShqIZHd",
+  "name": "RS Production",
+  "nodes": [
+    {
+      "id": "21c7a32c-fc2d-0446-9b3c-d4eb30d9e78e",
+      "name": "In",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "882ef56e-4f78-6121-bd72-24fe5fe5e304",
+      "name": "Ctx",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO exec_context (execution_id, workflow, shop_id, order_id) VALUES ($1, $2, $3::uuid, $4::uuid)\nON CONFLICT (execution_id) DO UPDATE SET shop_id = COALESCE(EXCLUDED.shop_id, exec_context.shop_id), order_id = COALESCE(EXCLUDED.order_id, exec_context.order_id)",
+        "options": {
+          "queryReplacement": "={{ [$execution.id, $workflow.name, $json.shop_id, $json.order_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "660fd1b4-b872-3cda-1862-8e38ba22f8e7",
+      "name": "Start",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE orders SET status = 'rendering', updated_at = now() WHERE id = $1::uuid AND status = 'approved'\nRETURNING id, shop_id, card_strings, card_images, card_version, (SELECT pack FROM shops WHERE id = orders.shop_id) AS pack, (SELECT language FROM shops WHERE id = orders.shop_id) AS language,\n  (SELECT count(*) FROM orders o2 WHERE o2.shop_id = orders.shop_id AND o2.id <> orders.id AND o2.status IN ('rendering', 'sent', 'delivered'))::int AS variety,\n  (SELECT p.check_results->'vision'->>'category' FROM photos p WHERE p.order_id = orders.id AND p.kind = 'original' AND p.check_results->'vision'->>'category' IS NOT NULL ORDER BY p.created_at LIMIT 1) AS vision_pack",
+        "options": {
+          "queryReplacement": "={{ [$('In').first().json.order_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "a0275c41-c8bf-b0f4-3539-7358b82baf84",
+      "name": "Started",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "f7dac288-20e4-a9a1-3658-41ccff5d85da",
+              "leftValue": "={{ !!($json.id) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "fd9bfd00-dd77-0f48-65c6-20583a2aa195",
+      "name": "First Try",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { attempt: 1, avoid_hook: null, started_at: Date.now() } }];\n"
+      }
+    },
+    {
+      "id": "d3876739-5423-8538-e69e-a61096dff94b",
+      "name": "Render Body",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// What was approved: the card's images and the shop's own words and facts (the render service's director writes the rest of the on-screen text itself). The pack is always named, so the render service never has to guess it from the made images\n// (it looks at each picture on its own, and three views of one dish can come out as two different styles: the live refusal \"mixed_categories\").\n// The shop's own choice wins; else the style the vision step saw in the shop's original photo; else home. The director fills in the rest.\nconst PACKS = ['home', 'grill', 'sweets'];\nconst o = $('Start').first().json;\nconst t = $input.first().json;\nconst photos = (o.card_images || []).map((i) => i.path);\nconst choices = { look: 'photo' };      // (no kind: the director's own is dish_hero for one picture and menu_reel for several, and a named kind made it try that kind's hook first, which the engine refuses for some words)\nchoices.pack = [o.pack, o.vision_pack].find((p) => PACKS.includes(p)) || 'home';\nchoices.variety = Number(o.variety) || 0;                                          // how many videos this shop has had: the director's variety (its hook style, moves, spots)\nchoices.language = o.language === 'en' ? 'en' : 'ar';                              // the language the AI writes the on-screen text in\nif (t.avoid_hook) choices.hook = ['pop', 'kinetic', 'calligraphy', 'stamp'].find((h) => h !== t.avoid_hook);\nreturn [{ json: { attempt: t.attempt, started_at: t.started_at, body: { copy: o.card_strings, photos, choices, use_llm: true } } }];\n"
+      }
+    },
+    {
+      "id": "2aef61e6-e5f5-9797-4911-1fbaa44b4dee",
+      "name": "Render",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        1560,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/render",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "2InXJhZSWEYcaIlQ",
+          "name": "RS Render"
+        }
+      }
+    },
+    {
+      "id": "80e867ab-1ccb-54e2-acab-be9a9ddf65cb",
+      "name": "Save Job",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        1820,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH o AS (UPDATE orders SET render_job_id = $1, render_attempts = $3::int, updated_at = now() WHERE id = $2::uuid RETURNING card_version)\nINSERT INTO videos (order_id, status, render_id, card_version, attempt) SELECT $2::uuid, 'rendering', $1, card_version, $3::int FROM o RETURNING id",
+        "options": {
+          "queryReplacement": "={{ [$json.id, $('Start').first().json.id, $('Render Body').last().json.attempt] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "c1e83a6b-a9fa-cf40-fa19-5047fd08202c",
+      "name": "Wait",
+      "webhookId": "8d891a57-ef2c-83b6-546c-0dbf1136aea9",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2080,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 20,
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "1c442e34-4477-4eb2-f1f1-e50db8ae754b",
+      "name": "Poll",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        2340,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "=http://127.0.0.1:8765/render/{{ $('Render').last().json.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "2InXJhZSWEYcaIlQ",
+          "name": "RS Render"
+        }
+      }
+    },
+    {
+      "id": "fe94ebbb-09f8-c257-1ccf-3b190ee28b3f",
+      "name": "Poll Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2600,
+        0
+      ],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "renameOutput": true,
+              "outputKey": "done",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "a682bf20-1fe7-b2ea-21eb-11fb7104636a",
+                    "leftValue": "={{ $json.status }}",
+                    "rightValue": "done",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "refused",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "988dc33d-379a-3c4e-dff9-ed55286f80ab",
+                    "leftValue": "={{ $json.status }}",
+                    "rightValue": "refused",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "failed",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "3257f821-dc9f-5ccb-e37e-3e03ee914dc4",
+                    "leftValue": "={{ $json.status }}",
+                    "rightValue": "failed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      }
+    },
+    {
+      "id": "c081f890-f43c-c261-7a84-49addbadb7a8",
+      "name": "Frame List",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "const frames = $('Poll').last().json.key_frames || [];\nreturn frames.length ? frames.map((p) => ({ json: { path: String(p).replace(/\\\\/g, '/') } })) : [{ json: { none: true } }];\n"
+      }
+    },
+    {
+      "id": "1c9c28ec-cbb0-f49d-cc4c-309238f384c9",
+      "name": "Has Frames",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3120,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "cc3f75c5-ceb1-eb5c-a4e0-acc3b8d2dea2",
+              "leftValue": "={{ !!(!$json.none) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "49a7511f-282a-253b-7acd-d3c30fb2476f",
+      "name": "Read Frames",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        3380,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "={{ $json.path }}",
+        "options": {
+          "dataPropertyName": "data"
+        }
+      }
+    },
+    {
+      "id": "9cd5ff17-5e40-73f2-8129-998d615346ba",
+      "name": "Frames To Base64",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        3640,
+        0
+      ],
+      "parameters": {
+        "operation": "binaryToPropery",
+        "binaryPropertyName": "data",
+        "destinationKey": "b64",
+        "options": {}
+      }
+    },
+    {
+      "id": "7bef4f6e-c1b0-cfb3-b3e7-4e6226568b5f",
+      "name": "Review Body",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3900,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// The reviewer's questions about the key frames. The vision model takes at most 3 pictures a call (a call with 4 got HTTP 400 \"Too many images provided. This model\n// supports up to 3 images\"), so the frames go in groups of two: one request per group, and Verdict puts the answers together.\nconst QUESTIONS = 'Check only three things. 1) Text: is every piece of on-screen text readable, not cut off and not covered? 2) Framing: is anything important (the dish, the text) cut off by the frame? 3) Food: does the food look natural, not melted, warped or distorted? Answer with JSON only: {\"pass\": true or false, \"problems\": [\"short reason\", ...]}. Pass unless there is a clear problem.';\nconst frames = $input.all().map((i) => `data:image/jpeg;base64,${i.json.b64}`);\nconst PER_CALL = 2;\nconst groups = [];\nfor (let i = 0; i < frames.length; i += PER_CALL) groups.push(frames.slice(i, i + PER_CALL));\nreturn groups.map((group, g) => {\n  const from = g * PER_CALL + 1;\n  const intro = `These are ${group.length === 1 ? 'frame' : 'frames'} ${group.length === 1 ? from : `${from} to ${from + group.length - 1}`} of ${frames.length}, in order, from a vertical promo video for a food shop.`;\n  return { json: { body: {\n    model: 'qwen/qwen3.8-27b', temperature: 0, max_tokens: 400, reasoning_effort: 'none', response_format: { type: 'json_object' },\n    messages: [{ role: 'user', content: [{ type: 'text', text: `${intro} ${QUESTIONS}` }, ...group.map((url) => ({ type: 'image_url', image_url: { url } }))] }],\n  } } };\n});\n"
+      }
+    },
+    {
+      "id": "5e564e9d-3d4a-7473-b524-b808faad7270",
+      "name": "Reviewer",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        4160,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "groqApi",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "credentials": {
+        "groqApi": {
+          "id": "Qt03ikxqSXzSxzw2",
+          "name": "RS Groq"
+        }
+      }
+    },
+    {
+      "id": "f8513af0-b9aa-eb2a-9211-9d5dd1cad92a",
+      "name": "Verdict",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3380,
+        170
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// pass null: the reviewer could not say (no frames, or every call failed). That never holds a video back. A call that failed counts neither way; a group of frames\n// that says false fails the video, with the problems of all the groups.\nlet pass = null;\nlet problems = [];\nif (!$('Frame List').last().json.none && $('Reviewer').isExecuted) {\n  const answers = [];\n  for (const item of $('Reviewer').all()) {\n    try {\n      const r = JSON.parse(item.json.choices[0].message.content);\n      if (typeof r.pass === 'boolean') answers.push(r);\n    } catch (e) { /* this call gave no verdict */ }\n  }\n  if (answers.length) {\n    pass = answers.every((a) => a.pass);\n    problems = answers.flatMap((a) => (Array.isArray(a.problems) ? a.problems.map(String) : []));\n  }\n}\nconst attempt = $('Render Body').last().json.attempt;\nconst poll = $('Poll').last().json;\n// The workflow has 20 minutes and a render of this dish took 10 (4 of them the director's plan): a second render only starts when the first one was quick enough\n// for two to fit, else the video goes out as it is and the review is logged, as for a failed second review.\nconst RETRY_ONLY_IF_FIRST_TOOK_UNDER_MS = 8 * 60 * 1000;\nconst elapsed = Date.now() - $('Render Body').last().json.started_at;\nreturn [{ json: { pass, problems, attempt, elapsed_s: Math.round(elapsed / 1000), render_id: poll.id, video: poll.video, warnings: poll.warnings || [], hook: poll.plan?.choices?.used?.hook ?? null,\n  retry: pass === false && attempt < 2 && elapsed < RETRY_ONLY_IF_FIRST_TOOK_UNDER_MS } }];\n"
+      }
+    },
+    {
+      "id": "363cd8ed-9d36-ae68-0bd6-3d78c6007768",
+      "name": "Save Review",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        3640,
+        170
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE videos SET review = $2::jsonb, warnings = $3::jsonb, file_path = $4, status = 'rendered' WHERE render_id = $1",
+        "options": {
+          "queryReplacement": "={{ [$json.render_id, JSON.stringify($json), JSON.stringify($json.warnings), $json.video ?? null] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "09fd240f-f457-10b9-d25d-f54a9424310e",
+      "name": "Try Again",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3900,
+        170
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "fc82a6c8-d6e6-90db-49db-447e6ed83c4a",
+              "leftValue": "={{ !!($('Verdict').last().json.retry) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "551e46e0-0495-6eea-9d69-0db23f1b92e2",
+      "name": "Second Try",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4160,
+        170
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { attempt: 2, avoid_hook: $('Verdict').last().json.hook, started_at: $('First Try').first().json.started_at } }];\n"
+      }
+    },
+    {
+      "id": "a300e743-cb4b-f4e1-c0e0-1b341d5dc95d",
+      "name": "Review Failed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        4160,
+        340
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "5482b214-e49c-610f-21f8-520dbeb244c4",
+              "leftValue": "={{ !!($('Verdict').last().json.pass === false) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "41a4bee0-9ec0-3853-83bb-9eece4377ac5",
+      "name": "Log Review",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        4420,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO error_log (workflow, execution_id, shop_id, order_id, level, message) VALUES ($1, $2, $3::uuid, $4::uuid, 'review', $5)",
+        "options": {
+          "queryReplacement": "={{ [$workflow.name, $execution.id, $('Start').first().json.shop_id, $('Start').first().json.id, 'sent after a failed second review: ' + $('Verdict').last().json.problems.join('; ')] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "541b0279-452c-5562-a45d-f2a38e927a2e",
+      "name": "Video Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4420,
+        170
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// What the code itself says to a shop (the agent writes everything else). Keys are the shop's language: ar-iq Iraqi, ar other Arabic, en English.\nconst STRINGS = {\n  'ar-iq': {\n    card: 'هذي الصور. أسوي الفيديو؟', make_it: 'سويه', change: 'أغير شي', approve: 'تمام، عجبني',\n    making: 'تمام، دا أسوي الفيديو هسه. من يخلص أدزه إلك هنا.', busy: 'الفيديو دا ينسوى هسه، من يخلص أدزه إلك هنا.',\n    video_ready: 'خلص الفيديو. شوفه وكلي شرايك.', delivered: 'عاشت إيدك، وصل الفيديو. أي وقت تريد غيره دز الصور.',\n    error: 'صار عندنا خلل بسيط ودا نصلحه هسه. راح أرجعلك من يخلص.',\n    blocked: 'هذا البوت مو متاح لحسابك هسه. تواصل ويانا حتى نفعّله إلك.',\n  },\n  ar: {\n    card: 'هذه الصور. هل أبدأ بتجهيز الفيديو؟', make_it: 'ابدأ', change: 'تغيير شيء', approve: 'موافق',\n    making: 'تمام، جارٍ تجهيز الفيديو الآن. سأرسله إليك هنا فور انتهائه.', busy: 'الفيديو قيد التجهيز الآن، وسأرسله إليك هنا فور انتهائه.',\n    video_ready: 'الفيديو جاهز. شاهده وأخبرني برأيك.', delivered: 'تم، شكرًا لك. أرسل الصور متى أردت فيديو جديدًا.',\n    error: 'حدث خلل بسيط ونعمل على إصلاحه الآن. سأعود إليك فور انتهائه.',\n    blocked: 'هذا البوت غير متاح لحسابك حاليًا. تواصل معنا ليتم تفعيله لك.',\n  },\n  en: {\n    card: 'Here are the images. Shall I make the video?', make_it: 'Make it', change: 'Change something', approve: 'Approve',\n    making: 'Great, I am making the video now. I will send it here when it is ready.', busy: 'The video is being made now. I will send it here when it is ready.',\n    video_ready: 'Your video is ready. Have a look and tell me what you think.', delivered: 'Done, thank you. Send photos any time you want a new one.',\n    error: 'We hit a small problem and are fixing it now. I will get back to you soon.',\n    blocked: 'This bot is not available for your account yet. Please get in touch with us to have it switched on.',\n  },\n};\nconst say = (language, key) => (STRINGS[language] || STRINGS['ar-iq'])[key];\nconst o = $('Start').first().json;\nconst v = $('Verdict').last().json;\nreturn [{ json: {\n  shop_id: o.shop_id, order_id: o.id, text: say(o.language, 'video_ready'), video_path: v.video,\n  buttons: [{ label: say(o.language, 'approve'), action: 'video_approve', order_id: o.id }, { label: say(o.language, 'change'), action: 'video_change', order_id: o.id }],\n} }];\n"
+      }
+    },
+    {
+      "id": "f15aa86a-b669-80a9-58fe-c0390f4e120f",
+      "name": "Send Video",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        4680,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "07YIWKbu17Q7YzS1",
+          "cachedResultName": "RS Send"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "55aa6734-fe7b-d281-dc49-f6dbb73d076e",
+      "name": "Mark Sent",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        4940,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH v AS (UPDATE videos SET status = 'sent', sent_at = now() WHERE render_id = $2)\nUPDATE orders SET status = 'sent', updated_at = now() WHERE id = $1::uuid",
+        "options": {
+          "queryReplacement": "={{ [$('Start').first().json.id, $('Verdict').last().json.render_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "c285d96c-55da-b75a-30c0-f8ed9697dcc6",
+      "name": "Failure Facts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        170
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "const j = $input.first().json;\nreturn [{ json: { render_id: j.id ?? null, reason: JSON.stringify(j.refusal ?? j.error ?? j).slice(0, 600) } }];\n"
+      }
+    },
+    {
+      "id": "250a3084-868b-0f95-b2c9-5adb8cfb5606",
+      "name": "Render Failed",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        2080,
+        170
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH v AS (UPDATE videos SET status = 'failed' WHERE render_id = $2)\nUPDATE orders SET status = 'card_shown', updated_at = now() WHERE id = $1::uuid",
+        "options": {
+          "queryReplacement": "={{ [$('Start').first().json.id, $json.render_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "b310b849-4e79-576f-493c-4e37d8257f8b",
+      "name": "Stop",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        2340,
+        170
+      ],
+      "parameters": {
+        "errorType": "errorMessage",
+        "errorMessage": "={{ 'the render did not finish: ' + $('Failure Facts').first().json.reason }}"
+      }
+    }
+  ],
+  "connections": {
+    "In": {
+      "main": [
+        [
+          {
+            "node": "Ctx",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ctx": {
+      "main": [
+        [
+          {
+            "node": "Start",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Started",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Started": {
+      "main": [
+        [
+          {
+            "node": "First Try",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "First Try": {
+      "main": [
+        [
+          {
+            "node": "Render Body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render Body": {
+      "main": [
+        [
+          {
+            "node": "Render",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render": {
+      "main": [
+        [
+          {
+            "node": "Save Job",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Failure Facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Job": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Poll",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll": {
+      "main": [
+        [
+          {
+            "node": "Poll Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll Route": {
+      "main": [
+        [
+          {
+            "node": "Frame List",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Failure Facts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Failure Facts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Frame List": {
+      "main": [
+        [
+          {
+            "node": "Has Frames",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Frames": {
+      "main": [
+        [
+          {
+            "node": "Read Frames",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Verdict",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Frames": {
+      "main": [
+        [
+          {
+            "node": "Frames To Base64",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Frames To Base64": {
+      "main": [
+        [
+          {
+            "node": "Review Body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review Body": {
+      "main": [
+        [
+          {
+            "node": "Reviewer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reviewer": {
+      "main": [
+        [
+          {
+            "node": "Verdict",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verdict": {
+      "main": [
+        [
+          {
+            "node": "Save Review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Review": {
+      "main": [
+        [
+          {
+            "node": "Try Again",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Try Again": {
+      "main": [
+        [
+          {
+            "node": "Second Try",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Review Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Second Try": {
+      "main": [
+        [
+          {
+            "node": "Render Body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review Failed": {
+      "main": [
+        [
+          {
+            "node": "Log Review",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Video Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Review": {
+      "main": [
+        [
+          {
+            "node": "Video Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Video Message": {
+      "main": [
+        [
+          {
+            "node": "Send Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Video": {
+      "main": [
+        [
+          {
+            "node": "Mark Sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Failure Facts": {
+      "main": [
+        [
+          {
+            "node": "Render Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render Failed": {
+      "main": [
+        [
+          {
+            "node": "Stop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "executionTimeout": 1200,
+    "errorWorkflow": "Gg2VnHKXqL3SMnB0"
+  }
+}

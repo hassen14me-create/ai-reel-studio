@@ -1,0 +1,2 @@
+{"photos": {"top": "~/reel-harness/assets/top.jpg", "scene": "~/reel-harness/assets/scene.jpg", "side": "~/reel-harness/assets/side.jpg"},
+ "fonts_dir": "~/reel-harness/assets/fonts", "out": "~/reel-harness/mine/round-1/reel.mp4", "size": [1080, 1920], "fps": 30, "duration": 15.0, "bpm": 100}

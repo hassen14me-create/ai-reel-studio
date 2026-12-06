@@ -1,0 +1,12 @@
+{
+  "host": "127.0.0.1",
+  "port": 8765,
+  "secret_env": "REEL_SERVICE_KEY",
+  "header": "X-Service-Key",
+  "media_dir": "data/media",
+  "state_dir": "data/service",
+  "max_body_mb": 80,
+  "render_dir": "renders",
+  "keep_jobs": 200,
+  "slots_probe": { "shop_name": "مطعم", "headline": "اهلا", "cta": "اطلب" }
+}

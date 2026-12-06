@@ -1,0 +1,2051 @@
+{
+ "video": "~\\reel-harness\\model-runs\\kimi-k2.6-platter-fun\\round-1\\reel.mp4",
+ "events_json": "~\\reel-harness\\model-runs\\kimi-k2.6-platter-fun\\round-1\\events.json",
+ "mode": "events.json + frames",
+ "duration": 15.0,
+ "beats": {
+  "source": "harness list",
+  "bpm": 100.0
+ },
+ "checks": [
+  {
+   "id": "contract",
+   "title": "events.json is there and complete",
+   "status": "fail",
+   "source": "events.json",
+   "note": "",
+   "findings": [
+    {
+     "check": "contract",
+     "t": null,
+     "src": "events.json",
+     "fix": "events.json text item 479 («تعالوا») has impossible numbers (width 0, height 0, start 13.20, end 15.00); width and height must be above 0 and 0 <= start < end <= 15."
+    }
+   ]
+  },
+  {
+   "id": "events_true",
+   "title": "events.json matches the text seen in the video",
+   "status": "pass",
+   "source": "events.json against frames (OCR)",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "text_in_frame",
+   "title": "text fully inside the frame",
+   "status": "fail",
+   "source": "events.json + frames (OCR)",
+   "note": "",
+   "findings": [
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -3 to 1084, y 160 to 398 lies 3 px past the left edge and 4 px past the right edge. Its width 1087 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -16 to 1097, y 157 to 401 lies 16 px past the left edge and 17 px past the right edge. Its width 1113 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -24 to 1104, y 156 to 403 lies 24 px past the left edge and 24 px past the right edge. Its width 1128 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -28 to 1109, y 155 to 404 lies 28 px past the left edge and 29 px past the right edge. Its width 1137 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -30 to 1111, y 154 to 404 lies 30 px past the left edge and 31 px past the right edge. Its width 1141 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -32 to 1112, y 154 to 405 lies 32 px past the left edge and 32 px past the right edge. Its width 1144 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -33 to 1113, y 154 to 405 lies 33 px past the left edge and 33 px past the right edge. Its width 1146 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -33 to 1113, y 154 to 405 lies 33 px past the left edge and 33 px past the right edge. Its width 1146 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -33 to 1114, y 154 to 405 lies 33 px past the left edge and 34 px past the right edge. Its width 1147 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    },
+    {
+     "check": "text_in_frame",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) is cut off by the frame: its box x -34 to 1114, y 154 to 406 lies 34 px past the left edge and 34 px past the right edge. Its width 1148 px does not fit: make the font smaller or break the line so the box is at most 838 px wide, then place it with x >= 40 and x + width <= 918, y >= 40 and y + height <= 1536 (if you position text by its centre, x = centre - width / 2)."
+    }
+   ]
+  },
+  {
+   "id": "text_safe",
+   "title": "text inside the top 80% and left 85%",
+   "status": "fail",
+   "source": "events.json + frames (OCR)",
+   "note": "",
+   "findings": [
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 941 is in the right 15% (x above 918). Shift it left by 23 px or more."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1016 is in the right 15% (x above 918). Make it narrower (it is 954 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1059 is in the right 15% (x above 918). Make it narrower (it is 1039 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1087 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1113 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1128 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1137 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1141 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1144 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1146 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1146 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1147 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    },
+    {
+     "check": "text_safe",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "The text «لكل شي نصيب» (1.8 to 4.2 s) sits in a phone-UI zone: its right end x = 1080 is in the right 15% (x above 918). Make it narrower (it is 1148 px wide; at most 838 px fits between x = 40 and x = 918)."
+    }
+   ]
+  },
+  {
+   "id": "text_off_dish",
+   "title": "text not over the dish's central area",
+   "status": "pass",
+   "source": "events.json boxes, dish from frames + frames (OCR)",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "on_beat",
+   "title": "every event within 0.05 s of a beat",
+   "status": "pass",
+   "source": "events.json against the beat list + audio against the beat list",
+   "note": "100% of the listed beats carry an audible hit.",
+   "findings": []
+  },
+  {
+   "id": "hard_cuts",
+   "title": "hard cuts only into the end card",
+   "status": "pass",
+   "source": "frames + events.json",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "shot_length",
+   "title": "shots last 4 to 6 s",
+   "status": "pass",
+   "source": "events.json",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "change_every_2s",
+   "title": "a visible change at least every 2 s",
+   "status": "fail",
+   "source": "video_measure.py + events.json",
+   "note": "",
+   "findings": [
+    {
+     "check": "change_every_2s",
+     "t": 1.8,
+     "src": "events.json",
+     "fix": "Nothing new starts between 1.8 and 4.2 s (2.4 s). Something new must start at least every 2 s: add one change (light, background, camera or a text item) on the beat at 3 s and list it in events.json."
+    },
+    {
+     "check": "change_every_2s",
+     "t": 6.0,
+     "src": "events.json",
+     "fix": "Nothing new starts between 6 and 8.4 s (2.4 s). Something new must start at least every 2 s: add one change (light, background, camera or a text item) on the beat at 7.2 s and list it in events.json."
+    },
+    {
+     "check": "change_every_2s",
+     "t": 8.4,
+     "src": "events.json",
+     "fix": "Nothing new starts between 8.4 and 12.6 s (4.2 s). Something new must start at least every 2 s: add one change (light, background, camera or a text item) on the beat at 10.2 s and list it in events.json."
+    }
+   ]
+  },
+  {
+   "id": "audio_peak",
+   "title": "audio peak under -1 dBFS",
+   "status": "pass",
+   "source": "decoded audio",
+   "note": "peak -3.1 dBFS.",
+   "findings": []
+  }
+ ],
+ "failed": [
+  "contract",
+  "text_in_frame",
+  "text_safe",
+  "change_every_2s"
+ ],
+ "not_checked": [],
+ "passed_checks": [
+  "events_true",
+  "text_off_dish",
+  "on_beat",
+  "hard_cuts",
+  "shot_length",
+  "audio_peak"
+ ],
+ "n_findings": 317,
+ "ok": false,
+ "text_seen": [
+  {
+   "words": "تعلل خدلك .",
+   "box": [
+    178,
+    170,
+    903,
+    356
+   ],
+   "t0": 6.23,
+   "t1": 7.73
+  },
+  {
+   "words": "مطعي الفر",
+   "box": [
+    265,
+    316,
+    494,
+    553
+   ],
+   "t0": 12.73,
+   "t1": 14.73
+  },
+  {
+   "words": "تها لوا",
+   "box": [
+    440,
+    587,
+    639,
+    657
+   ],
+   "t0": 13.23,
+   "t1": 14.73
+  }
+ ],
+ "ocr": true
+}

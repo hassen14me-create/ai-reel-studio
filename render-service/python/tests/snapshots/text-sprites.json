@@ -1,0 +1,1996 @@
+{
+"about": "The sprites of texts with no missing glyph, hashed on the code before the font fallback existed (commit 72bb476). tests/test_font_fallback.py checks they stay byte for byte the same.",
+"fill": [
+255,
+240,
+220,
+255
+],
+"shadow_rgb": [
+25,
+5,
+3
+],
+"sprites": [
+{
+"text": "غدانا اليوم",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 344,
+"h": 110,
+"sha256": "4795bad8bbc485ebdb0fc9749b7920241076f0668f76e3e197c9379e7f099542"
+},
+{
+"text": "غدانا اليوم",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 647,
+"h": 205,
+"sha256": "0cf529cfbbea08db11d50dd0785016a4d50591e9b4b2b1f614745be46304aa50"
+},
+{
+"text": "غدانا اليوم",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 388,
+"h": 123,
+"sha256": "d06b387fc112c70b13bd57751e661ac0287d34052074e9a2a15fb662f0330c15"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 433,
+"h": 123,
+"sha256": "c5ebfbd80c206aa68715b2318d26e1870041e6d301af8b19fd82d42864b0e65e"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 812,
+"h": 232,
+"sha256": "f09da08dc7c10210396ba43188c826e3787a3c5ffec33cf55a1bc267b7107fdd"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 487,
+"h": 139,
+"sha256": "aafbdb8a39ffa1f277be36f707407f5f7b23b2fb45e9869b3831cfe98eec2a14"
+},
+{
+"text": "دجاج محمّر",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 351,
+"h": 117,
+"sha256": "8395609912de1ac1ec3e6d4dc3f543988fc4fdb5175aeb1a6416993bf49ff9c7"
+},
+{
+"text": "دجاج محمّر",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 659,
+"h": 221,
+"sha256": "1fa105e7d51c452d45ac75e83da13ff8927ea11733f9e62dc52fe10bd4a4e783"
+},
+{
+"text": "دجاج محمّر",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 395,
+"h": 133,
+"sha256": "f4c3f3ec70239d963c43eb28335be4b86fd38f3519487665099233ad249d5641"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 870,
+"h": 122,
+"sha256": "9a92a2b8e2be448846f4ec9631faa30afc21dfc31e2de2549c38cf5092b17ec3"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 1633,
+"h": 229,
+"sha256": "8f2e084aa2aafcee2d3fd80dd3f26a2b2c4c64c2eb24b2ae2823a9e02c4c9441"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 979,
+"h": 137,
+"sha256": "53f48f8bffd8d3f71d1d6a8b0ddf4924d6bed18262e1683eb7d2ad10ef0524a3"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 746,
+"h": 110,
+"sha256": "499bf2b6cbf9772c8c68ce15a60ef139d8053c8115069ac16d00e422cd13692a"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 1400,
+"h": 207,
+"sha256": "14c2e971e7d53633759d712f4fcab625fc470dbb74ecf11e23c1f5e1650af173"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 840,
+"h": 124,
+"sha256": "4fc88002f9b90f85dacd3ce6d84a1359deb03ab9e6c082aa4096131375fd2017"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 313,
+"h": 105,
+"sha256": "d27edaf01a4a4f8afc1d85fbb5fa0a1a7ae40f63b7c78f2ca609b016b1b517f1"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 588,
+"h": 196,
+"sha256": "1fb87fab474f8fbff7b662027848b1765eed0368b09f12712441d51c8c41ce88"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 352,
+"h": 117,
+"sha256": "fb3ef738d98bbb15aa4b273e80cd20f613084cd944d99f1b93c907672ed4d7d2"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 312,
+"h": 110,
+"sha256": "1baaf3e1e1d8d6062c88fb8614fe0f05413e44bcba7283026fce15b5a0ce495b"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 587,
+"h": 205,
+"sha256": "e2a706d446a761d66e7c7c42ce30d06f81b7d1066da2cf8e453bec1e021f2ae7"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 352,
+"h": 123,
+"sha256": "65a28555855ea6efb508dac12466e4af32d9d8e25b41722f777ec0e353c35f7c"
+},
+{
+"text": "اطلب هسه",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 365,
+"h": 102,
+"sha256": "934815fa6e7e0f65e2116cb73f433756bc48156b8e48d0b31614de295375163a"
+},
+{
+"text": "اطلب هسه",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 686,
+"h": 191,
+"sha256": "c9d85cafc0ccc30aa83602538d1f999c19cb0d96f530bdbd5b82231b8ee7358b"
+},
+{
+"text": "اطلب هسه",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 411,
+"h": 114,
+"sha256": "537788e32e5d8cd27eeac28edd3b325149f65194827c3abbcd8c1761fb5db66c"
+},
+{
+"text": "پيتزا",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 170,
+"h": 114,
+"sha256": "06d8376b9b52a7a20e1088f83683426efab0d5138b775274ce30c7725897c621"
+},
+{
+"text": "پيتزا",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 321,
+"h": 213,
+"sha256": "e6764016a1bbeceb9bc213d141ee9f16f7dd80cdb8b21f5652c748acfb8300c3"
+},
+{
+"text": "پيتزا",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 192,
+"h": 128,
+"sha256": "623eb0a95b32f1a277a23968a9ee8066a441814a12ee9b3d63f7c52be89e5c33"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 536,
+"h": 102,
+"sha256": "4be1a65fbc3ca41c8e3ac0c1d0e7d02357230a49b61eade765705f27c2f0171d"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 1007,
+"h": 191,
+"sha256": "e3a8d2e8dcd12f7a00e3a0abfee6591a813c113bdd4b1fd0d8e63e6fdfda9492"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 604,
+"h": 114,
+"sha256": "2b77c66e1cca581a16875ebb0a87d1bc9df070a4ac0295a34c5ce338e67ad8ff"
+},
+{
+"text": "جوعان؟",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 253,
+"h": 103,
+"sha256": "70fd349be2fb71a717fed640a5045e5c35bab280a491ede131af2b84784e4250"
+},
+{
+"text": "جوعان؟",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 476,
+"h": 194,
+"sha256": "36976007d35c0aa14cca46dd88dfeb38b59f2781f8dd82894a5c2b398e6dddca"
+},
+{
+"text": "جوعان؟",
+"font": "Tajawal-ExtraBold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 285,
+"h": 116,
+"sha256": "b6b8951e4d073e94525552cd80d4286119c1502d3281707d6df5e3044098b840"
+},
+{
+"text": "غدانا اليوم",
+"font": "Lalezar-Regular.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 281,
+"h": 109,
+"sha256": "8d0f504d61eafce9bf4590d480b65d08f3230a03012870f9b65609906e527737"
+},
+{
+"text": "غدانا اليوم",
+"font": "Lalezar-Regular.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 528,
+"h": 204,
+"sha256": "4711cb2c7e75e4904aa233fafb0f18aff98b4296110ed584a30ae4783803cee2"
+},
+{
+"text": "غدانا اليوم",
+"font": "Lalezar-Regular.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 316,
+"h": 123,
+"sha256": "b5c2187b52764b964bc75d152fb427ad5f432e7cf8c397efb6e13ded124c3b41"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "Lalezar-Regular.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 347,
+"h": 119,
+"sha256": "5879f71267f53ca2e97794ca71397df087e46991440fe5a781bf4f73fb09cde2"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "Lalezar-Regular.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 653,
+"h": 222,
+"sha256": "208af18069f02550ddb43366bfa7d07fbc977e040ef65adcdef6d168b6d99682"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "Lalezar-Regular.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 392,
+"h": 133,
+"sha256": "5d77559b441e610ad08259c443d48030d2b49677d745370cb521dfa533e46be6"
+},
+{
+"text": "دجاج محمّر",
+"font": "Lalezar-Regular.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 289,
+"h": 105,
+"sha256": "84b335d2dd79fe3df596f07d01ea55414b57ece36483a15bb888646a23433434"
+},
+{
+"text": "دجاج محمّر",
+"font": "Lalezar-Regular.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 545,
+"h": 200,
+"sha256": "cecd4a1e86fb39afe3d4d6969999081be66040a64d2cbde2e5a12718d3fbcd2d"
+},
+{
+"text": "دجاج محمّر",
+"font": "Lalezar-Regular.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 327,
+"h": 120,
+"sha256": "ee607b426e0bf67841b8e166899c916bb29fa88c8e8129f3b770d0b4ad23377c"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "Lalezar-Regular.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 648,
+"h": 107,
+"sha256": "2f37f55655ca0342fced9934a6ef538d845d8b24b8f8a36be1535fcc71eb772e"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "Lalezar-Regular.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 1216,
+"h": 203,
+"sha256": "41dda65e96e9c6b875625b1c1417abcb4d88343be314fd70f3405e39a61cf728"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "Lalezar-Regular.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 730,
+"h": 121,
+"sha256": "a5c38f0e860392c0f7f8626aa4126a43947bd91588f44df849b10752f6bda8d2"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "Lalezar-Regular.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 609,
+"h": 103,
+"sha256": "83d4baaa32c39c639f2e07569f35c3ea2954bee1e38564018f68b5fc24dfcfeb"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "Lalezar-Regular.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 1144,
+"h": 195,
+"sha256": "abd022ec714aa0a2ddb561b6b3db7efd73c4c5f1a50a2c96378dc9b7b0ff949c"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "Lalezar-Regular.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 686,
+"h": 117,
+"sha256": "6acf1eea7fa4e2e042103ef93aa2ae380766f32628257b4d97d421f4a31aa133"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "Lalezar-Regular.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 263,
+"h": 98,
+"sha256": "0b2dd8b2b9bce23beb69500f34c3257e6301eea49f6bf25a8f827ecb91c414a4"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "Lalezar-Regular.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 494,
+"h": 183,
+"sha256": "2a67ba8a54f22cfc6983d4920e09eab833dd83b4c2cd858af3555d25f3277859"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "Lalezar-Regular.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 296,
+"h": 110,
+"sha256": "66ee5fd20abe30330430b860deb7acf0d2252a412dc61e97ea412432be5b4fdf"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "Lalezar-Regular.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 255,
+"h": 106,
+"sha256": "17049fd931efcac211d7cf205b241b6527bdacc6906701f5250b07f80d677dee"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "Lalezar-Regular.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 479,
+"h": 199,
+"sha256": "2c28f7e3e11f6075fca93bb969ef79d56164030891285a37c6a1bb80328cb3fc"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "Lalezar-Regular.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 287,
+"h": 120,
+"sha256": "45525a20756fcbd71235a6f08d70baf428a5206260d59bc2556f682aeafd4472"
+},
+{
+"text": "اطلب هسه",
+"font": "Lalezar-Regular.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 283,
+"h": 96,
+"sha256": "2231ce16cb4d3cd721579b98efbb1ebfb04140a4fb23ad5d7d1df93416187caf"
+},
+{
+"text": "اطلب هسه",
+"font": "Lalezar-Regular.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 532,
+"h": 182,
+"sha256": "be69c5fef097e8d078caf8e3f2da7734a6aa247aa28dd9a7e32b7a9297ad82e5"
+},
+{
+"text": "اطلب هسه",
+"font": "Lalezar-Regular.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 319,
+"h": 109,
+"sha256": "9264e4f1d74746f25ff8d19f5f55e772bca4fc05a13fb506036c68f6f7bff133"
+},
+{
+"text": "پيتزا",
+"font": "Lalezar-Regular.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 149,
+"h": 103,
+"sha256": "bbf24af558807e247d53285da2bd3da1deb3537a4ba730945440681443f9dc91"
+},
+{
+"text": "پيتزا",
+"font": "Lalezar-Regular.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 282,
+"h": 196,
+"sha256": "a1a6d5dc9eed5ac707f0489fcb125519459a467d4a68de93b2ef6de8719fc7cf"
+},
+{
+"text": "پيتزا",
+"font": "Lalezar-Regular.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 169,
+"h": 118,
+"sha256": "2a7957ed1018eb8ba2fa3cd2c1adcd7e3a5bb1123cc83e8e0725e27ec17e5719"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "Lalezar-Regular.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 506,
+"h": 96,
+"sha256": "ff693441fd8962721c9b4a4c276c440dbdd3a0e4940baceab7000c42ba10245f"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "Lalezar-Regular.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 950,
+"h": 182,
+"sha256": "f3ef9fc754d3ea7193c070d10ef04c901a9b9f68d3e965f428289d8e782ef03e"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "Lalezar-Regular.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 570,
+"h": 110,
+"sha256": "9ff3993cdce8878e643a2e3f25c513ea5ed3a2987b04a6005fa77a4100fdf707"
+},
+{
+"text": "جوعان؟",
+"font": "Lalezar-Regular.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 211,
+"h": 101,
+"sha256": "88af4c597d4bd8eba4193fc981bc5b7a213826f819e5a81bfb224acf01914d8e"
+},
+{
+"text": "جوعان؟",
+"font": "Lalezar-Regular.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 396,
+"h": 190,
+"sha256": "5d8f8aa2f8d680f100f0cb14dc706fd4c11348a27b39482bdf2c49e2ec2c3ab1"
+},
+{
+"text": "جوعان؟",
+"font": "Lalezar-Regular.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 237,
+"h": 114,
+"sha256": "801afa1fee946851f58f8a1ddf7f3da28a66f30fd9701093b21e3e38abe25ba3"
+},
+{
+"text": "غدانا اليوم",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 456,
+"h": 126,
+"sha256": "da1408e10a812234471398c8976a29eb4e96589a0304aca17e96d6dedb0de0a1"
+},
+{
+"text": "غدانا اليوم",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 856,
+"h": 239,
+"sha256": "fb0a0fd59e95a7c5756b905fe35dbdbf3e490ad49784452694489b5bd5fde6d7"
+},
+{
+"text": "غدانا اليوم",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 514,
+"h": 143,
+"sha256": "aa2c791f8feeda26d7bcd1fc6846ec63eca1027bb8d27ff4c31d3b483b63d292"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 576,
+"h": 146,
+"sha256": "16d5a7c44ba67ac66cf508095f4f2549399fd2b94c338ac42a7b600ecb3c6e4b"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 1082,
+"h": 276,
+"sha256": "e5e5495c5d528742743d69ac049ee9cdf10716d5bd37f400e48f2c1f470c4fdd"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 649,
+"h": 165,
+"sha256": "b3277d969d2a90767da93b3b7c1c23bb547c224c2dc34a62e4a7c98e0dfbc642"
+},
+{
+"text": "دجاج محمّر",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 476,
+"h": 133,
+"sha256": "3f79b79fc220bd18fc1918fe2e29a23197e021284010a5a4523669b24e9194e4"
+},
+{
+"text": "دجاج محمّر",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 893,
+"h": 251,
+"sha256": "eaeae82df4aed0aa512743a5a36aea0de4875691df49349ea41b0a6af8cd80b8"
+},
+{
+"text": "دجاج محمّر",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 536,
+"h": 149,
+"sha256": "5ca172c643de4a54f3f264ce1785c50b9a9c5ba9c3c02872de0e531aac6051b3"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 1081,
+"h": 138,
+"sha256": "59d84bcf744596e7045ed8f99a4a9914fe0ddeabcffc754cd2bc66a689995860"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 2029,
+"h": 261,
+"sha256": "b2f758cead1cb9cf93f2484bc6f43bf9cf1dde151e5f1a74877563ad578b8046"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 1217,
+"h": 156,
+"sha256": "caf2ef5e6a55696f0a25f9584efdf9a08b99787abc5f8acd0f4b9c7acb1d23b7"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 973,
+"h": 125,
+"sha256": "a6eb76ed08d0e8edebf8e4f0fa478bfdb704e0df13e9b0cf8cfcd1adea67512c"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 1826,
+"h": 234,
+"sha256": "4ee98c8e78b694983f5a95028029c6e41259fac9f3b76248a79a2cb19db63f47"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 1095,
+"h": 140,
+"sha256": "5f63c39d3bac38b4724150076d390cf5f6c27d28f23cc393b10e733cbc820478"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 381,
+"h": 118,
+"sha256": "355ef2d67764ba64fcf900f8a940d1ee3578dddd0e9ef91212fb9b796f80c609"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 716,
+"h": 225,
+"sha256": "d71addee0453162cc4598dfef29a58921e6b6fadead54d88693234799c55f685"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 429,
+"h": 134,
+"sha256": "453bae204e370a7ef84f25af6c424aca12caa2b09ad0bd4e29a2a0becab7c8af"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 402,
+"h": 121,
+"sha256": "285ab608d592c702e180f98636c1bffea16eb64263677d0872569c00d777490b"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 755,
+"h": 229,
+"sha256": "daa5d598c4e09bfe91f9ef4683d53516fc8852a472afccf16128b346b25354e0"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 453,
+"h": 137,
+"sha256": "8ee4d3053ae1e54d06e7f76a3682f9b0f0c93ee9f9b96378c82cb33f8ab150ca"
+},
+{
+"text": "اطلب هسه",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 488,
+"h": 114,
+"sha256": "4650a4662ee297a00e380ec78b4d21aba17163129e988db632e09b6dcbd34198"
+},
+{
+"text": "اطلب هسه",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 917,
+"h": 216,
+"sha256": "0d02773e72e2b3e66db2b1cff494cdbdd717d7b7e47d18b4ec43b6ec54fa972b"
+},
+{
+"text": "اطلب هسه",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 550,
+"h": 130,
+"sha256": "7281f17e4e3f945530dbc78ca626554e2c70ffd2a020c2dcd6c51d6fe1c2e6a3"
+},
+{
+"text": "پيتزا",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 198,
+"h": 126,
+"sha256": "fe06a2181d03fdc86eef5d5d76f08d3596dc382db8591c2af5abcaf1ce242c5e"
+},
+{
+"text": "پيتزا",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 372,
+"h": 239,
+"sha256": "9973c6f8f228bcbcd6895c18a8dfe6aa273f3918cea39c354419201575d0b5cb"
+},
+{
+"text": "پيتزا",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 223,
+"h": 143,
+"sha256": "aaac09f2dd83bd01a2a953a8949af4c6f59e286d45881541436279fc8171ba96"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 680,
+"h": 113,
+"sha256": "c7646e21abc77992ab8e7245a9155dafd58d475f2652ab4e3118e9be0f1a9412"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 1277,
+"h": 214,
+"sha256": "b8a339106a0f5ca8a83eb8711ef92007bd052541f55e68aa6660d7b8c5e84ba5"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 766,
+"h": 129,
+"sha256": "af6d1d51f887dd338f22d92cde6840f41e5e52dd8702d0b0bc7bf01f7fc836a9"
+},
+{
+"text": "جوعان؟",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 336,
+"h": 118,
+"sha256": "258495487b1233f1493811108cb22d70cb2b6f098be70bdcfa15001a8b0f3631"
+},
+{
+"text": "جوعان؟",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 631,
+"h": 221,
+"sha256": "1d456255699950dd09614afa103405840592463aff45d176f772bf2834d84e24"
+},
+{
+"text": "جوعان؟",
+"font": "Lemonada-Variable.ttf@Bold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 378,
+"h": 133,
+"sha256": "0ac2ae2e049a6f7c54077a644b3cd86516e519a8b10ee06b8ed7e8b997219db5"
+},
+{
+"text": "غدانا اليوم",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 244,
+"h": 127,
+"sha256": "56480ab900b16cee69f82b6ccee76dbf4f2f1072776bb9fb2c307f4d93380b5c"
+},
+{
+"text": "غدانا اليوم",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 460,
+"h": 240,
+"sha256": "a48e5c94f2c502171cca190981d4d9051f205117ad55293f3d93df4d168057f3"
+},
+{
+"text": "غدانا اليوم",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 275,
+"h": 143,
+"sha256": "8a193a7643866de74fc1326d934fd4ef85c83f05fcf1a9d3fc0d43aef38dbfff"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 301,
+"h": 146,
+"sha256": "ec480c4956725c8136a22120036ecfafb05cb90396290c08c8a81544703e1614"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 565,
+"h": 276,
+"sha256": "9ce8b2c02ea1db95f9c0c9aca812b194b2d649382b7e3888cee1c99a65fe2863"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 338,
+"h": 164,
+"sha256": "8b4e5e0ea422742003bda56817a9daf64bad91e9adafce2514952414c2f8f08b"
+},
+{
+"text": "دجاج محمّر",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 239,
+"h": 149,
+"sha256": "d04acd64aea4ccb99f2836a77a6f3624b7bb743af98a24375737b70241a8f3ad"
+},
+{
+"text": "دجاج محمّر",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 450,
+"h": 281,
+"sha256": "df0a229f5f8d292a719d8df3bf5f3adedb267f85c223a90afdadf293c37509fb"
+},
+{
+"text": "دجاج محمّر",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 270,
+"h": 168,
+"sha256": "8e58d259b3a6fcc16698a06b1ab60bf3b587de43b4311f1e1988d93003e9d89d"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 600,
+"h": 133,
+"sha256": "605c607d0045651dee13e41c2606c4eec3f7a07f3bf888e14a79257c35895a18"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 1125,
+"h": 250,
+"sha256": "4a9a25db47c2247db90c644d0430900190d9cd22415c822ef4ce36ba3840910d"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 675,
+"h": 150,
+"sha256": "c8580a8fac54a6f8933cb0ab2ca4214c67bfddcfa4c55c2fd555f9183ece437b"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 530,
+"h": 139,
+"sha256": "960dfba161c041ce87a83975e2b2bee8de20d3b1d7a25d9226c6ad1da647d443"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 997,
+"h": 261,
+"sha256": "677d7714bcacc941c7438af9801803d4de3f9f322d56b4e05f795efa535556c3"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 598,
+"h": 157,
+"sha256": "efde9713ef12f8eb8bac780386d45cff71c99534acb19a488a6124204980d8c9"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 224,
+"h": 101,
+"sha256": "a0471f7cce5bc6fb0bbd6a66de71b9fd209b4319dcac4e60b6e0e84a7a1d705e"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 423,
+"h": 190,
+"sha256": "643a6736b169c31492d22ce6700428d2da6a3eacaaa8d2b95398a35b8e5edd9e"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 253,
+"h": 114,
+"sha256": "2f0c1c397ec194999dfaaaaa2868a042c5cf9cacdaaf3a5b6ad883c835be1535"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 203,
+"h": 124,
+"sha256": "d87b40abf36cfd81bc6e2cd98169675ec82bab71acc16381a1443de5707f13f6"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 381,
+"h": 233,
+"sha256": "db38a8e1ce1782629d9ab896d7e99dd3cd513bc64389829cd12f5526f23bd6db"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 228,
+"h": 140,
+"sha256": "fd5725123c8b71d3bab729e23bb8e86d3782dedb22a0d64861c401042dd161ee"
+},
+{
+"text": "اطلب هسه",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 228,
+"h": 107,
+"sha256": "b9454c2b0e3c51b4493ebba76ff498a2d217fbfa359ef4cb3891c9aabe87c100"
+},
+{
+"text": "اطلب هسه",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 430,
+"h": 201,
+"sha256": "23c07a17ce6edeaa99d76849e3a2c02e45875c0eef513355d4db399ed2cdaf09"
+},
+{
+"text": "اطلب هسه",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 258,
+"h": 121,
+"sha256": "2961b633083fec5811c3afb01b337871da06a14919647227d9cbd7392d361599"
+},
+{
+"text": "پيتزا",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 123,
+"h": 102,
+"sha256": "ad4bfcd6b465fc21bfb82b4af8ae73af833ff9b208010dd419cc3a2edb0f8348"
+},
+{
+"text": "پيتزا",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 233,
+"h": 190,
+"sha256": "1dc5ca6e91c957fc48e7f55353c8f141927253896168eb302ff1d647850ec53e"
+},
+{
+"text": "پيتزا",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 139,
+"h": 114,
+"sha256": "4faf1c567f161838c2352ececc8b93bff30566da4c5fca290139c4615fbe9a07"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 475,
+"h": 105,
+"sha256": "3d254c1e3389062a3027ead6180b2276b0055042ee6a2b13a4a77439afc93108"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 892,
+"h": 193,
+"sha256": "6d7e3cf58ece4d8cb961ee4ca6f0b00faefcd7cec527f52c42f227605a8eb8e4"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 535,
+"h": 117,
+"sha256": "1c5f1bf2275dc27506c81e47cb2159a4c39710b5eec288d78d77de6185863098"
+},
+{
+"text": "جوعان؟",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 199,
+"h": 97,
+"sha256": "8437b1e4532b52a524ed70c1bb0c4462d57f28847ad99bbf849c99e7dd0d5841"
+},
+{
+"text": "جوعان؟",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 374,
+"h": 183,
+"sha256": "6de47b73b0a7b81058238167b61e2121e6c5bd0e706107c4119b7db430818b15"
+},
+{
+"text": "جوعان؟",
+"font": "ArefRuqaa-Bold.ttf",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 224,
+"h": 110,
+"sha256": "0dacfae85849daf250d361a14a2e84999e9dd1c94a54d08ea3517630868c8c86"
+},
+{
+"text": "غدانا اليوم",
+"font": "Cairo-Variable.ttf@Black",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 360,
+"h": 111,
+"sha256": "b0ffb49f8a863f6e31f5515fef3e64e10e5c24e8979cb92db7a75632bbfe9d1a"
+},
+{
+"text": "غدانا اليوم",
+"font": "Cairo-Variable.ttf@Black",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 676,
+"h": 211,
+"sha256": "0aebc679b1a86fb2e5858aea7535bd96f42a2019542f14475cc3bef09f82e99f"
+},
+{
+"text": "غدانا اليوم",
+"font": "Cairo-Variable.ttf@Black",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 405,
+"h": 126,
+"sha256": "ddd4a2d49c38dc02ec1d9297fdb85d5d5c577d4a5d8d5e72bce57060abd29e78"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "Cairo-Variable.ttf@Black",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 433,
+"h": 131,
+"sha256": "ae3e37e45d9b80f40090d25cbce550d000349aed2e2134a845695dcf83d91a8f"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "Cairo-Variable.ttf@Black",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 812,
+"h": 246,
+"sha256": "2460091beb64f2896c70c6ea7f3304f9125bae0e77acf8c0d2a0b0dc5cda1043"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "Cairo-Variable.ttf@Black",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 487,
+"h": 147,
+"sha256": "fb2cebff5897bb4e293ce9c372a43a160dc7291e9b3a79f8312e2539da274123"
+},
+{
+"text": "دجاج محمّر",
+"font": "Cairo-Variable.ttf@Black",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 348,
+"h": 115,
+"sha256": "875186a58f640ddd1c0551fe8b13d3cdfea3c0f5a72713d594208a6776ea305e"
+},
+{
+"text": "دجاج محمّر",
+"font": "Cairo-Variable.ttf@Black",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 654,
+"h": 216,
+"sha256": "f40bde9b997f92253455516256f096ba66fcf4230e4fc3a9878272b41915fb48"
+},
+{
+"text": "دجاج محمّر",
+"font": "Cairo-Variable.ttf@Black",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 392,
+"h": 130,
+"sha256": "c89143f56339bddc3b146050fa6e0f9458adbe834226faa6c2f202d2cfd19df6"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "Cairo-Variable.ttf@Black",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 845,
+"h": 121,
+"sha256": "404467bc375a1ac0f0100f8a9021238a213a62e71b2f77926488d5211ca27201"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "Cairo-Variable.ttf@Black",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 1584,
+"h": 228,
+"sha256": "bb8b5ed1045167324e222b189993c5b6c9aba5db3ba7b702af0d3eb9d902db8f"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "Cairo-Variable.ttf@Black",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 951,
+"h": 137,
+"sha256": "d2a809f4153bc6059d279d4faec8cc5c8926438bebb562d2952d6972811507c9"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "Cairo-Variable.ttf@Black",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 763,
+"h": 110,
+"sha256": "71007c89ce91cde0fa450c06e64444d483eae1d0a61b998ea1d6d056d5cf49a2"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "Cairo-Variable.ttf@Black",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 1431,
+"h": 207,
+"sha256": "620c6cb615149f31ed4afbfa4dabb67201ca28ba7f685331e6459b44431281a0"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "Cairo-Variable.ttf@Black",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 858,
+"h": 124,
+"sha256": "0d1b48ac3b5ba0676a56ae8c541a40cd2063cff83b0eead0dab3aa606c571eb4"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "Cairo-Variable.ttf@Black",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 325,
+"h": 107,
+"sha256": "6d375062c048f43a174a93522490b9d3574047a1f88287917cce82e6b8f12d20"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "Cairo-Variable.ttf@Black",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 611,
+"h": 203,
+"sha256": "6c8105268236cfa9519295fde9bd4c6298c33ff75b3c91d79a2644929634a6d2"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "Cairo-Variable.ttf@Black",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 366,
+"h": 121,
+"sha256": "f9225913f335620f772e394e57794731f4bfd27e071a593d83c97b0c6edabddd"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "Cairo-Variable.ttf@Black",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 298,
+"h": 111,
+"sha256": "6d761ae409f41ff96e30bcd0a9b1361b20dfe729b0334696dc50aeb00fea8f0c"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "Cairo-Variable.ttf@Black",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 560,
+"h": 211,
+"sha256": "b1b0deeef82b55b189bee1960a5b454827a67eb550097eb7e70b08ec354dbb27"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "Cairo-Variable.ttf@Black",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 336,
+"h": 126,
+"sha256": "ba4f4fe5c88b078cbddeaa4275d9ad2c83f5eb7a86bd7d1901d04713ef419d0e"
+},
+{
+"text": "اطلب هسه",
+"font": "Cairo-Variable.ttf@Black",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 374,
+"h": 104,
+"sha256": "794c92dbae6575777fbcc665d72c341b8e48745f2815e04be180eea9f60bb5e1"
+},
+{
+"text": "اطلب هسه",
+"font": "Cairo-Variable.ttf@Black",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 702,
+"h": 196,
+"sha256": "dd971c0bd363e7c56120a5a6aafe1f01bceb40fc8473e4b1d554b6cbf9f78dd5"
+},
+{
+"text": "اطلب هسه",
+"font": "Cairo-Variable.ttf@Black",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 421,
+"h": 117,
+"sha256": "aa2f1793c8ed2aee1237f3b619ab12f42ad2ed39378f11c29768d6fd36d47ebc"
+},
+{
+"text": "پيتزا",
+"font": "Cairo-Variable.ttf@Black",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 178,
+"h": 114,
+"sha256": "1dfd4426032b90aa386dd5437f405e562c9618f7eda975947f96bcdeb1bcace5"
+},
+{
+"text": "پيتزا",
+"font": "Cairo-Variable.ttf@Black",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 335,
+"h": 217,
+"sha256": "11dc426f0059353328b1772b6c1681dcbe95c25dee17b1f16a62091daf631af2"
+},
+{
+"text": "پيتزا",
+"font": "Cairo-Variable.ttf@Black",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 201,
+"h": 130,
+"sha256": "f3174a87ee0b493b24facbb668c51d6441d11738c4c501027c2f46289211d166"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "Cairo-Variable.ttf@Black",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 541,
+"h": 102,
+"sha256": "bb325242def06f83d10a3eacb5e2606cd1544661bfc8c05a0901752220ed421f"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "Cairo-Variable.ttf@Black",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 1016,
+"h": 193,
+"sha256": "d98faecce0a35fc156f27cf811c82635dbbd41add0e96c446f3c164f196cb8d0"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "Cairo-Variable.ttf@Black",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 609,
+"h": 115,
+"sha256": "71c1beef181f2be5f0f87ab6e89305a650907f690af90c7fce13a15eb95b7a17"
+},
+{
+"text": "جوعان؟",
+"font": "Cairo-Variable.ttf@Black",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 259,
+"h": 106,
+"sha256": "c263ae7a9586de2a0199dc10fc932fcd4d21641045eedf84f823437901ded79e"
+},
+{
+"text": "جوعان؟",
+"font": "Cairo-Variable.ttf@Black",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 487,
+"h": 200,
+"sha256": "d63bb23f8be3ac3d475245c366c9ed0e818f3c5f04c02778a8ac55e9e1e915c9"
+},
+{
+"text": "جوعان؟",
+"font": "Cairo-Variable.ttf@Black",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 292,
+"h": 119,
+"sha256": "5d4b3321d14dcdf392fb8cfc80f8c71c7071fa8b0514e2bd7566a6dd997c5f56"
+},
+{
+"text": "غدانا اليوم",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 350,
+"h": 112,
+"sha256": "f39afc30fff0c7d74648179e593b128c922d3c2d82ce3dbabfae2c76ec688384"
+},
+{
+"text": "غدانا اليوم",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 658,
+"h": 210,
+"sha256": "f69306a1b5543f7d6b18f947bf644684cd3d4a1b2698d9e3904f53f7de557490"
+},
+{
+"text": "غدانا اليوم",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 395,
+"h": 126,
+"sha256": "1a91c0eb376183eeb88cce4818b1f46180d8c974ac3d2e54b82459dbed0ba45e"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 423,
+"h": 129,
+"sha256": "e9e049731601277f00d1a5e7db19cd5a6c57ca44f3059755f2b0cef6a3d3cc36"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 794,
+"h": 245,
+"sha256": "9694e05e9319601c5d78569af3fa5033b150aeee285b3025b35159d3f5895794"
+},
+{
+"text": "مطبخ أم حيدر",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 476,
+"h": 147,
+"sha256": "a333595fb3a427dd326bf1f6646ad6ad1057c13a205e5b196fa19c2f81a910cb"
+},
+{
+"text": "دجاج محمّر",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 343,
+"h": 114,
+"sha256": "8f18b9395af7306984b1aca736e40e3d874121a8939e86007e15d377c497e368"
+},
+{
+"text": "دجاج محمّر",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 645,
+"h": 216,
+"sha256": "22ca32039e3519d402fc994d52b09895a3435f36eb58f42c32f1076961520142"
+},
+{
+"text": "دجاج محمّر",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 387,
+"h": 130,
+"sha256": "a504a92d1f1bdf1b8fe4c1d5b41bf3efbb7912a9b3dd515c5a1e12fecc7519de"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 823,
+"h": 120,
+"sha256": "422b5ee916a0f4d7d8207f4c73157758014f7560ed95e743ec943f2944f8abac"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 1544,
+"h": 226,
+"sha256": "b1dc34968d320dd320dae46a56bc484ffa77acdd4695721bf3d087033de83b96"
+},
+{
+"text": "شارع الاستقلال، قرب الجسر",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 926,
+"h": 136,
+"sha256": "ba2465599bedb90bf02500a283844b8cddbc8f8eeb3d101ce7d2faca4f14ebcd"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 748,
+"h": 110,
+"sha256": "cff0c3283299c0ce0c14d743cf4461b8cc5448005fcf0a3754e2cb2787c6a941"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 1404,
+"h": 207,
+"sha256": "76c0aafed0fcf65d47a8c95ce7fe627cd5f3ba2d864c121bf414021f440e256f"
+},
+{
+"text": "من 10 الصبح الى 12 الليل",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 842,
+"h": 125,
+"sha256": "b3e3f8ad9b5d9f5fd5d5ee9f7ed2dab0a51a227b6cfdd3f473155c6dbc16dbad"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 315,
+"h": 108,
+"sha256": "971d0b2e967403198c0620e5946985f077ea1f2be7a86f32e18bdd3efa42d7f1"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 591,
+"h": 201,
+"sha256": "addbdc98abfd4b81e93db72dd919d536fd3857ff9a9017ac7c28336457c44c61"
+},
+{
+"text": "١٥٠٠٠ دينار",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 354,
+"h": 121,
+"sha256": "017d5bb81af6cbd2fd9fe57cda2b11157c120c9f4df2768b2352a5e36e98b52d"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 293,
+"h": 110,
+"sha256": "dacf864859dddc65f8e88d1358112930bccad49d434fbe3ba0224b9dd73919e8"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 552,
+"h": 208,
+"sha256": "5260018f8bd5a4b99d48a766b2eae8e9f122ae017f6b3a996ba80b50123947d2"
+},
+{
+"text": "خصم ٢٠٪",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 331,
+"h": 125,
+"sha256": "5fa465a51d015a9304d6beae42dd5c8d98c2152bdf5c0eaef952e680862bf2bb"
+},
+{
+"text": "اطلب هسه",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 366,
+"h": 103,
+"sha256": "e99ffa3696c135928c1e44de6ecf58e56de862bdf2edd360b57eb9931c6d9b13"
+},
+{
+"text": "اطلب هسه",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 688,
+"h": 195,
+"sha256": "f048b1a9f109413001fc22bd168bee2a17ace757ecd2785c39b19b5ff6355105"
+},
+{
+"text": "اطلب هسه",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 413,
+"h": 117,
+"sha256": "af911346e928dad76cc162234c04b9f632e0ed96460b1003542b657175b46103"
+},
+{
+"text": "پيتزا",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 169,
+"h": 115,
+"sha256": "3510ce549de26264b07edca02403a6da98d65538566ce3baa8c413a229cd67e6"
+},
+{
+"text": "پيتزا",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 319,
+"h": 214,
+"sha256": "8b80b8a063800a96f7ba5441350993601fce440d0b943e129f4c0cc2a03b9c01"
+},
+{
+"text": "پيتزا",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 191,
+"h": 129,
+"sha256": "f02ccd91a7b4da3dc474237c30c08891eb58b6a20eac8281435b1d00ef776448"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 536,
+"h": 101,
+"sha256": "ce56ac8bbbac5484385f39029c2cebfc65b3b82b98319b9afc059e463766322a"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 1007,
+"h": 193,
+"sha256": "65675c15635f78d365041636ff83fd3e71206c25dbf6dd75ebed98f67f3daeab"
+},
+{
+"text": "بيت 2,000 - 3,000",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 604,
+"h": 115,
+"sha256": "53b17639896a552308f089b427cf3a73d2595ec0359d32905246ec3e27a5266a"
+},
+{
+"text": "جوعان؟",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 64,
+"shadow": 0.55,
+"direction": "rtl",
+"w": 256,
+"h": 106,
+"sha256": "890d0798426b5b90e399c1e1f4fa98c71cd8d796bd80d94a8b66e44084943a7a"
+},
+{
+"text": "جوعان؟",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 120,
+"shadow": 0,
+"direction": "rtl",
+"w": 482,
+"h": 199,
+"sha256": "b6b5c2e65b29121d2046fbb0bb136765e655f02baa08c19c72afc39aa16340d5"
+},
+{
+"text": "جوعان؟",
+"font": "Cairo-Variable.ttf@ExtraBold",
+"size": 72,
+"shadow": 0.85,
+"direction": "ltr",
+"w": 289,
+"h": 120,
+"sha256": "e2788a891de169e6f69a08b37111ee3f7e078e27b2c2f2a0695c8242f864e758"
+}
+]
+}

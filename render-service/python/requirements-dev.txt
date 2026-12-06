@@ -1,0 +1,5 @@
+# Test tools for the laptop (not the render image): installed next to requirements.txt in ~/.venvs/storyboard.
+#   pip install --only-binary=:all: -r requirements-dev.txt
+# Run:  python -m pytest -n auto            (see pytest.ini for the markers: fast, engine, reference)
+pytest==9.2.0
+pytest-xdist==3.8.0

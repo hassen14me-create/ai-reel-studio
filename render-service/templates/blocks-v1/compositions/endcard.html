@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ar" data-composition-variables='[
+  {"id":"endTitle","type":"string","label":"End card title (1-3 words)","default":"امشِ بثقة"},
+  {"id":"cta","type":"string","label":"Call to action","default":"اطلب الآن"},
+  {"id":"titleSize","type":"number","label":"Title font size (px, fitted by the service)","default":176},
+  {"id":"ctaSize","type":"number","label":"CTA font size (px, fitted by the service)","default":56},
+  {"id":"contact","type":"string","label":"Optional contact line (phone, address, handle), exactly as the client gave it","default":""},
+  {"id":"contactSize","type":"number","label":"Contact font size (px, fitted by the service)","default":46},
+  {"id":"accent","type":"color","label":"Accent colour","default":"#c9a35b"},
+  {"id":"accentHi","type":"color","label":"Accent highlight (derived)","default":"#f1dca4"},
+  {"id":"accentLo","type":"color","label":"Accent shadow (derived)","default":"#8a652a"},
+  {"id":"accentText","type":"color","label":"Accent text fallback (derived)","default":"#e3c27a"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <title>End card</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: "Amiri";
+          src: url("assets/fonts/Amiri-Bold.ttf") format("truetype");
+          font-weight: 700;
+          font-style: normal;
+        }
+        @font-face {
+          font-family: "Readex Pro";
+          src: url("assets/fonts/ReadexPro-VF.ttf") format("truetype");
+          font-weight: 160 700;
+          font-style: normal;
+        }
+        #root {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+        #ec-scrim {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            180deg,
+            rgba(10, 8, 6, 0.82) 0%,
+            rgba(10, 8, 6, 0.6) 34%,
+            rgba(10, 8, 6, 0.18) 55%,
+            rgba(10, 8, 6, 0) 66%
+          );
+        }
+        #ec-lockup {
+          --accent: #c9a35b;
+          --accent-hi: #f1dca4;
+          --accent-lo: #8a652a;
+          --accent-text: #e3c27a;
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 400px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        #ec-title {
+          display: flex;
+          flex-direction: row;
+          gap: 34px;
+          white-space: nowrap;
+          filter: drop-shadow(0 8px 26px rgba(0, 0, 0, 0.55));
+        }
+        /* Metallic gold lettering: a fixed gold ramp plus one moving sheen band. */
+        #ec-title .ec-word {
+          --sheen: -40%;
+          display: block;
+          font-family: "Amiri", serif;
+          font-weight: 700;
+          font-size: 176px;
+          line-height: 1.45;
+          color: var(--accent-text);
+          background-image:
+            linear-gradient(
+              112deg,
+              transparent calc(var(--sheen) - 14%),
+              rgba(255, 249, 230, 0.95) var(--sheen),
+              transparent calc(var(--sheen) + 14%)
+            ),
+            linear-gradient(176deg, var(--accent-hi) 8%, var(--accent) 48%, var(--accent-lo) 96%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+        #ec-rule {
+          width: 240px;
+          height: 3px;
+          margin-top: 4px;
+          background: var(--accent);
+          border-radius: 2px;
+        }
+        /* the whole lockup stays inside the safe zone: y 400 to at most ~860 */
+        #ec-contact {
+          margin-top: 18px;
+          font-family: "Readex Pro", sans-serif;
+          font-weight: 300;
+          font-size: 46px;
+          line-height: 1.3;
+          white-space: nowrap;
+          color: #f3ece0;
+          opacity: 0.9;
+          text-shadow: 0 4px 22px rgba(0, 0, 0, 0.6);
+        }
+        #ec-cta {
+          margin-top: 34px;
+          font-family: "Readex Pro", sans-serif;
+          font-weight: 300;
+          font-size: 56px;
+          line-height: 1.3;
+          white-space: nowrap;
+          color: #f3ece0;
+          text-shadow: 0 4px 22px rgba(0, 0, 0, 0.6);
+        }
+      </style>
+
+      <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+        <div id="ec-scrim"></div>
+        <div id="ec-lockup">
+          <div id="ec-title" lang="ar" dir="rtl">
+            <span class="ec-word" id="ec-w1">امشِ</span>
+            <span class="ec-word" id="ec-w2">بثقة</span>
+          </div>
+          <div id="ec-rule"></div>
+          <div id="ec-cta" lang="ar" dir="rtl">اطلب الآن</div>
+          <div id="ec-contact" dir="auto"></div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          // Text and colours come from variables (per-instance values written by the render service).
+          const v = window.__hyperframes.getVariables();
+          const lockup = document.querySelector("#ec-lockup");
+          if (v.accent) lockup.style.setProperty("--accent", v.accent);
+          if (v.accentHi) lockup.style.setProperty("--accent-hi", v.accentHi);
+          if (v.accentLo) lockup.style.setProperty("--accent-lo", v.accentLo);
+          if (v.accentText) lockup.style.setProperty("--accent-text", v.accentText);
+
+          // endTitle: 1-3 words, one gold span each. In RTL the first word sits on the right.
+          const words = String(v.endTitle || "").trim().split(/\s+/).filter(Boolean).slice(0, 3);
+          if (words.length) {
+            const title = document.querySelector("#ec-title");
+            title.textContent = "";
+            words.forEach((w, i) => {
+              const span = document.createElement("span");
+              span.className = "ec-word";
+              span.id = "ec-w" + (i + 1);
+              span.textContent = w;
+              title.appendChild(span);
+            });
+          }
+          const wordEls = Array.from(document.querySelectorAll("#ec-title .ec-word"));
+          if (v.titleSize) wordEls.forEach((el) => (el.style.fontSize = v.titleSize + "px"));
+          const cta = document.querySelector("#ec-cta");
+          if (v.cta) cta.textContent = v.cta;
+          if (v.ctaSize) cta.style.fontSize = v.ctaSize + "px";
+          const contact = document.querySelector("#ec-contact");
+          if (v.contact) {
+            contact.textContent = v.contact;
+            if (v.contactSize) contact.style.fontSize = v.contactSize + "px";
+          } else contact.style.display = "none";
+
+          // Local time: the host starts where the end card starts.
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo("#ec-scrim", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.out" }, 0);
+          // RTL: the first word (on the right) lands first; 0.15 s apart, as the reference's two words
+          wordEls.forEach((el, i) => {
+            tl.fromTo(el, { opacity: 0, y: 44, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 0.05 + 0.15 * i);
+          });
+          tl.fromTo("#ec-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 0.6);
+          tl.fromTo("#ec-cta", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.0);
+          if (v.contact) tl.fromTo("#ec-contact", { opacity: 0, y: 12 }, { opacity: 0.9, y: 0, duration: 0.5, ease: "power2.out" }, 1.3);
+          // the gold sheen crosses the title 1.9 s into the end card
+          tl.fromTo(wordEls, { "--sheen": "-40%" }, { "--sheen": "140%", duration: 1.2, ease: "power2.inOut", stagger: 0.12 }, 1.9);
+          window.__timelines["endcard"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

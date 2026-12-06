@@ -1,0 +1,286 @@
+{
+ "model": "moonshotai/kimi-k2.6",
+ "brief_model": "moonshotai/kimi-k2.6",
+ "started": "2026-11-14 17:19:00",
+ "cap_usd": 0.3,
+ "max_rounds": 3,
+ "vision_model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "dish_ar": "مقبلات مشكّلة",
+ "dish_en": "mixed fried appetizer platter: kubba, samosas, crispy rolls, grilled eggplant, fries and kebab patties",
+ "shop_ar": "مطعم الواحة",
+ "mood": "fun",
+ "photos": {
+  "photo": "~\\reel-harness\\assets\\test-platter.jpg"
+ },
+ "brief": {
+  "model": "moonshotai/kimi-k2.6",
+  "attempts": [
+   {
+    "usd": 0.00052,
+    "secs": 4.2,
+    "finish": "stop",
+    "words": 125,
+    "prompt_tokens": 517,
+    "completion_tokens": 262,
+    "reasoning_tokens": 0
+   }
+  ],
+  "usd": 0.00052,
+  "secs": 4.2,
+  "words": 125,
+  "text": "**Mood:** Loud, chaotic joy—like a table of friends fighting over the last kubba. Bouncy, unapologetic, slightly messy energy.\n\n**Photos:** \"The Pile\"—dense fried overload on silver tray; used as full-frame base with parallax layers separating kubba, samosas, eggplant into floating zones that snap back together.\n\n**Palette:** `#1A0F0A` (background, deep roast depth), `#E85D04` (accent, samosa fire), `#F4D03F` (glow, fry oil shimmer), `#FFFFFF` (text, clean contrast), `#2D5016` (secondary accent, those background leaves peeking through).\n\n**Highlight:** The overlapping pile—everything touching, everything shared. On-screen: «لكل شي نصيب» — «تعال خذلك» — «مطعم الواحة»\n\n**Story:** Hook: pile explodes upward then smashes back down with beat drop. Middle: each item pops individually—kubba bounce, samosa spin, eggplant sizzle—while text flickers. Close: everything lands back on tray, «مطعم الواحة» locks center, «تعالوا» pulses below."
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "kind": "first",
+   "usage": {
+    "prompt_tokens": 22674,
+    "completion_tokens": 9149,
+    "reasoning_tokens": 0
+   },
+   "usage_raw": {
+    "prompt_tokens": 22674,
+    "completion_tokens": 9149,
+    "total_tokens": 31823,
+    "cost": 0.0189155181,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 15191,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0189155181,
+     "upstream_inference_prompt_cost": 0.0039111581,
+     "upstream_inference_completions_cost": 0.01500436
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "model_usd": 0.01892,
+   "model_secs": 79.8,
+   "finish": "stop",
+   "max_tokens": 24000,
+   "code_chars": 22774,
+   "render_secs": 41.8,
+   "render_wait_secs": 0.0,
+   "exit": 0,
+   "video": {
+    "bytes": 22707753,
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "fps": "30/1",
+    "duration": 15.0,
+    "has_audio": true,
+    "video_duration": 15.0,
+    "mean_volume_db": -17.0,
+    "max_volume_db": -3.1
+   },
+   "result": "ok",
+   "checks": {
+    "ok": false,
+    "failed": [
+     "contract",
+     "text_in_frame",
+     "text_safe",
+     "change_every_2s"
+    ],
+    "not_checked": [],
+    "n_findings": 317,
+    "mode": "events.json + frames"
+   }
+  },
+  {
+   "round": 2,
+   "kind": "check-fix",
+   "usage": {
+    "prompt_tokens": 33543,
+    "completion_tokens": 8975,
+    "reasoning_tokens": 0
+   },
+   "usage_raw": {
+    "prompt_tokens": 33543,
+    "completion_tokens": 8975,
+    "total_tokens": 42518,
+    "cost": 0.0207223307,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 21802,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0207223307,
+     "upstream_inference_prompt_cost": 0.0060033307,
+     "upstream_inference_completions_cost": 0.014719
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "model_usd": 0.02072,
+   "model_secs": 87.0,
+   "finish": "stop",
+   "max_tokens": 24000,
+   "code_chars": 22301,
+   "render_secs": 74.1,
+   "render_wait_secs": 0.0,
+   "exit": 0,
+   "video": {
+    "bytes": 22990974,
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "fps": "30/1",
+    "duration": 15.0,
+    "has_audio": true,
+    "video_duration": 15.0,
+    "mean_volume_db": -17.0,
+    "max_volume_db": -3.0
+   },
+   "result": "ok",
+   "checks": {
+    "ok": false,
+    "failed": [
+     "contract",
+     "events_true",
+     "change_every_2s"
+    ],
+    "not_checked": [],
+    "n_findings": 3,
+    "mode": "events.json + frames"
+   }
+  },
+  {
+   "round": 3,
+   "kind": "check-fix",
+   "usage": {
+    "prompt_tokens": 32494,
+    "completion_tokens": 9104,
+    "reasoning_tokens": 0
+   },
+   "usage_raw": {
+    "prompt_tokens": 32494,
+    "completion_tokens": 9104,
+    "total_tokens": 41598,
+    "cost": 0.0202198675,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 22745,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0202198675,
+     "upstream_inference_prompt_cost": 0.0052893075,
+     "upstream_inference_completions_cost": 0.01493056
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "model_usd": 0.02022,
+   "model_secs": 109.2,
+   "finish": "stop",
+   "max_tokens": 24000,
+   "code_chars": 22637,
+   "render_secs": 1.4,
+   "render_wait_secs": 0.0,
+   "exit": 1,
+   "result": "failed: the script exited with code 1"
+  }
+ ],
+ "stop_reason": "max rounds reached",
+ "final_video": "round-2/reel.mp4 (copied to final.mp4)",
+ "vision": true,
+ "price_in_per_mtok": 0.65,
+ "price_out_per_mtok": 3.41,
+ "describe_usd": 0.000363,
+ "total_usd": 0.06074,
+ "cost_items": [
+  {
+   "label": "describe photos",
+   "usd": 0.000363,
+   "estimated": false
+  },
+  {
+   "label": "brief",
+   "usd": 0.000517,
+   "estimated": false
+  },
+  {
+   "label": "round 1 code",
+   "usd": 0.018916,
+   "estimated": false
+  },
+  {
+   "label": "round 2 code",
+   "usd": 0.020722,
+   "estimated": false
+  },
+  {
+   "label": "round 3 code",
+   "usd": 0.02022,
+   "estimated": false
+  }
+ ],
+ "cost_by_kind": {
+  "describe": 0.00036,
+  "brief": 0.00052,
+  "code": 0.05986,
+  "other": 0.0
+ },
+ "reasoning": "off",
+ "beats": {
+  "bpm": 100,
+  "beat_s": 0.6,
+  "layout": [
+   [
+    0.0,
+    4.2,
+    8.4
+   ],
+   12.6
+  ]
+ },
+ "final_round": 2,
+ "summary": {
+  "rounds_used": 3,
+  "total_usd": 0.0607,
+  "cost_by_kind": {
+   "describe": 0.00036,
+   "brief": 0.00052,
+   "code": 0.05986,
+   "other": 0.0
+  },
+  "render_secs_per_round": [
+   41.8,
+   74.1,
+   1.4
+  ],
+  "final_render_secs": 74.1,
+  "valid_videos": 2,
+  "has_final": true,
+  "final_checks": "fail: contract, events_true, change_every_2s",
+  "checks_by_round": {
+   "1": "contract,text_in_frame,text_safe,change_every_2s",
+   "2": "contract,events_true,change_every_2s"
+  },
+  "brief_words": 125
+ },
+ "telegram": "sent: message 66, 0 s, 22990974 bytes"
+}

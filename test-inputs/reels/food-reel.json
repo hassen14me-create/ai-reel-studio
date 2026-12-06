@@ -1,0 +1,19 @@
+{
+  "about": "TEST INPUTS ONLY. Part B first test (2026-10-16): food reel from test2 (one take cut into its review edit_ranges) and paidtest1 food s02/s04 (s01 copied a sign, s03 added dishes: not used). Texts approved by Hassan. 20 s is longer than the 18 s placeholder track, so the music is extended.",
+  "name": "food-test1",
+  "length": 20,
+  "music": { "src": "default", "bpm": 120, "beatOffset": 0, "offset": 0 },
+  "accent": "#c9a35b",
+  "shots": [
+    { "id": "p1close", "file": "paidtest1/food/shots/s02.mp4", "roles": ["hook", "build"], "speed": "slow", "about": "close push-in over the pastries, steam" },
+    { "id": "t2close", "file": "test2/food/shots/s01.mp4", "range": [3.0, 4.6], "roles": ["build"], "speed": "slow", "about": "test2: close on the pastry at the turn of the move" },
+    { "id": "t2push", "file": "test2/food/shots/s01.mp4", "range": [1.0, 3.0], "roles": ["build"], "speed": "slow", "about": "test2: push-in from wide" },
+    { "id": "t2pull", "file": "test2/food/shots/s01.mp4", "range": [4.6, 6.8], "roles": ["build"], "speed": "slow", "about": "test2: pull-back" },
+    { "id": "p1hero", "file": "paidtest1/food/shots/s04.mp4", "roles": ["hero"], "speed": "slow", "about": "eye-level platter, warm backlight, steam" },
+    { "id": "t2wide", "file": "test2/food/shots/s01.mp4", "range": [5.4, 8.0], "roles": ["end"], "speed": "slow", "about": "test2: pull-back ending on the whole platter in the restaurant" }
+  ],
+  "photos": [{ "id": "photo", "file": "../photo_2026-10-14_03-15-33.jpg", "move": "push" }],
+  "words": ["شهية", "مقرمشة", "لمّة حلوة"],
+  "offer": "اطلبها هسه",
+  "endcard": { "title": "سفرة اليوم", "cta": "اطلب الآن", "contact": null }
+}

@@ -1,0 +1,81 @@
+{
+  "name": "sweets",
+  "about": "Sweets & café: cream, rose and chocolate, Lemonada + Tajawal, a floral line pattern with twinkling sparkles, line-drawn cup; a light end card. Yugrug-style 6/8 (soft doum, tek, riq jingles) with santur-like hammered strings in maqam Rast on C. No punch-ins.",
+  "fonts": { "display": "Lemonada-Variable.ttf@Bold", "body": "Tajawal-ExtraBold.ttf", "script": "ArefRuqaa-Bold.ttf" },
+  "font_scale": { "display": 0.65 },
+  "palette": {
+    "cream": "#FFF8F0", "gold": "#F59AB3", "dark": "#4A2A20", "deep": "#3A2018", "shade": "#22110C", "ring": "#5A3426",
+    "tint": "#FBEDE2", "tint_alpha": 0.84, "pattern": "#E07D98", "particle": "#F4A9BD", "sheen": "#FFFFFF", "steam": "#FFFFFF",
+    "button_top": "#F7A7BC", "button_bottom": "#DD6688", "text_shadow": "#1E0E0A", "flash": "#FFFFFF",
+    "card_text": "#4A2A20", "card_accent": "#CF4F76", "card_shadow": 0.0, "button_text": "#FFFFFF",
+    "card_pill": "#4A2A20", "card_pill_text": "#FFF8F0", "panel": "#FFF7EF", "panel_alpha": 0.94, "leak": "#FFD2BE"
+  },
+  "accents": [
+    { "id": "rose", "about": "rose pink", "palette": {} },
+    { "id": "pistachio", "about": "pistachio green",
+      "palette": { "gold": "#B5D77E", "card_accent": "#5E8F33", "pattern": "#7FAE4A", "particle": "#C2DE96",
+                   "button_top": "#A8D06E", "button_bottom": "#6E9F3A" } }
+  ],
+  "pattern": "floral",
+  "particles": "sparkles",
+  "emblem": "cup",
+  "end_cards": ["stack", "panel", "arch"],
+  "blocks": ["closeup", "overview", "spotlight", "split", "list", "price"],
+  "hooks": ["pop", "kinetic", "calligraphy", "phrase"],
+  "labels": ["pill"],
+  "moves": ["drift", "tilt", "focus", "push", "pull"],
+  "moves_default": { "closeup": "drift", "overview": "tilt" },
+  "transitions": ["move", "leak", "dip", "arch"],
+  "prices": ["drop"],
+  "transition_len": { "leak": 0.9, "dip": 0.7, "arch": 0.8 },
+  "rules": { "min_beats": 4, "max_beats": 10, "calm_after_fast": 2.0, "max_flashes": 0 },
+  "limits": { "dur": { "hook": [2.4, 5.0] } },
+  "defaults": { "closeup": { "arrive": 1.0, "arrive_after_hook": 0.9 }, "spotlight": { "arrive": 1.0, "arrive_after_hook": 0.9, "dark_len": 0.8 }, "overview": { "pull": 2.0 } },
+
+  "music": {
+    "about": "6/8: eighth-note steps, three to a beat; D soft doum, T tek, R riq jingles.",
+    "bpm": 100, "steps_per_beat": 3, "start": 0.0, "tail": 1.2, "pattern": ["D", null, "TR", "D", "T", "R"],
+    "kit": { "D": { "sound": "doum", "gain": 0.6 }, "T": { "sound": "tek", "gain": 0.18 }, "R": { "sound": "riq", "gain": 0.2 } },
+    "ghost_gain": 0.0,
+    "notes": { "C3": 130.81, "G3": 196.0, "C4": 261.63, "D4": 293.66, "Eq4": 320.16, "F4": 349.23, "G4": 392.0, "A4": 440.0, "Bq4": 479.83, "C5": 523.25, "D5": 587.33 },
+    "phrases": [
+      ["C4", "D4", "Eq4", "F4", "G4", null, "A4", "G4", "F4", "Eq4", "D4", null],
+      ["G4", "A4", "Bq4", "C5", "Bq4", "A4", "G4", "F4", "Eq4", "D4", "C4", null]
+    ],
+    "melody": { "instrument": "santur", "len": 1.1, "bright": 0.75, "gain": 0.26, "stop_before_end_card": 0.1 },
+    "drone": { "instrument": "santur", "note": "C3", "every": 2.4, "len": 2.2, "bright": 0.4, "gain": 0.2 },
+    "ending": { "instrument": "santur", "notes": ["C5", "Bq4", "A4", "G4", "F4", "Eq4", "D4", "C4"], "every": 0.12, "len": 1.4, "bright": 0.75, "gain": 0.24 },
+    "final": [{ "instrument": "santur", "note": "C3", "before_button": 0.12, "len": 2.6, "bright": 0.4, "gain": 0.3 },
+              { "instrument": "santur", "note": "C4", "before_button": 0, "len": 2.6, "bright": 0.7, "gain": 0.26 }],
+    "button_doum": 0.6,
+    "master": { "drive": 1.1, "fade_in": 0.05, "fade_out": 0.7, "peak": 0.89 }
+  },
+
+  "sfx": {
+    "hook_word": { "sound": "pop", "f0": 1500, "f1": 700, "gain": 0.38 },
+    "hook_sub": { "sound": "sparkle", "freqs": [1568.0, 2093.0, 2637.0], "every": 0.05, "gain": 0.16, "offset": -0.05 },
+    "hook_exit": { "sound": "whoosh", "len": 0.6, "gain": 0.32, "offset": -0.05 },
+    "title": { "sound": "bell", "freqs": [1046.5, 1568.0], "gain": 0.2 },
+    "callout": { "sound": "pop", "f0": 1300, "f1": 600, "gain": 0.32 },
+    "callout_group": { "sound": "pop", "f0": 1200, "f0_step": 90, "f1": 600, "gain": 0.3 },
+    "camera_pan": { "sound": "whoosh", "len": 0.6, "gain": 0.25, "offset": 0.05, "min_move": 60 },
+    "camera_pull": { "sound": "whoosh", "len": 0.9, "gain": 0.32, "offset": 0, "min_zoom_out": 0.3 },
+    "end_card": { "sound": "whoosh", "len": 0.8, "up": false, "gain": 0.3 },
+    "name": { "sound": "bell", "freqs": [523.25, 783.99, 1046.5], "gain": 0.32 },
+    "sheen": { "sound": "sparkle", "freqs": [2093.0, 2637.0, 3136.0, 4186.0], "every": 0.06, "gain": 0.14 },
+    "phone": { "sound": "pop", "f0": 1400, "f1": 650, "gain": 0.36 },
+    "location": { "sound": "pop", "f0": 1250, "f1": 600, "gain": 0.32 },
+    "button": { "sound": "bell", "freqs": [1046.5, 1568.0], "gain": 0.3 },
+    "spotlight": { "sound": "sparkle", "freqs": [1318.5, 1568.0, 2093.0, 2637.0], "every": 0.07, "gain": 0.18 },
+    "script": { "sound": "sparkle", "freqs": [1046.5, 1318.5, 1568.0, 2093.0], "every": 0.14, "gain": 0.2 },
+    "list_line": { "sound": "pop", "f0": 1400, "f1": 700, "gain": 0.26 },
+    "price_badge": { "sound": "bell", "freqs": [1046.5, 1568.0], "gain": 0.24 },
+    "price_digit": { "sound": "pop", "f0": 1700, "f1": 900, "gain": 0.18 },
+    "ribbon": { "sound": "sparkle", "freqs": [1568.0, 2093.0, 2637.0], "every": 0.06, "gain": 0.16 },
+    "split": { "sound": "whoosh", "len": 0.5, "gain": 0.2 },
+    "focus": { "sound": "sparkle", "freqs": [2093.0, 2637.0], "every": 0.05, "gain": 0.14 },
+    "t_leak": { "sound": "sparkle", "freqs": [1046.5, 1318.5, 1568.0], "every": 0.12, "gain": 0.16 },
+    "t_dip": { "sound": "whoosh", "len": 0.8, "up": false, "gain": 0.22 },
+    "t_arch": { "sound": "whoosh", "len": 0.8, "gain": 0.24 }
+  }
+}

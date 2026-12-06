@@ -1,0 +1,300 @@
+{
+  "name": "Reel v2 bot 3: design post",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "html",
+              "type": "string"
+            },
+            {
+              "name": "size",
+              "type": "string"
+            },
+            {
+              "name": "photos",
+              "type": "string"
+            },
+            {
+              "name": "cutouts",
+              "type": "string"
+            },
+            {
+              "name": "colorMatch",
+              "type": "boolean"
+            },
+            {
+              "name": "caption",
+              "type": "string"
+            },
+            {
+              "name": "template",
+              "type": "number"
+            },
+            {
+              "name": "slots",
+              "type": "string"
+            },
+            {
+              "name": "shop",
+              "type": "string"
+            },
+            {
+              "name": "photoSet",
+              "type": "string"
+            },
+            {
+              "name": "sourceText",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "e3ec4018-94b4-4c4f-ac64-b5fe1ce0fccc",
+      "name": "When called by Reel v2 bot 1",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://render-v2:8080/design",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify(Object.assign(\n  { photoSet: $json.photoSet, cutouts: String($json.cutouts || '').split(',').map((s) => Number(s.trim())).filter((n) => n > 0), colorMatch: String($json.colorMatch) !== 'false', shop: String($json.shop ?? ''), caption: String($json.caption ?? ''), sourceText: String($json.sourceText ?? '') },\n  Number($json.template) > 0\n    ? { template: Number($json.template), slots: String($json.slots ?? '') }\n    : { photos: String($json.photos || '').split(',').map((s) => Number(s.trim())).filter((n) => n > 0), size: $json.size || 'post', html: $json.html }\n)) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "dda15d15-a357-4522-a2ca-936ca0c469cf",
+      "name": "Render design",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ee618ac5-3a3f-dd39-4d6f-05e6f0617863",
+              "leftValue": "={{ $json.statusCode === 201 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": false,
+        "options": {}
+      },
+      "id": "51ad372b-02e3-4379-ae95-f7650302e279",
+      "name": "Rendered?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=http://render-v2:8080/design/{{ $json.body.designId }}/image",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "id": "1e782fde-2ee8-46cb-b817-b698e33b6f94",
+      "name": "Download PNG",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        720,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendDocument",
+        "chatId": "CHAT_ID_HERE",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "additionalFields": {
+          "caption": "={{ String('🏪 ' + (($('Render design').first().json.body.shop || {}).name || 'بدون محل')).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "e32e57e2-0e45-449c-aa95-a247f158f0df",
+      "name": "Send file",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "CHAT_ID_HERE",
+        "text": "={{ String($('Render design').first().json.body.caption).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "6c150b02-2182-4b8c-80a3-7012fc6c11c6",
+      "name": "Send caption",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1200,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// What design_post / design_template tell the agent.\nconst r = $('Render design').first().json;\nreturn [{ json: { ok: true, designId: r.body.designId, size: r.body.size, shop: r.body.shop, ...(r.body.template ? { template: r.body.template } : {}), sentAs: 'a PNG file in Hassan\\'s chat, then the caption as a message', colorMatch: r.body.colorMatch, warnings: r.body.warnings || [] } }];"
+      },
+      "id": "9c6ae915-6278-443a-89c0-62d7529fbd43",
+      "name": "Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1440,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// The render was refused: the agent gets the reason and can fix its HTML.\nconst r = $input.first().json;\nreturn [{ json: { ok: false, error: (r.body && r.body.error) || ('HTTP ' + r.statusCode) } }];"
+      },
+      "id": "2ecebef0-39f3-4847-b394-a568c2695e36",
+      "name": "Result: refused",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        400
+      ]
+    }
+  ],
+  "connections": {
+    "When called by Reel v2 bot 1": {
+      "main": [
+        [
+          {
+            "node": "Render design",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Render design": {
+      "main": [
+        [
+          {
+            "node": "Rendered?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Rendered?": {
+      "main": [
+        [
+          {
+            "node": "Download PNG",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Result: refused",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download PNG": {
+      "main": [
+        [
+          {
+            "node": "Send file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send file": {
+      "main": [
+        [
+          {
+            "node": "Send caption",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send caption": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false
+}

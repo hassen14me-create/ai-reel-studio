@@ -1,0 +1,552 @@
+{
+  "id": "8A4EPLHDRbsP2un9",
+  "name": "RS Approve",
+  "nodes": [
+    {
+      "id": "32a4f392-056e-23a2-af1b-771a3381751f",
+      "name": "In",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "1309dae8-0988-293f-7616-aa4476577011",
+      "name": "Ctx",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO exec_context (execution_id, workflow, shop_id, order_id) VALUES ($1, $2, $3::uuid, $4::uuid)\nON CONFLICT (execution_id) DO UPDATE SET shop_id = COALESCE(EXCLUDED.shop_id, exec_context.shop_id), order_id = COALESCE(EXCLUDED.order_id, exec_context.order_id)",
+        "options": {
+          "queryReplacement": "={{ [$execution.id, $workflow.name, $json.shop_id, $json.button.order_id ?? null] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "072374c2-376f-7848-d293-195294111224",
+      "name": "Approve",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE orders SET status = 'approved', render_attempts = 0, updated_at = now()\nWHERE id = $1::uuid AND shop_id = $2::uuid AND status = 'card_shown' AND card_version = $3::int AND (changed_at IS NULL OR changed_at <= card_shown_at)\nRETURNING id, (SELECT language FROM shops WHERE id = $2::uuid) AS language",
+        "options": {
+          "queryReplacement": "={{ [$('In').first().json.button.order_id, $('In').first().json.shop_id, $('In').first().json.button.version] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "87ea0563-71e2-6bb2-84b7-f794bdddfc08",
+      "name": "Approved",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "db153cbf-6bc8-25af-30bc-6a068d6a046d",
+              "leftValue": "={{ !!($json.id) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "09dbfdbc-a859-15b5-c565-e72c1b0ef4ee",
+      "name": "Production Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "const e = $('In').first().json;\nreturn [{ json: { order_id: e.button.order_id, shop_id: e.shop_id } }];\n"
+      }
+    },
+    {
+      "id": "f69c0bd4-f81b-cfa7-cb45-13bb6adcf54f",
+      "name": "Start Production",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "CDGXg7CshShqIZHd",
+          "cachedResultName": "RS Production"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "17c7acb8-551f-dbf2-4cb6-f4d2ec783cb2",
+      "name": "Making",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// What the code itself says to a shop (the agent writes everything else). Keys are the shop's language: ar-iq Iraqi, ar other Arabic, en English.\nconst STRINGS = {\n  'ar-iq': {\n    card: 'هذي الصور. أسوي الفيديو؟', make_it: 'سويه', change: 'أغير شي', approve: 'تمام، عجبني',\n    making: 'تمام، دا أسوي الفيديو هسه. من يخلص أدزه إلك هنا.', busy: 'الفيديو دا ينسوى هسه، من يخلص أدزه إلك هنا.',\n    video_ready: 'خلص الفيديو. شوفه وكلي شرايك.', delivered: 'عاشت إيدك، وصل الفيديو. أي وقت تريد غيره دز الصور.',\n    error: 'صار عندنا خلل بسيط ودا نصلحه هسه. راح أرجعلك من يخلص.',\n    blocked: 'هذا البوت مو متاح لحسابك هسه. تواصل ويانا حتى نفعّله إلك.',\n  },\n  ar: {\n    card: 'هذه الصور. هل أبدأ بتجهيز الفيديو؟', make_it: 'ابدأ', change: 'تغيير شيء', approve: 'موافق',\n    making: 'تمام، جارٍ تجهيز الفيديو الآن. سأرسله إليك هنا فور انتهائه.', busy: 'الفيديو قيد التجهيز الآن، وسأرسله إليك هنا فور انتهائه.',\n    video_ready: 'الفيديو جاهز. شاهده وأخبرني برأيك.', delivered: 'تم، شكرًا لك. أرسل الصور متى أردت فيديو جديدًا.',\n    error: 'حدث خلل بسيط ونعمل على إصلاحه الآن. سأعود إليك فور انتهائه.',\n    blocked: 'هذا البوت غير متاح لحسابك حاليًا. تواصل معنا ليتم تفعيله لك.',\n  },\n  en: {\n    card: 'Here are the images. Shall I make the video?', make_it: 'Make it', change: 'Change something', approve: 'Approve',\n    making: 'Great, I am making the video now. I will send it here when it is ready.', busy: 'The video is being made now. I will send it here when it is ready.',\n    video_ready: 'Your video is ready. Have a look and tell me what you think.', delivered: 'Done, thank you. Send photos any time you want a new one.',\n    error: 'We hit a small problem and are fixing it now. I will get back to you soon.',\n    blocked: 'This bot is not available for your account yet. Please get in touch with us to have it switched on.',\n  },\n};\nconst say = (language, key) => (STRINGS[language] || STRINGS['ar-iq'])[key];\nconst e = $('In').first().json;\nreturn [{ json: { shop_id: e.shop_id, order_id: e.button.order_id, text: say($('Approve').first().json.language, 'making') } }];\n"
+      }
+    },
+    {
+      "id": "531344fc-dd42-7d56-f878-6df72cb69fec",
+      "name": "Say Making",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1820,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "07YIWKbu17Q7YzS1",
+          "cachedResultName": "RS Send"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "80651313-7f7e-057f-bb16-ac455e1e5eeb",
+      "name": "Order State",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        1040,
+        170
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT s.language, (SELECT status FROM orders WHERE id = $2::uuid AND shop_id = $1::uuid) AS pressed_status,\n  (SELECT jsonb_build_object('id', o.id, 'status', o.status) FROM orders o WHERE o.shop_id = $1::uuid AND o.card_version > 0 ORDER BY o.card_shown_at DESC NULLS LAST LIMIT 1) AS newest\nFROM shops s WHERE s.id = $1::uuid",
+        "options": {
+          "queryReplacement": "={{ [$('In').first().json.shop_id, $('In').first().json.button.order_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "21a521f5-fda4-f527-e1ee-3ad4238d5c5f",
+      "name": "Stale",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        170
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// The button did not match the latest card. A double tap on a card being made is told so; a card already finished is left alone; any other gets the newest card again.\n// What the code itself says to a shop (the agent writes everything else). Keys are the shop's language: ar-iq Iraqi, ar other Arabic, en English.\nconst STRINGS = {\n  'ar-iq': {\n    card: 'هذي الصور. أسوي الفيديو؟', make_it: 'سويه', change: 'أغير شي', approve: 'تمام، عجبني',\n    making: 'تمام، دا أسوي الفيديو هسه. من يخلص أدزه إلك هنا.', busy: 'الفيديو دا ينسوى هسه، من يخلص أدزه إلك هنا.',\n    video_ready: 'خلص الفيديو. شوفه وكلي شرايك.', delivered: 'عاشت إيدك، وصل الفيديو. أي وقت تريد غيره دز الصور.',\n    error: 'صار عندنا خلل بسيط ودا نصلحه هسه. راح أرجعلك من يخلص.',\n    blocked: 'هذا البوت مو متاح لحسابك هسه. تواصل ويانا حتى نفعّله إلك.',\n  },\n  ar: {\n    card: 'هذه الصور. هل أبدأ بتجهيز الفيديو؟', make_it: 'ابدأ', change: 'تغيير شيء', approve: 'موافق',\n    making: 'تمام، جارٍ تجهيز الفيديو الآن. سأرسله إليك هنا فور انتهائه.', busy: 'الفيديو قيد التجهيز الآن، وسأرسله إليك هنا فور انتهائه.',\n    video_ready: 'الفيديو جاهز. شاهده وأخبرني برأيك.', delivered: 'تم، شكرًا لك. أرسل الصور متى أردت فيديو جديدًا.',\n    error: 'حدث خلل بسيط ونعمل على إصلاحه الآن. سأعود إليك فور انتهائه.',\n    blocked: 'هذا البوت غير متاح لحسابك حاليًا. تواصل معنا ليتم تفعيله لك.',\n  },\n  en: {\n    card: 'Here are the images. Shall I make the video?', make_it: 'Make it', change: 'Change something', approve: 'Approve',\n    making: 'Great, I am making the video now. I will send it here when it is ready.', busy: 'The video is being made now. I will send it here when it is ready.',\n    video_ready: 'Your video is ready. Have a look and tell me what you think.', delivered: 'Done, thank you. Send photos any time you want a new one.',\n    error: 'We hit a small problem and are fixing it now. I will get back to you soon.',\n    blocked: 'This bot is not available for your account yet. Please get in touch with us to have it switched on.',\n  },\n};\nconst say = (language, key) => (STRINGS[language] || STRINGS['ar-iq'])[key];\nconst e = $('In').first().json;\nconst s = $input.first().json;\nif (['approved', 'rendering'].includes(s.pressed_status)) return [{ json: { go: 'say', shop_id: e.shop_id, order_id: e.button.order_id, text: say(s.language, 'busy') } }];\nif (['sent', 'delivered'].includes(s.pressed_status)) return [{ json: { go: 'nothing' } }];\nif (s.newest && ['draft', 'card_shown'].includes(s.newest.status)) return [{ json: { go: 'card', shop_id: e.shop_id, order_id: s.newest.id, language: s.language } }];\nreturn [{ json: { go: 'nothing' } }];\n"
+      }
+    },
+    {
+      "id": "d498d57d-a0f6-cbad-63eb-12abdbc0670a",
+      "name": "Stale Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1560,
+        170
+      ],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "renameOutput": true,
+              "outputKey": "say",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "afb45090-e454-838f-f22a-605b2ad681d4",
+                    "leftValue": "={{ $json.go }}",
+                    "rightValue": "say",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "card",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "e62b8344-ec44-7c40-4f4c-fe029cf26fdf",
+                    "leftValue": "={{ $json.go }}",
+                    "rightValue": "card",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5b1e0036-b940-1dc8-dde4-64a3e7f9a3f8",
+      "name": "Say Busy",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1820,
+        170
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "07YIWKbu17Q7YzS1",
+          "cachedResultName": "RS Send"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "a07cf0f4-2932-6650-1cba-cfde16520b43",
+      "name": "Reissue Card",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        1820,
+        340
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE orders SET card_version = card_version + 1, status = 'card_shown', card_shown_at = now(), updated_at = now()\nWHERE id = $1::uuid AND shop_id = $2::uuid RETURNING id, card_version, card_line, card_strings, card_images",
+        "options": {
+          "queryReplacement": "={{ [$json.order_id, $json.shop_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "7ac044f9-e43d-7c9f-0ad2-b500fb671730",
+      "name": "Newest Card",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// What the code itself says to a shop (the agent writes everything else). Keys are the shop's language: ar-iq Iraqi, ar other Arabic, en English.\nconst STRINGS = {\n  'ar-iq': {\n    card: 'هذي الصور. أسوي الفيديو؟', make_it: 'سويه', change: 'أغير شي', approve: 'تمام، عجبني',\n    making: 'تمام، دا أسوي الفيديو هسه. من يخلص أدزه إلك هنا.', busy: 'الفيديو دا ينسوى هسه، من يخلص أدزه إلك هنا.',\n    video_ready: 'خلص الفيديو. شوفه وكلي شرايك.', delivered: 'عاشت إيدك، وصل الفيديو. أي وقت تريد غيره دز الصور.',\n    error: 'صار عندنا خلل بسيط ودا نصلحه هسه. راح أرجعلك من يخلص.',\n    blocked: 'هذا البوت مو متاح لحسابك هسه. تواصل ويانا حتى نفعّله إلك.',\n  },\n  ar: {\n    card: 'هذه الصور. هل أبدأ بتجهيز الفيديو؟', make_it: 'ابدأ', change: 'تغيير شيء', approve: 'موافق',\n    making: 'تمام، جارٍ تجهيز الفيديو الآن. سأرسله إليك هنا فور انتهائه.', busy: 'الفيديو قيد التجهيز الآن، وسأرسله إليك هنا فور انتهائه.',\n    video_ready: 'الفيديو جاهز. شاهده وأخبرني برأيك.', delivered: 'تم، شكرًا لك. أرسل الصور متى أردت فيديو جديدًا.',\n    error: 'حدث خلل بسيط ونعمل على إصلاحه الآن. سأعود إليك فور انتهائه.',\n    blocked: 'هذا البوت غير متاح لحسابك حاليًا. تواصل معنا ليتم تفعيله لك.',\n  },\n  en: {\n    card: 'Here are the images. Shall I make the video?', make_it: 'Make it', change: 'Change something', approve: 'Approve',\n    making: 'Great, I am making the video now. I will send it here when it is ready.', busy: 'The video is being made now. I will send it here when it is ready.',\n    video_ready: 'Your video is ready. Have a look and tell me what you think.', delivered: 'Done, thank you. Send photos any time you want a new one.',\n    error: 'We hit a small problem and are fixing it now. I will get back to you soon.',\n    blocked: 'This bot is not available for your account yet. Please get in touch with us to have it switched on.',\n  },\n};\nconst say = (language, key) => (STRINGS[language] || STRINGS['ar-iq'])[key];\n// The card: the images and the Make it button, nothing else. The shop never reads or approves the on-screen words (the render service's director writes them); the shop's own\n// facts (price, offer, phone, address, delivery, hours) and any words it dictated itself are kept in the order for the render, not shown.\nconst SLOTS = ['shop_name', 'headline', 'tagline', 'price', 'offer', 'address', 'hours', 'delivery', 'phone', 'cta'];\nconst REQUIRED = ['shop_name'];\nfunction cleanStrings(args) {\n  const out = {};\n  for (const s of SLOTS) {\n    const v = typeof args?.[s] === 'string' ? args[s].trim() : '';\n    if (v) out[s] = v;\n  }\n  return out;\n}\nfunction cardMessage({ shop_id, order_id, version, images, language }) {\n  return {\n    shop_id, order_id, text: say(language, 'card'), images,\n    buttons: [{ label: say(language, 'make_it'), action: 'make_it', order_id, version }, { label: say(language, 'change'), action: 'card_change', order_id, version }],\n  };\n}\nconst p = $('Stale').first().json;\nconst o = $input.first().json;\nreturn [{ json: cardMessage({ shop_id: p.shop_id, order_id: o.id, version: o.card_version, images: o.card_images, language: p.language }) }];\n"
+      }
+    },
+    {
+      "id": "1a0e2bed-f1bc-fd2e-3405-71256218c8fe",
+      "name": "Send Newest",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2340,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "07YIWKbu17Q7YzS1",
+          "cachedResultName": "RS Send"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    }
+  ],
+  "connections": {
+    "In": {
+      "main": [
+        [
+          {
+            "node": "Ctx",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ctx": {
+      "main": [
+        [
+          {
+            "node": "Approve",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approve": {
+      "main": [
+        [
+          {
+            "node": "Approved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved": {
+      "main": [
+        [
+          {
+            "node": "Production Input",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Order State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Production Input": {
+      "main": [
+        [
+          {
+            "node": "Start Production",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Production": {
+      "main": [
+        [
+          {
+            "node": "Making",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Making": {
+      "main": [
+        [
+          {
+            "node": "Say Making",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Order State": {
+      "main": [
+        [
+          {
+            "node": "Stale",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stale": {
+      "main": [
+        [
+          {
+            "node": "Stale Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Stale Route": {
+      "main": [
+        [
+          {
+            "node": "Say Busy",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reissue Card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reissue Card": {
+      "main": [
+        [
+          {
+            "node": "Newest Card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Newest Card": {
+      "main": [
+        [
+          {
+            "node": "Send Newest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "Gg2VnHKXqL3SMnB0"
+  }
+}

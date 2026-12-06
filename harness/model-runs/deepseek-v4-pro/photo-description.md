@@ -1,0 +1,5 @@
+1) Top: Whole roasted chicken atop spiced rice with peas and potatoes, centered on silver tray. Camera: direct overhead. Colors: golden-brown chicken, beige rice, green peas, silver tray. Tray centered at 0.5w x 0.5h, diameter ~0.8w. Background: white marble. Empty space: top and bottom thirds for text.
+
+2) Scene: Same dish, chicken slightly angled for depth. Camera: 45-degree slant, slightly elevated. Colors: warm browns, golden rice, metallic tray. Tray centered at 0.5w x 0.5h, diameter ~0.75w. Background: blurred white marble. Empty space: upper left and lower right diagonals for text.
+
+3) Side: Chicken and rice viewed from low angle, emphasizing height. Camera: 30-degree side view, eye-level with tray rim. Colors: rich browns, rice texture visible, tray gleam. Tray centered at 0.5w x 0.6h (lowered), diameter ~0.7w. Background: white marble table edge visible. Empty space: top third and left side for text.

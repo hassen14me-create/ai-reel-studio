@@ -1,0 +1,236 @@
+{
+  "name": "food",
+  "about": "Restaurants and food. This file holds what every food pack shares: the limits, the block defaults, the positions, the end-card layouts and the mix rules. The look and the sound (fonts, colours, pattern, emblem, music, sound effects) come from a pack in styles/food/, chosen per shop in its profile (videoLook); without one, the home-cooking pack, which is the reference reel's look.",
+  "fps": 30,
+  "photo_finish": { "contrast": 1.04, "unsharp": [1.5, 50, 2] },
+  "steam": true,
+  "packs": { "default": "home", "known": ["home", "grill", "sweets"] },
+  "menus": {
+    "about": "What a pack may use in the middle of a video when it says nothing: each pack lists its own moves, transitions and price styles.",
+    "moves": ["push", "pull"], "transitions": ["move"], "prices": ["drop"],
+    "moves_default": { "closeup": "push", "spotlight": "push", "overview": "pull" }
+  },
+  "transition_len": { "move": 0, "cut": 0, "flash": 0.12, "dip": 0.5, "leak": 0.8, "arch": 0.6, "push": 0.45, "zoom": 0.4 },
+  "track": {
+    "about": "Track mode (track.py): the music at the synthesized music's level before mastering, so the effects keep their balance; crossfades at the joints; the end card's reveals may move early/late seconds so a track's final hit lands on the button; effects snap to the track's half-beats when that moves them early/late at most; the music dips db under hits of min_gain or more.",
+    "level_lufs": -16.5, "crossfade": 0.03, "fade_in": 0.03,
+    "master": { "lufs": -14, "true_peak": -2 },
+    "shift": { "early": 0.6, "late": 1.2 },
+    "snap": { "early": 0.03, "late": 0.06 },
+    "duck": { "db": 4, "attack": 0.01, "hold": 0.15, "release": 0.15, "min_gain": 0.45 }
+  },
+
+  "limits": {
+    "total": [8, 40],
+    "scenes": [3, 8],
+    "dur": { "hook": [2.4, 4.5], "closeup": [1.2, 8], "overview": [3, 8], "end_card": [4.5, 8], "spotlight": [2.0, 6], "punch": [1.5, 4],
+             "split": [2.0, 6], "list": [2.5, 8], "price": [2.0, 6] },
+    "zoom": [1.0, 1.8],
+    "max_upscale": 1.45,
+    "callouts_per_scene": 4,
+    "callouts_at_once": 4,
+    "chars": { "hook_word": 10, "hook_words": 3, "kinetic_words": 4, "sub": 24, "title": 18, "label": 18, "summary": 32, "cta": 12,
+               "list_line": 22, "list_title": 18, "price": 14, "price_unit": 10, "price_label": 18, "ribbon": 14, "info_line": 34 },
+    "camera_spill": 0.8
+  },
+
+  "defaults": {
+    "hook": { "pop_at": 0.3, "pop_every": 0.4, "pop_len": 0.45, "sub_at": 1.5, "sub_len": 0.55, "exit_len": 0.4, "zoom_from": 1.55 },
+    "kinetic": { "first_at": 0.2, "pop_len": 0.3, "out_len": 0.15, "tilt": 7, "sub_beats": 0.5, "sub_len": 0.5, "exit_len": 0.4 },
+    "closeup": { "zoom": 1.75, "arrive": 0.7, "arrive_after_hook": 0.6, "drift": 0.05, "callout_after": 0.3, "callout_until": 0.05 },
+    "spotlight": { "zoom": 1.45, "arrive": 0.7, "arrive_after_hook": 0.6, "drift": 0.04, "dark_before": 0.2, "dark_len": 0.5, "label_after": 0.25, "out_len": 0.35 },
+    "punch": { "steps": 3, "every": 1, "zooms": { "2": [1.3, 1.65], "3": [1.2, 1.45, 1.7] }, "snap": 0.12, "flash": 0.08, "drift": 0.03 },
+    "overview": { "zoom": 1.0, "pull": 1.6, "zoom_end": 1.07, "first_after_pull": 0.15, "stagger": 0.2, "until_before_end": 0.05 },
+    "bar": { "grow": 0.35, "out": 0.25 },
+    "drift": { "zoom": 1.35, "min_zoom": 1.25, "amp": 45, "roll": 2.5, "arrive": 0.6, "dir": [0.8, -0.6] },
+    "tilt": { "zoom": 1.5, "zoom_overview": 1.2, "arrive_frac": 0.6, "hold": 0.25, "up": 0.45, "min_travel": 120 },
+    "focus": { "arrive": 0.45, "snap": 0.22, "blur": 22 },
+    "split": { "zoom": { "2": 1.55, "3": 1.7 }, "drift": 30, "stagger": 0.12, "slide": 0.45, "label_at": 0.7, "label_out": 0.1 },
+    "list": { "title_at": 0.3, "first": 0.6, "wipe": 0.45, "out": 0.3, "min_lines": 2, "max_lines": 5 },
+    "price": { "badge_at": 0.3, "digits_at": 0.75, "every": 0.09, "slam_len": 0.2, "out": 0.3 },
+    "stamp": { "first_at": 0.2, "rot": -5, "land": 0.16, "sub_beats": 1, "sub_len": 0.5, "exit_len": 0.4 },
+    "calligraphy": { "first_at": 0.2, "reveal": 1.1, "sub_beats": 0.5, "sub_len": 0.5, "exit_len": 0.4 },
+    "phrase": { "first_at": 0.2, "reveal": 0.7, "sub_beats": 1, "sub_len": 0.7, "exit_len": 0.4 },
+    "ribbon": { "at": 0.3, "before_end": 0.25 },
+    "title": { "at": 0.05, "len": 0.55 },
+    "watermark": { "at": 0.2, "len": 0.5 },
+    "overlay_out": { "before_end": 0.2, "len": 0.3 },
+    "steam": { "at": 0.3, "len": 0.7 }
+  },
+
+  "end_cards": {
+    "stack": {
+      "about": "The reference's centred stack on the blurred photo: emblem (the shop's logo, else the pack's line drawing), name with a sheen, divider, summary, phone pill, address, button. Times are seconds from the end card's start.",
+      "background": "blur", "fade": 0.8, "show": 0.6, "positions": "end_card",
+      "elements": [
+        { "id": "house", "enter": "draw", "at": 0.65, "fx": [1.2, 1.7] },
+        { "id": "name", "enter": "pop", "at": [1.05, 1.6], "sheen": [1.95, 2.55] },
+        { "id": "divider", "enter": "grow", "at": [1.5, 1.9] },
+        { "id": "summary", "enter": "wipe", "at": [1.65, 2.15] },
+        { "id": "phone", "enter": "pop", "at": [2.2, 2.65] },
+        { "id": "loc1", "enter": "wipe", "at": [2.65, 3.15] },
+        { "id": "loc2", "enter": "wipe", "at": [2.85, 3.35] },
+        { "id": "button", "enter": "pop", "at": [3.35, 3.85], "pulse": [3.9, 4.2] }
+      ]
+    },
+    "panel": {
+      "about": "The dish stays in view (the camera settles on it, higher in the frame); the emblem and the summary over the top, the name, phone, address and button in a panel at the bottom of the safe zone. Safe layout only.",
+      "background": "photo", "fade": 0.8, "show": 0.2, "positions": "end_card_panel", "camera": { "zoom": 1.3, "plate_y": 560 },
+      "elements": [
+        { "id": "panel", "enter": "rise", "at": [0.2, 0.75] },
+        { "id": "house", "enter": "draw", "at": 0.5, "fx": [1.05, 1.55] },
+        { "id": "summary", "enter": "wipe", "at": [0.95, 1.45] },
+        { "id": "name", "enter": "pop", "at": [0.75, 1.3], "sheen": [1.7, 2.3] },
+        { "id": "divider", "enter": "grow", "at": [1.2, 1.6] },
+        { "id": "phone", "enter": "pop", "at": [1.55, 2.0] },
+        { "id": "loc1", "enter": "wipe", "at": [1.95, 2.45] },
+        { "id": "loc2", "enter": "wipe", "at": [2.15, 2.65] },
+        { "id": "button", "enter": "pop", "at": [2.6, 3.1], "pulse": [3.15, 3.45] }
+      ]
+    },
+    "arch": {
+      "about": "The dish framed in a doorway arch at the top (the camera settles on it), the name, phone, address and button under it on the blurred photo. Safe layout only.",
+      "background": "blur", "fade": 0.8, "show": 0.3, "positions": "end_card_arch", "camera": { "zoom": 1.3, "plate_y": 545 },
+      "elements": [
+        { "id": "arch", "enter": "open", "at": [0.3, 0.95] },
+        { "id": "name", "enter": "pop", "at": [0.8, 1.35], "sheen": [1.75, 2.35] },
+        { "id": "phone", "enter": "pop", "at": [1.3, 1.75] },
+        { "id": "loc1", "enter": "wipe", "at": [1.7, 2.2] },
+        { "id": "loc2", "enter": "wipe", "at": [1.9, 2.4] },
+        { "id": "button", "enter": "pop", "at": [2.35, 2.85], "pulse": [2.9, 3.2] }
+      ]
+    },
+    "phone": {
+      "about": "The phone number is the hero: a big pill whose digits drop in one by one; the emblem, name and summary above, the address and button under it. Safe layout only.",
+      "background": "blur", "fade": 0.8, "show": 0.6, "positions": "end_card_phone",
+      "elements": [
+        { "id": "house", "enter": "draw", "at": 0.6, "fx": [1.15, 1.65] },
+        { "id": "name", "enter": "pop", "at": [0.9, 1.45], "sheen": [1.85, 2.45] },
+        { "id": "summary", "enter": "wipe", "at": [1.25, 1.75] },
+        { "id": "phone", "enter": "drop", "at": [1.55, 2.0] },
+        { "id": "loc1", "enter": "wipe", "at": [2.85, 3.35] },
+        { "id": "loc2", "enter": "wipe", "at": [3.05, 3.55] },
+        { "id": "button", "enter": "pop", "at": [3.45, 3.95], "pulse": [4.0, 4.3] }
+      ]
+    }
+  },
+
+  "layouts": {
+    "reference": {
+      "about": "The reference reel's positions, for the reproduction test only: the watermark, two overview labels and the lower end card sit outside the safe zone.",
+      "gradients": { "top": 760, "bottom": 1420 },
+      "hook": { "words_y": 300, "words_size": 150, "gap": 46, "sub_y": 460, "sub_size": 84, "rise": 120 },
+      "title": { "y": 290, "size": 160 },
+      "watermark": { "y": 1715, "size": 56 },
+      "callout": { "size": 50, "pill_h": 82 },
+      "end_card": {
+        "house": [470, 0.72], "logo_box": [420, 230], "name": [735, 220], "name_min": 110, "name_width": 980, "divider": 860,
+        "summary": [945, 64], "phone": [1115, 80, 370, 66], "loc1": [1272, 64], "loc2": [1352, 58], "loc_width": 980,
+        "button": [1530, 100, 260, 70]
+      }
+    },
+    "safe": {
+      "about": "Every text, label, pill and button inside the safe zone (x 65-1015, y 270-1250) while it is at least half visible. Positions: [y, size]; house = the emblem's spot [y, scale]; phone and button [y, text size, half width, half height]; panel [x0, y0, x1, y1, corner].",
+      "gradients": { "top": 860, "bottom": 1420 },
+      "hook": { "words_y": 430, "words_size": 150, "gap": 46, "sub_y": 590, "sub_size": 84, "rise": 120 },
+      "kinetic": { "y": 480, "size": 230, "min": 110, "sub_y": 680, "sub_size": 80, "rise": 120, "shadow": 0.85 },
+      "title": { "y": 395, "size": 160 },
+      "watermark": { "y": 508, "size": 50 },
+      "callout": { "size": 50, "pill_h": 82 },
+      "bar": { "size": 48, "h": 74, "pad": 30, "tab": 10 },
+      "spotlight": { "r0": 175, "r1": 500, "dark": 0.82, "ring": 3, "gap": 255, "pill": [70, 112], "bar": [66, 104] },
+      "stamp": { "y": 520, "size": 120, "sub_y": 730, "sub_size": 76, "rise": 120 },
+      "script": { "y": 520, "size": 170, "min": 90, "sub_y": 730, "sub_size": 76, "rise": 120, "title_size": 150 },
+      "phrase": { "y": 520, "size": 170, "min": 90, "sub_y": 730, "sub_size": 76, "rise": 120, "shadow": 0.85 },
+      "list": { "title_y": 620, "title_size": 96, "y": 760, "gap": 104, "size": 62, "bullet": 12 },
+      "price": { "y": 860, "label_y": 590, "label_size": 66, "digits_y": 830, "size": 190, "min": 96, "unit_y": 985, "unit_size": 60, "badge": [400, 190, 44] },
+      "ribbon": { "x": 830, "y": 1110, "angle": -28, "size": 54 },
+      "split": { "line": 6, "label_size": 46, "bands": { "2": [0, 960, 1920], "3": [0, 660, 1120, 1920] },
+                 "labels": { "2": [880, 1040], "3": [580, 1040, 1200] } },
+      "end_card": {
+        "house": [392, 0.56], "logo_box": [380, 190], "name": [590, 190], "name_min": 100, "name_width": 930, "divider": 700,
+        "summary": [770, 58], "phone": [884, 72, 340, 60], "loc1": [1002, 56], "loc2": [1068, 50], "loc_width": 930,
+        "button": [1172, 88, 240, 60],
+        "info": { "y": [850, 916, 982, 1048], "size": [52, 52, 50, 50], "width": 930 }
+      },
+      "end_card_panel": {
+        "panel": [70, 760, 1010, 1240, 44], "house": [362, 0.4], "logo_box": [380, 136], "summary": [476, 52],
+        "name": [840, 118], "name_min": 70, "name_width": 860, "divider": 905,
+        "phone": [970, 58, 300, 46], "loc1": [1044, 46], "loc2": [1094, 42], "loc_width": 860,
+        "button": [1172, 64, 210, 42],
+        "info": { "y": [945, 995, 1045, 1095], "size": [42, 42, 40, 40], "width": 880 }
+      },
+      "end_card_arch": {
+        "arch": [150, 300, 930, 790], "name": [872, 118], "name_min": 70, "name_width": 900,
+        "phone": [962, 58, 300, 46], "loc1": [1038, 46], "loc2": [1088, 42], "loc_width": 900,
+        "button": [1176, 64, 210, 42], "logo_box": [300, 120],
+        "info": { "y": [952, 999, 1046, 1093], "size": [42, 42, 40, 40], "width": 900 }
+      },
+      "end_card_phone": {
+        "house": [360, 0.34], "logo_box": [320, 110], "name": [470, 116], "name_min": 70, "name_width": 930, "summary": [560, 50],
+        "phone": [790, 100, 400, 84], "call": [646, 40], "loc1": [932, 50], "loc2": [990, 46], "loc_width": 930, "button": [1150, 84, 240, 58]
+      }
+    }
+  },
+
+  "safe_zone": { "x0": 65, "x1": 1015, "y0": 270, "y1": 1250 },
+
+  "label_offsets": [[-30, -135], [40, -120], [-30, 130], [60, 120], [-120, -100], [120, -100], [-120, 110], [120, 110]],
+
+  "rules": {
+    "about": "Version-2 storyboards only (the bigger menu). A storyboard that breaks one is rejected with the reason. Beats come from the pack's music (60 / bpm, counted from its start); a pack sets its own pacing (min_beats, max_beats, calm_after_fast, max_flashes). Showpieces: split, list and the ribbon.",
+    "close_views": ["closeup", "spotlight", "punch"],
+    "fast": ["punch"],
+    "calm_after_fast": 1.5,
+    "punch_after": ["hook", "overview"],
+    "min_beats": 2,
+    "max_beats": 16,
+    "split_apart": 250,
+    "same_direction_deg": 35,
+    "min_move": 60,
+    "max_same_block": 2,
+    "camera_kind": { "closeup": "push", "spotlight": "push", "punch": "punch", "overview": "pull", "split": "split" },
+    "max_camera_kinds": 3,
+    "max_transition_kinds": 2,
+    "max_flashes": 4,
+    "max_text_groups": 2,
+    "min_readable": 1.2,
+    "showpiece": ["split", "list"],
+    "max_showpiece": 1
+  },
+  "multishot": {
+    "about": "Version 3, the cut-based menu (docs/multishot-design.md): hook, shot, price and end card, cut from one or several sources. These are the limits and rules that version 3 loosens or adds; versions 1 and 2 never read them. Per pack (packs.<pack>): the fastest and slowest shot in beats of the pack's music, and the look several photos are matched to (grade: target luma, warmth = ln(red/blue), saturation, and the vignette drawn over every shot).",
+    "limits": { "scenes": [3, 24], "dur": { "shot": [0.4, 8] } },
+    "defaults": {
+      "push": 0.07,
+      "glide": 0.5,
+      "punch": { "ratios": [1.14, 1.3], "snap": 0.12, "drift": 0.02 }
+    },
+    "rules": {
+      "same_zoom": 0.12,
+      "same_centre": 0.12,
+      "max_same_framing": 2,
+      "max_punch_shots": 2
+    },
+    "v4": {
+      "about": "Version 4, the cut-out look (storyboard/stage.py). moves: the camera moves added to hold / push / pull, as shares of the stage (amp: how far a drift, rise, fall or slide reaches, as a share of the stage's width at zoom 1; zoom: how much a move pushes in; roll and orbit_roll: degrees; slide: seconds a slide-in takes). The dish: pop_amp / pop_len (a scale pop on the beat), enter_len (a dish entering a later scene), enter_max and land_min (the hook's dish comes in over at most enter_max s and lands on the first beat at or after land_min s), sweep_len (the light sweep). rules: the mix rules that differ from version 2's (a wider menu of camera moves).",
+      "moves": { "amp": 0.12, "zoom": 0.08, "roll": 1.6, "orbit_roll": 2.6, "slide": 0.45 },
+      "pop_amp": 0.035,
+      "pop_len": 0.24,
+      "enter_len": 0.4,
+      "enter_max": 0.8,
+      "land_min": 0.3,
+      "sweep_len": 0.8,
+      "rules": { "max_camera_kinds": 6 }
+    },
+    "grade": {
+      "strength": { "exposure": 0.8, "warmth": 0.5, "saturation": 0.6 },
+      "clamp": { "gamma": [0.75, 1.3], "warmth": 0.15, "saturation": [0.8, 1.25] }
+    },
+    "packs": {
+      "home": { "min_beats": 2, "max_beats": 8, "grade": { "luma": 0.46, "warmth": 0.7, "saturation": 0.5, "vignette": 0.18 } },
+      "grill": { "min_beats": 1, "max_beats": 8, "grade": { "luma": 0.42, "warmth": 0.78, "saturation": 0.56, "vignette": 0.28 } },
+      "sweets": { "min_beats": 2, "max_beats": 8, "grade": { "luma": 0.54, "warmth": 0.55, "saturation": 0.46, "vignette": 0.12 } }
+    }
+  }
+}

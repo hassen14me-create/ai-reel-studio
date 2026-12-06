@@ -1,0 +1,60 @@
+{
+ "version": 2,
+ "style": "food",
+ "note": "For the grill pack. A stamped hook, a flash cut into a punch-in on the meat, a hard cut to the rice, a zoom-through to the overview; the big-phone end card.",
+ "scenes": [
+  {
+   "block": "hook",
+   "beats": 6,
+   "style": "stamp",
+   "words": [
+    "جوعان؟",
+    "تعال"
+   ],
+   "sub": "تمن ودجاج ولحم"
+  },
+  {
+   "block": "punch",
+   "beats": 5,
+   "in": "flash",
+   "focus": "meat",
+   "steps": 3
+  },
+  {
+   "block": "closeup",
+   "beats": 4,
+   "in": "cut",
+   "focus": "rice",
+   "callout": true
+  },
+  {
+   "block": "overview",
+   "beats": 8,
+   "in": "zoom",
+   "callouts": [
+    "chicken",
+    "meat",
+    "rice"
+   ]
+  },
+  {
+   "block": "end_card",
+   "beats": 10,
+   "summary": "تمن  •  دجاج  •  لحم",
+   "cta": "اتصل هسه"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "title",
+   "text": "صينية الخير",
+   "scene": 2
+  },
+  {
+   "type": "watermark"
+  },
+  {
+   "type": "steam"
+  }
+ ]
+}

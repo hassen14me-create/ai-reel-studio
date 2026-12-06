@@ -1,0 +1,61 @@
+{
+ "version": 2,
+ "style": "food",
+ "note": "For the home pack. Pop hook, a focus pull onto the chicken, the overview, then a typed price whose digits drop in one by one; dips and an arch. The price and its words are test input (\"typed\"), on a made-up shop.",
+ "scenes": [
+  {
+   "block": "hook",
+   "beats": 6,
+   "words": [
+    "صينية",
+    "اليوم"
+   ],
+   "sub": "تمن ودجاج ولحم"
+  },
+  {
+   "block": "closeup",
+   "beats": 5,
+   "in": "dip",
+   "move": "focus",
+   "focus": "chicken",
+   "callout": true
+  },
+  {
+   "block": "overview",
+   "beats": 6,
+   "in": "dip",
+   "callouts": [
+    "meat",
+    "rice"
+   ]
+  },
+  {
+   "block": "price",
+   "beats": 6,
+   "in": "arch",
+   "style": "drop",
+   "price": "25,000",
+   "unit": "دينار",
+   "label": "الصينية بس"
+  },
+  {
+   "block": "end_card",
+   "beats": 9,
+   "summary": "تمن  •  دجاج  •  لحم",
+   "cta": "اطلب هسه"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "title",
+   "text": "صينية الخير"
+  },
+  {
+   "type": "watermark"
+  },
+  {
+   "type": "steam"
+  }
+ ],
+ "typed": "صينية الخير: الصينية بس 25,000 دينار، اليوم فقط"
+}

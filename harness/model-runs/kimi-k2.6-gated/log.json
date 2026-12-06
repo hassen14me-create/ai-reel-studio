@@ -1,0 +1,272 @@
+{
+ "model": "moonshotai/kimi-k2.6",
+ "director_model": null,
+ "started": "2026-11-14 06:11:42",
+ "cap_usd": 0.3,
+ "max_rounds": 3,
+ "critic_model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "taste_file": "TASTE.md",
+ "pass_mark": "42 of 50, no score of 1",
+ "plan": {
+  "source": "none (--no-plan)",
+  "usd": 0.0
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "kind": "first",
+   "usage": {
+    "prompt_tokens": 24536,
+    "completion_tokens": 24000,
+    "reasoning_tokens": 24000
+   },
+   "usage_raw": {
+    "prompt_tokens": 24536,
+    "completion_tokens": 24000,
+    "total_tokens": 48536,
+    "cost": 0.0435128244,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 16684,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0435128244,
+     "upstream_inference_prompt_cost": 0.0041528244,
+     "upstream_inference_completions_cost": 0.03936
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 24000,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "model_usd": 0.06161,
+   "model_secs": 305.1,
+   "finish": "stop",
+   "max_tokens": 24000,
+   "cut_off_first_try": true,
+   "retry_usage": {
+    "prompt_tokens": 24647,
+    "completion_tokens": 8593,
+    "reasoning_tokens": 0
+   },
+   "code_chars": 21822,
+   "render_secs": 76.5,
+   "render_wait_secs": 0.0,
+   "exit": 0,
+   "video": {
+    "bytes": 17038643,
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "fps": "30/1",
+    "duration": 15.0,
+    "has_audio": true,
+    "video_duration": 15.0,
+    "mean_volume_db": -18.8,
+    "max_volume_db": -2.5
+   },
+   "result": "ok",
+   "checks": {
+    "ok": false,
+    "failed": [
+     "events_true",
+     "text_safe",
+     "on_beat",
+     "hard_cuts",
+     "change_every_2s"
+    ],
+    "not_checked": [],
+    "n_findings": 8,
+    "mode": "events.json + frames"
+   },
+   "review": {
+    "skipped": "reviewer off (--no-taste)"
+   }
+  },
+  {
+   "round": 2,
+   "kind": "check-fix",
+   "usage": {
+    "prompt_tokens": 34507,
+    "completion_tokens": 24000,
+    "reasoning_tokens": 24000
+   },
+   "usage_raw": {
+    "prompt_tokens": 34507,
+    "completion_tokens": 24000,
+    "total_tokens": 58507,
+    "cost": 0.0454239779,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 22774,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0454239779,
+     "upstream_inference_prompt_cost": 0.0060639779,
+     "upstream_inference_completions_cost": 0.03936
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 24000,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "model_usd": 0.06545,
+   "model_secs": 342.7,
+   "finish": "stop",
+   "max_tokens": 24000,
+   "cut_off_first_try": true,
+   "retry_usage": {
+    "prompt_tokens": 34618,
+    "completion_tokens": 8639,
+    "reasoning_tokens": 0
+   },
+   "code_chars": 22313,
+   "render_secs": 0.4,
+   "render_wait_secs": 0.0,
+   "exit": 1,
+   "result": "failed: the script exited with code 1"
+  },
+  {
+   "round": 3,
+   "kind": "error-fix",
+   "usage": {
+    "prompt_tokens": 34131,
+    "completion_tokens": 24000,
+    "reasoning_tokens": 24000
+   },
+   "usage_raw": {
+    "prompt_tokens": 34131,
+    "completion_tokens": 24000,
+    "total_tokens": 58131,
+    "cost": 0.0452474032,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 22867,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0452474032,
+     "upstream_inference_prompt_cost": 0.0058874032,
+     "upstream_inference_completions_cost": 0.03936
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 24000,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "model_usd": 0.06532,
+   "model_secs": 349.2,
+   "finish": "stop",
+   "max_tokens": 24000,
+   "cut_off_first_try": true,
+   "retry_usage": {
+    "prompt_tokens": 34242,
+    "completion_tokens": 8705,
+    "reasoning_tokens": 0
+   },
+   "code_chars": 22524,
+   "render_secs": 6.2,
+   "render_wait_secs": 0.0,
+   "exit": 1,
+   "result": "failed: the script exited with code 1"
+  }
+ ],
+ "stop_reason": "max rounds reached",
+ "final_video": "round-1/reel.mp4 (copied to final.mp4)",
+ "vision": true,
+ "price_in_per_mtok": 0.65,
+ "price_out_per_mtok": 3.41,
+ "reasoning": "low",
+ "beats": {
+  "bpm": 100,
+  "beat_s": 0.6,
+  "layout": [
+   [
+    0.0,
+    4.2,
+    8.4
+   ],
+   12.6
+  ]
+ },
+ "total_usd": 0.19239,
+ "cost_items": [
+  {
+   "label": "round 1 code",
+   "usd": 0.043513,
+   "estimated": false
+  },
+  {
+   "label": "round 1 code (shorter retry)",
+   "usd": 0.018105,
+   "estimated": false
+  },
+  {
+   "label": "round 2 code",
+   "usd": 0.045424,
+   "estimated": false
+  },
+  {
+   "label": "round 2 code (shorter retry)",
+   "usd": 0.020027,
+   "estimated": false
+  },
+  {
+   "label": "round 3 code",
+   "usd": 0.045247,
+   "estimated": false
+  },
+  {
+   "label": "round 3 code (shorter retry)",
+   "usd": 0.020072,
+   "estimated": false
+  }
+ ],
+ "cost_by_kind": {
+  "describe": 0.0,
+  "director": 0.0,
+  "code": 0.19239,
+  "review": 0.0,
+  "other": 0.0
+ },
+ "final_round": 1,
+ "summary": {
+  "rounds_used": 3,
+  "total_usd": 0.1924,
+  "cost_by_kind": {
+   "describe": 0.0,
+   "director": 0.0,
+   "code": 0.19239,
+   "review": 0.0,
+   "other": 0.0
+  },
+  "render_secs_per_round": [
+   76.5,
+   0.4,
+   6.2
+  ],
+  "final_render_secs": 76.5,
+  "valid_videos": 1,
+  "has_final": true,
+  "rubric_totals_by_round": {},
+  "final_total": null,
+  "final_checks": "fail: events_true, text_safe, on_beat, hard_cuts, change_every_2s",
+  "checks_by_round": {
+   "1": "events_true,text_safe,on_beat,hard_cuts,change_every_2s"
+  },
+  "plan_made": false
+ },
+ "telegram": "sent: message 64, 0 s, 17038643 bytes"
+}

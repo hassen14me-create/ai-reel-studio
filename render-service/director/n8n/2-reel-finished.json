@@ -1,0 +1,283 @@
+{
+  "name": "Reel v2 bot 2: reel finished",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "reel-v2-done",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "3e9d070a-819e-486d-8293-f4c4dd3dc22d",
+      "name": "Reel finished (callback)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        300
+      ],
+      "webhookId": "e08c0431-a5f9-4895-b0d4-41620780d1c9"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b68c41bc-56b5-4c75-81ab-6d0663a0893e",
+              "leftValue": "={{ /^\\d{8}-\\d{6}-[0-9a-f]{6}$/.test(String(($json.body || {}).autoReelId || '')) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": false,
+        "options": {}
+      },
+      "id": "6f083f79-9b28-42a1-ad38-ea139bf9e384",
+      "name": "Valid reel ID?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=http://render-v2:8080/auto-reel/{{ $json.body.autoReelId }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "96e0dfcf-fb32-4ba7-92ea-3ff7b1eb4eee",
+      "name": "Look up reel",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        440,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "0c3e4155-f958-4da7-81a8-c9b034217ca3",
+                    "leftValue": "={{ $json.statusCode === 200 && $json.body.status === 'done' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "done"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "df3e4008-d504-47c4-a61a-8619fef6010a",
+                    "leftValue": "={{ $json.statusCode === 200 && $json.body.status === 'failed' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "failed"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "39bb2080-c4e3-44ec-81f4-f2b76333a89e",
+      "name": "Status",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        660,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=http://render-v2:8080/auto-reel/{{ $json.body.autoReelId }}/video",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          },
+          "timeout": 120000
+        }
+      },
+      "id": "71ab4882-7801-4f47-9618-7a40ac99d7c7",
+      "name": "Download video",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        880,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendVideo",
+        "chatId": "CHAT_ID_HERE",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "additionalFields": {
+          "caption": "={{ '🎬 الفيديو جاهز · ' + $('Look up reel').first().json.body.director.reelSeconds + ' ثانية · الكلفة $' + $('Look up reel').first().json.body.cost.usd }}"
+        }
+      },
+      "id": "b9e93fd9-a4dc-4764-9cdf-31640d30ee8f",
+      "name": "Send video",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1100,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "CHAT_ID_HERE",
+        "text": "={{ '⚠️ الفيديو ما اكتمل (الكلفة $' + (($json.body && $json.body.cost) ? ($json.body.cost.usd || 0) : 0) + '). جرب مرة ثانية.' }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "39b033a5-3a3d-45a4-b841-131432f607b3",
+      "name": "Reply failed",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        880,
+        380
+      ]
+    }
+  ],
+  "connections": {
+    "Reel finished (callback)": {
+      "main": [
+        [
+          {
+            "node": "Valid reel ID?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid reel ID?": {
+      "main": [
+        [
+          {
+            "node": "Look up reel",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Look up reel": {
+      "main": [
+        [
+          {
+            "node": "Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Status": {
+      "main": [
+        [
+          {
+            "node": "Download video",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download video": {
+      "main": [
+        [
+          {
+            "node": "Send video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false
+}

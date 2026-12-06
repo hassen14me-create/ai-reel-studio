@@ -1,0 +1,25 @@
+{
+ "photos": {
+  "top": "~\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\76d4a9dd-8b73-4582-8b2b-2988d91d4e74\\11e8150b-096b-494c-911f-ec9d08e97f46\\scratch-2026-11-12-5a9dd8\\fresh-reel\\assets\\top.jpg",
+  "scene": "~\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\76d4a9dd-8b73-4582-8b2b-2988d91d4e74\\11e8150b-096b-494c-911f-ec9d08e97f46\\scratch-2026-11-12-5a9dd8\\fresh-reel\\assets\\scene.jpg",
+  "side": "~\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\76d4a9dd-8b73-4582-8b2b-2988d91d4e74\\11e8150b-096b-494c-911f-ec9d08e97f46\\scratch-2026-11-12-5a9dd8\\fresh-reel\\assets\\side.jpg"
+ },
+ "dish_ar": "دجاج مشوي بالأرز",
+ "dish_en": "grilled chicken with rice, with potatoes, peas and fried onion",
+ "shop_ar": "مطعم الواحة",
+ "language": "ar",
+ "fonts_dir": "~\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\76d4a9dd-8b73-4582-8b2b-2988d91d4e74\\11e8150b-096b-494c-911f-ec9d08e97f46\\scratch-2026-11-12-5a9dd8\\fresh-reel\\assets\\fonts",
+ "fonts": [
+  "ArefRuqaa-Bold.ttf",
+  "Cairo-Variable.ttf",
+  "Lalezar-Regular.ttf",
+  "Tajawal-ExtraBold.ttf"
+ ],
+ "out": "~\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\76d4a9dd-8b73-4582-8b2b-2988d91d4e74\\11e8150b-096b-494c-911f-ec9d08e97f46\\scratch-2026-11-12-5a9dd8\\fresh-reel\\model-runs\\kimi-k2.6\\round-2\\reel.mp4",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 15.0
+}

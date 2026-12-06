@@ -1,0 +1,136 @@
+# Big media stays out of git
+*.mp4
+*.mov
+*.webm
+*.wav
+raw-inputs/
+reference-output/
+
+# Render outputs, job data, test runs
+render-service/data/
+render-service/test/out/
+out/
+renders/
+*.log
+
+# Node
+node_modules/
+
+# Secrets
+.env
+*.env
+!.env.example
+
+# Generated test fixtures and deliverable renders
+render-service/test/fixtures/
+test-renders/
+
+# Test photos are client material: kept out of git (prompt files in test-inputs/ may be committed)
+test-inputs/**/*.jpg
+test-inputs/**/*.jpeg
+test-inputs/**/*.png
+test-inputs/**/*.webp
+test-inputs/**/*.heic
+
+# n8n workflows with the real chat ID filled in (the committed copies keep CHAT_ID_HERE)
+render-service/director/n8n/local/
+
+# Al-Hilali brand inputs (logo, background reference, font candidates): local only
+test-inputs/hilali/
+
+# The reference storyboard reel as Hassan sent it (scripts, dish photo, fonts, baseline renders): local only
+reference-coded-video/
+
+# Python caches (render-service/python)
+__pycache__/
+
+# Music for track mode (render-service/music/<pack>/<id>/): only track.json is committed; the audio stays local (paid
+# or own) unless it is CC0, named <name>.cc0.<ext>
+render-service/music/**/*.flac
+render-service/music/**/*.mp3
+render-service/music/**/*.m4a
+render-service/music/**/*.aac
+render-service/music/**/*.ogg
+render-service/music/**/*.opus
+render-service/music/**/*.aif
+render-service/music/**/*.aiff
+!render-service/music/**/*.cc0.*
+
+# ---------------------------------------------------------------------------------------------------------------
+# Added when the repo went to GitHub (private). Secrets live OUTSIDE the repo (in ~, in n8n credentials, in Windows
+# user variables); .env.example lists the variable names with no values.
+# ---------------------------------------------------------------------------------------------------------------
+
+# Secrets: env files, key and token files, credential exports, n8n data
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+.rs-telegram-token
+.rs-telegram-token.*
+.openrouter-key
+.openrouter-key.*
+.n8n-api-key
+.n8n-api-key.*
+.n8n/
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+*credentials*.json
+*credential-export*
+n8n-credentials*
+service-account*.json
+
+# Virtual environments, dependency folders, caches
+.venv/
+venv/
+.venvs/
+env/
+node_modules/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Model weights and downloaded models (the depth model is 99 MB; the engine's cut-out model is downloaded on first use)
+*.onnx
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.gguf
+depth-cache/
+model-cache/
+
+# Media outputs (mp4, mov, webm and wav are already ignored above)
+*.avi
+*.mkv
+*.m4v
+
+# Temp folders and run outputs anywhere in the tree (harness/out, harness/model-runs/**/*.mp4 are covered too)
+tmp/
+temp/
+.tmp/
+scratch/
+harness/out/
+harness/**/__pycache__/
+
+# Any file over 5 MB must stay out. .gitignore cannot match by size: the publish check lists files over 5 MB and each
+# one is added here by name (the largest tracked file is a 3.5 MB placeholder flac).
+
+# Demo videos are not in the repository (see showcase/README.md).
+
+# Pixabay sound effects: download them yourself (see the CREDITS-pixabay.md next to them); they are not redistributed here.
+reference-reel/assets/sfx/*.mp3
+render-service/templates/blocks-v1/assets/sfx/*.mp3
+
+# Photos for the harness and the 3D-camera spike are your own; keep them out of git.
+harness/assets/*.jpg
+harness/assets/*.jpeg
+harness/assets/*.png
+spikes/3d-camera/findings/*.jpg
+spikes/3d-camera/findings/*.png

@@ -1,0 +1,1 @@
+return [{ json: { ok: true, started: true, note: 'The images are being made now, not ready yet. Tell the shop in a few words to wait a moment. You will get an images_ready event when they are done.' } }];

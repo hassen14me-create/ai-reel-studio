@@ -1,0 +1,34 @@
+# The storyboard engine's Python packages, pinned, wheels only, with their hashes:
+#   pip install --only-binary=:all: --require-hashes -r requirements.txt
+# Hashes cover the wheels for CPython 3.11 / 3.12 on Linux x86_64 (the render image: Debian bookworm's 3.11) and 3.12 on
+# Windows (local tests). Pillow shapes Arabic with raqm, which loads FriBiDi at run time: libfribidi0 on Linux,
+# libfribidi-0.dll in <venv>/fribidi on Windows. skia-python links libGL/libEGL (it draws on the CPU) and, on Windows,
+# MSVCP140.dll next to it.
+skia-python==144.0.post2 \
+    --hash=sha256:81b2bfad60346e05fb457acab5af64274368338c2984099dfd386be54d563279 \
+    --hash=sha256:970404599aa6f6dc19e2ae36ab0a0aabdf14410d1e1974f5deabae9fc9c1b193 \
+    --hash=sha256:2268d85e19dd22181fb780cfc59bfe1df33c9cad9ba0df4bf15ff8ee8b6430e5
+numpy==2.4.6 \
+    --hash=sha256:89cd468399cfd2504718f0ba50e410dca55a170b61a02ad92bb18c8a65186e93 \
+    --hash=sha256:90f9849678c75fe7afa2d348ac842c168b0a4d3d61919687216dfc547976d853 \
+    --hash=sha256:d8e8286dd7cea7895157318d1b91cdacac64c479f3cbc8dce548331728484751
+pillow==12.3.0 \
+    --hash=sha256:23d27a3e0307ec2244cc51e7287b919aa68d097504ebe19df4e76a98a3eea5bd \
+    --hash=sha256:78cb2c6865a35ab8ff8b75fd122f6033b92a62c82801110e48ddd6c936a45d91 \
+    --hash=sha256:a2b55dd6b2a4c4b7d87ffa56bdb33fdc5fdb9a462173861a7bc097f17d91cb09
+pybind11==3.1.0 \
+    --hash=sha256:b8488090f8acffbcb6b5d6a85571a6827a0a2981ffb75e5a0b27b87c4a6b7dd0
+# The cut-out look (studio/cutout.py): ONNX Runtime on the CPU runs the ISNet "general use" model (weights: see studio/config.json "cutout").
+# On Windows without the Visual C++ runtime, onnxruntime needs msvcp140.dll and msvcp140_1.dll next to onnxruntime/capi/onnxruntime.dll.
+onnxruntime==1.31.1 \
+    --hash=sha256:5752bd508126ae7c49894d3b9d2e83f0c3d487319246d04c444b393308d7ad7f \
+    --hash=sha256:c3d91b5de31e2fc82d71bd65b2b22bddee8b49057a3a36338e9a868e0ea90c05 \
+    --hash=sha256:1f3dea47f2f0e5117c2404cea7d21fd253ae7836a3bf167a501cdfbb2600d536 \
+    --hash=sha256:ae8a9a351efda685cc59a66226cdefaa37a126c1d66872ca23a2de9425326130
+flatbuffers==25.12.19 \
+    --hash=sha256:7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4
+protobuf==7.36.2 \
+    --hash=sha256:89f23aa53c24553a2416fd4fd1ec06f74fa42b14b546d8883128813f775bbfd2 \
+    --hash=sha256:a300819d441e078a5608c0d3c709796bb548136058fda017ae51d425b44fd353
+packaging==26.3 \
+    --hash=sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c

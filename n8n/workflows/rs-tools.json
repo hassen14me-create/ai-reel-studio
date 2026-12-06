@@ -1,0 +1,1686 @@
+{
+  "id": "aXsPKPRX7KCYnopv",
+  "name": "RS Tools",
+  "nodes": [
+    {
+      "id": "ef020165-6454-3eaf-15fb-601428102d1c",
+      "name": "In",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "workflowInputs",
+        "workflowInputs": {
+          "values": [
+            {
+              "name": "tool"
+            },
+            {
+              "name": "shop_id"
+            },
+            {
+              "name": "order_id"
+            },
+            {
+              "name": "args"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "8be6648f-50c9-9f97-9140-d2afbd7a0e9d",
+      "name": "Ctx",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO exec_context (execution_id, workflow, shop_id, order_id) VALUES ($1, $2, $3::uuid, $4::uuid)\nON CONFLICT (execution_id) DO UPDATE SET shop_id = COALESCE(EXCLUDED.shop_id, exec_context.shop_id), order_id = COALESCE(EXCLUDED.order_id, exec_context.order_id)",
+        "options": {
+          "queryReplacement": "={{ [$execution.id, $workflow.name, $('In').first().json.shop_id, $('In').first().json.order_id ?? null] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "eb164695-3b8c-dae7-b3ab-06b4d2a5d2e5",
+      "name": "Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "renameOutput": true,
+              "outputKey": "check_photos",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "654e750b-a5c6-2dea-e16f-7e1cf28729df",
+                    "leftValue": "={{ $('In').first().json.tool }}",
+                    "rightValue": "check_photos",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "check_text",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "75b471d2-f6ef-25d8-ec65-4559bcaa5aa3",
+                    "leftValue": "={{ $('In').first().json.tool }}",
+                    "rightValue": "check_text",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "get_catalogue",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "880bc6af-5f1a-80b8-4ee8-55504c3d6b6c",
+                    "leftValue": "={{ $('In').first().json.tool }}",
+                    "rightValue": "get_catalogue",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "shop_profile_get",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "a74c1ea9-e8b2-f7b8-4c6f-04ff93d4606a",
+                    "leftValue": "={{ $('In').first().json.tool }}",
+                    "rightValue": "shop_profile_get",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "shop_profile_set",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "3398d75c-e86b-0a96-59cb-b6e2f4d84255",
+                    "leftValue": "={{ $('In').first().json.tool }}",
+                    "rightValue": "shop_profile_set",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "make_images",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "cdff55b6-db9a-dbae-9997-d7230fdaf4bc",
+                    "leftValue": "={{ $('In').first().json.tool }}",
+                    "rightValue": "make_images",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "show_card",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "720377d6-db08-6406-0fb7-100648196f95",
+                    "leftValue": "={{ $('In').first().json.tool }}",
+                    "rightValue": "show_card",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "8f02d2b5-35a6-781f-3dae-d6897ec49881",
+      "name": "Order Photos",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id, file_path FROM photos WHERE order_id = $1::uuid AND kind = 'original' ORDER BY created_at DESC LIMIT 6",
+        "options": {
+          "queryReplacement": "={{ [$('In').first().json.order_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "a73d07b5-dea9-5ca7-71a4-aa8d7f37ca50",
+      "name": "Any Photos",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "13830753-5047-84b1-13e2-07e266aa8cc5",
+              "leftValue": "={{ !!($json.id) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "069ca742-5071-54aa-dffb-b8b8dc4b90e3",
+      "name": "No Photos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { ok: false, reason: 'the shop has sent no photos for this order yet' } }];\n"
+      }
+    },
+    {
+      "id": "8a6b44f6-a39d-6a40-aaa9-8c2ba0ac67b3",
+      "name": "Check Photos",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "executeOnce": true,
+      "onError": "continueRegularOutput",
+      "position": [
+        1300,
+        170
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/photos/check",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ photos: $input.all().map(i => i.json.file_path), cutout: false }) }}",
+        "options": {
+          "timeout": 110000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "2InXJhZSWEYcaIlQ",
+          "name": "RS Render"
+        }
+      }
+    },
+    {
+      "id": "36692fef-1379-8e3d-cc08-8cadf910e9c0",
+      "name": "Photos Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// The photo check's answer, short for the agent; the full answer is kept on each photo. English reasons: the agent says them in the shop's own words.\nconst rows = $('Order Photos').all().map((i) => i.json);\nconst r = $input.first().json;\nif (!Array.isArray(r.photos)) return [{ json: { ok: false, reason: 'the photo check did not answer; try again', updates_json: '[]' } }];\nconst photos = r.photos.map((p) => ({\n  status: p.status, is_food: p.vision?.is_food ?? null, dish: p.vision?.dish_name ?? null, category: p.vision?.category ?? null, problems: (p.reasons || []).map((x) => x.message),\n}));\nconst updates = r.photos.map((p, i) => ({ id: rows[i]?.id, check_results: p, vision: p.vision?.dish_name ? [p.vision.dish_name, p.vision.plating].filter(Boolean).join('. ') : null })).filter((u) => u.id);\nreturn [{ json: { ok: true, photos, usable: photos.filter((p) => p.status !== 'fail' && p.is_food !== false).length, updates_json: JSON.stringify(updates) } }];\n"
+      }
+    },
+    {
+      "id": "8cb70933-9667-382b-e410-50d204f60891",
+      "name": "Save Checks",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        1820,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE photos p SET check_results = u.check_results, vision_description = u.vision\nFROM jsonb_to_recordset($1::jsonb) AS u(id uuid, check_results jsonb, vision text) WHERE p.id = u.id",
+        "options": {
+          "queryReplacement": "={{ [$json.updates_json] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "706d764a-549c-26ba-5f0b-096cc2d1e6c1",
+      "name": "Photos Return",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "const { updates_json, ...answer } = $('Photos Result').first().json;\nreturn [{ json: answer }];\n"
+      }
+    },
+    {
+      "id": "f4c66772-5113-c723-1486-4d616db1c909",
+      "name": "Text Items",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        170
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// What the code itself says to a shop (the agent writes everything else). Keys are the shop's language: ar-iq Iraqi, ar other Arabic, en English.\nconst STRINGS = {\n  'ar-iq': {\n    card: 'هذي الصور. أسوي الفيديو؟', make_it: 'سويه', change: 'أغير شي', approve: 'تمام، عجبني',\n    making: 'تمام، دا أسوي الفيديو هسه. من يخلص أدزه إلك هنا.', busy: 'الفيديو دا ينسوى هسه، من يخلص أدزه إلك هنا.',\n    video_ready: 'خلص الفيديو. شوفه وكلي شرايك.', delivered: 'عاشت إيدك، وصل الفيديو. أي وقت تريد غيره دز الصور.',\n    error: 'صار عندنا خلل بسيط ودا نصلحه هسه. راح أرجعلك من يخلص.',\n    blocked: 'هذا البوت مو متاح لحسابك هسه. تواصل ويانا حتى نفعّله إلك.',\n  },\n  ar: {\n    card: 'هذه الصور. هل أبدأ بتجهيز الفيديو؟', make_it: 'ابدأ', change: 'تغيير شيء', approve: 'موافق',\n    making: 'تمام، جارٍ تجهيز الفيديو الآن. سأرسله إليك هنا فور انتهائه.', busy: 'الفيديو قيد التجهيز الآن، وسأرسله إليك هنا فور انتهائه.',\n    video_ready: 'الفيديو جاهز. شاهده وأخبرني برأيك.', delivered: 'تم، شكرًا لك. أرسل الصور متى أردت فيديو جديدًا.',\n    error: 'حدث خلل بسيط ونعمل على إصلاحه الآن. سأعود إليك فور انتهائه.',\n    blocked: 'هذا البوت غير متاح لحسابك حاليًا. تواصل معنا ليتم تفعيله لك.',\n  },\n  en: {\n    card: 'Here are the images. Shall I make the video?', make_it: 'Make it', change: 'Change something', approve: 'Approve',\n    making: 'Great, I am making the video now. I will send it here when it is ready.', busy: 'The video is being made now. I will send it here when it is ready.',\n    video_ready: 'Your video is ready. Have a look and tell me what you think.', delivered: 'Done, thank you. Send photos any time you want a new one.',\n    error: 'We hit a small problem and are fixing it now. I will get back to you soon.',\n    blocked: 'This bot is not available for your account yet. Please get in touch with us to have it switched on.',\n  },\n};\nconst say = (language, key) => (STRINGS[language] || STRINGS['ar-iq'])[key];\n// The card: the images and the Make it button, nothing else. The shop never reads or approves the on-screen words (the render service's director writes them); the shop's own\n// facts (price, offer, phone, address, delivery, hours) and any words it dictated itself are kept in the order for the render, not shown.\nconst SLOTS = ['shop_name', 'headline', 'tagline', 'price', 'offer', 'address', 'hours', 'delivery', 'phone', 'cta'];\nconst REQUIRED = ['shop_name'];\nfunction cleanStrings(args) {\n  const out = {};\n  for (const s of SLOTS) {\n    const v = typeof args?.[s] === 'string' ? args[s].trim() : '';\n    if (v) out[s] = v;\n  }\n  return out;\n}\nfunction cardMessage({ shop_id, order_id, version, images, language }) {\n  return {\n    shop_id, order_id, text: say(language, 'card'), images,\n    buttons: [{ label: say(language, 'make_it'), action: 'make_it', order_id, version }, { label: say(language, 'change'), action: 'card_change', order_id, version }],\n  };\n}\nconst strings = cleanStrings(JSON.parse($('In').first().json.args || '{}'));\nreturn [{ json: { items: Object.entries(strings).map(([slot, value]) => ({ slot, value })) } }];\n"
+      }
+    },
+    {
+      "id": "e6b0bd4b-d985-8f5a-8e7d-5afed044b74a",
+      "name": "Any Text",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        170
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "59f7846e-db6c-d98d-d17c-c34cbb4b9521",
+              "leftValue": "={{ !!($json.items.length) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ed562206-433a-c6ba-198c-4a4710b90188",
+      "name": "Text Empty",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        340
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { ok: false, reason: 'no on-screen words were given to check' } }];\n"
+      }
+    },
+    {
+      "id": "97a2dfac-c030-645e-b588-0b12cf96a241",
+      "name": "Check Text",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        1300,
+        510
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/text/check",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ items: $json.items }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "2InXJhZSWEYcaIlQ",
+          "name": "RS Render"
+        }
+      }
+    },
+    {
+      "id": "6c3dad3c-3a33-ea22-04c9-ba230c6aaf11",
+      "name": "Text Return",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        170
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "const r = $input.first().json;\nif (!Array.isArray(r.results)) return [{ json: { ok: false, reason: 'the text check did not answer; try again' } }];\nconst bad = r.results.filter((x) => !x.ok).map((x) => ({ slot: x.slot, reason: x.reason, limit: x.limit ?? null }));\nreturn [{ json: { ok: bad.length === 0, problems: bad } }];\n"
+      }
+    },
+    {
+      "id": "4d7bf1c2-3721-6967-db72-c2722cf1e448",
+      "name": "Cached",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        780,
+        340
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT value FROM cache WHERE key = 'catalogue' AND fetched_at > now() - interval '1 hour'",
+        "options": {}
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "270826b8-ab39-42f9-ec68-4e797639eb12",
+      "name": "Is Fresh",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        340
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "4cfb7d0e-266f-a826-7b69-b7d4d5cb71d1",
+              "leftValue": "={{ !!($json.value) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "83602fd3-4f61-3b52-d2df-775d0bda959b",
+      "name": "Fetch Catalogue",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1300,
+        680
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "http://127.0.0.1:8765/catalogue",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "2InXJhZSWEYcaIlQ",
+          "name": "RS Render"
+        }
+      }
+    },
+    {
+      "id": "a4707ff7-b054-dcef-13f7-b137176aa50c",
+      "name": "Compact",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        340
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// The render service's catalogue is about 12 KB: only what the agent uses goes on (the limits of the words, and the choices it may talk about).\nconst c = $input.first().json;\nconst slots = {};\nfor (const [k, v] of Object.entries(c.slots || {})) slots[k] = { required: v.required, max_chars: v.max_chars, ...(v.max_words ? { max_words: v.max_words } : {}), about: v.about };\nconst kinds = {};\nfor (const [k, v] of Object.entries(c.kinds || {})) kinds[k] = v.about;\nreturn [{ json: { slots, kinds, packs: Object.keys(c.packs || {}), photos: c.photos, length: c.length } }];\n"
+      }
+    },
+    {
+      "id": "44b049ec-f28b-e4bd-651b-fb7cda55086d",
+      "name": "Save Cache",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        1820,
+        170
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO cache (key, value, fetched_at) VALUES ('catalogue', $1::jsonb, now()) ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, fetched_at = now()",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "675666d8-71bb-0051-2028-180bbc669fff",
+      "name": "Catalogue Return",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        850
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "const fresh = $('Compact').isExecuted ? $('Compact').first().json : $('Cached').first().json.value;\nreturn [{ json: { ok: true, catalogue: fresh } }];\n"
+      }
+    },
+    {
+      "id": "d0562707-108e-8ef0-42a4-34fc41f5c95b",
+      "name": "Profile",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        780,
+        510
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT name, phone, address, delivery, hours, colours, pack, language FROM shops WHERE id = $1::uuid",
+        "options": {
+          "queryReplacement": "={{ [$('In').first().json.shop_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "88fb5964-e405-384b-8513-f2a43e8d7e17",
+      "name": "Profile Return",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        510
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { ok: true, profile: { ...$input.first().json } } }];\n"
+      }
+    },
+    {
+      "id": "50701e1b-eb82-dcaf-3ed0-dc2433e44347",
+      "name": "Shop Words",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        780,
+        680
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT coalesce(jsonb_agg(text), '[]'::jsonb) AS words FROM messages WHERE shop_id = $1::uuid AND role = 'shop' AND text <> ''",
+        "options": {
+          "queryReplacement": "={{ [$('In').first().json.shop_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "a1d2e838-51cc-73fa-c4ce-100edb3cb5bb",
+      "name": "Profile Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        680
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// A number can only enter the profile if the shop wrote it: the profile is what later cards trust.\n// Numbers on a card or in a profile must be the shop's own, written as the shop wrote them: 15,000 is not 15000, and ١٥ is not 15. A whole number is compared,\n// not its digits one by one, so 51000 does not pass because 15000 was typed.\nconst NUMBER = /\\p{Nd}+(?:[.,،٫٬]\\p{Nd}+)*/gu;\nconst numbersIn = (s) => String(s ?? '').match(NUMBER) || [];\n// [{field, number}] of the numbers in fields ({name: text}) that appear in none of the sources (a list of texts)\nfunction foreignNumbers(fields, sources) {\n  const known = new Set(sources.flatMap(numbersIn));\n  const out = [];\n  for (const [field, value] of Object.entries(fields)) {\n    for (const number of numbersIn(value)) if (!known.has(number)) out.push({ field, number });\n  }\n  return out;\n}\nconst args = JSON.parse($('In').first().json.args || '{}');\nconst words = $('Shop Words').first().json.words || [];\nconst PACKS = ['home', 'grill', 'sweets'];\nconst LANGUAGES = ['ar-iq', 'ar', 'en'];\nconst get = (k) => (typeof args[k] === 'string' ? args[k].trim() : '');\nconst f = {};\nfor (const k of ['name', 'phone', 'address', 'delivery', 'hours', 'colours']) if (get(k)) f[k] = get(k);\nif (PACKS.includes(get('pack'))) f.pack = get('pack');\nif (LANGUAGES.includes(get('language'))) f.language = get('language');\nif (!Object.keys(f).length) return [{ json: { ok: false, reason: 'nothing to save' } }];\nconst { pack, language, ...checked } = f;\nconst bad = foreignNumbers(checked, words);\nif (bad.length) return [{ json: { ok: false, reason: `not saved: the shop never wrote ${bad.map((b) => b.number).join(', ')}. Ask the shop instead of guessing.` } }];\nreturn [{ json: { ok: true, saved: Object.keys(f), f } }];\n"
+      }
+    },
+    {
+      "id": "44249eff-3c8b-9f43-2be9-c7ff584a073e",
+      "name": "Profile Ok",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1300,
+        1020
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "865491c1-ef26-c3d6-a5aa-083a293ded63",
+              "leftValue": "={{ !!($json.ok) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "e47955f4-d9dd-a14e-bce0-939156eace89",
+      "name": "Profile Refused",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        510
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// A tool's answer: what the step before it decided\nreturn [{ json: $input.first().json }];\n"
+      }
+    },
+    {
+      "id": "864ec1d4-c7b2-6ac5-ba30-fd433b4deeab",
+      "name": "Update Profile",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        1560,
+        680
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH s AS (UPDATE shops SET name = COALESCE($2, name), phone = COALESCE($3, phone), address = COALESCE($4, address), delivery = COALESCE($5, delivery), hours = COALESCE($6, hours),\n    colours = COALESCE($7::jsonb, colours), pack = COALESCE($8, pack), language = COALESCE($9, language) WHERE id = $1::uuid RETURNING id),\no AS (UPDATE orders SET changed_at = now(), updated_at = now() WHERE shop_id = $1::uuid AND status IN ('draft', 'card_shown') RETURNING id)\nSELECT s.id FROM s",
+        "options": {
+          "queryReplacement": "={{ [$('In').first().json.shop_id, $json.f.name ?? null, $json.f.phone ?? null, $json.f.address ?? null, $json.f.delivery ?? null, $json.f.hours ?? null, $json.f.colours ? JSON.stringify($json.f.colours) : null, $json.f.pack ?? null, $json.f.language ?? null] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "ed2cda90-7799-6fdf-7691-9354efb8d7f3",
+      "name": "Profile Saved",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        340
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { ok: true, saved: $('Profile Check').first().json.saved } }];\n"
+      }
+    },
+    {
+      "id": "75f9fc2e-9c37-4832-a226-4ecbaa390efe",
+      "name": "Start Images",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        780,
+        850
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH st AS (\n  SELECT o.id, o.shop_id, o.status, o.redo_count, o.images_status, o.images_started_at,\n    EXISTS (SELECT 1 FROM photos p WHERE p.order_id = o.id AND p.kind <> 'original') AS has_images,\n    (SELECT count(*) FROM photos p WHERE p.order_id = o.id AND p.kind = 'original') AS originals,\n    (EXISTS (SELECT 1 FROM messages m WHERE m.order_id = o.id AND m.role = 'shop' AND m.text <> '' AND m.created_at > (SELECT max(p.created_at) FROM photos p WHERE p.order_id = o.id AND p.kind <> 'original'))\n      OR EXISTS (SELECT 1 FROM photos p WHERE p.order_id = o.id AND p.kind = 'original' AND p.created_at > (SELECT max(p2.created_at) FROM photos p2 WHERE p2.order_id = o.id AND p2.kind <> 'original'))) AS asked_again,\n    (SELECT count(*) FROM cost_log c WHERE c.shop_id = o.shop_id AND c.provider = 'fal' AND c.created_at >= (date_trunc('day', now() AT TIME ZONE 'Asia/Baghdad') AT TIME ZONE 'Asia/Baghdad')) AS fal_today,\n    (SELECT s.fal_daily_cap FROM shops s WHERE s.id = o.shop_id) AS fal_cap\n  FROM orders o WHERE o.id = $1::uuid AND o.shop_id = $2::uuid),\nupd AS (UPDATE orders o SET images_status = 'running', images_started_at = now(), changed_at = now(), updated_at = now(),\n    redo_count = o.redo_count + CASE WHEN st.has_images THEN 1 ELSE 0 END\n  FROM st WHERE o.id = st.id AND st.status IN ('draft', 'card_shown') AND st.originals > 0\n    AND (st.images_status IS DISTINCT FROM 'running' OR st.images_started_at < now() - interval '10 minutes')\n    AND (NOT st.has_images OR (st.redo_count < 2 AND st.asked_again))\n    AND st.fal_today + st.originals <= st.fal_cap\n  RETURNING o.id)\nSELECT st.*, (SELECT count(*) FROM upd) AS started FROM st",
+        "options": {
+          "queryReplacement": "={{ [$('In').first().json.order_id, $('In').first().json.shop_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "907a3aee-a0da-b6ba-848f-a69b380f35c0",
+      "name": "Images Decide",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        850
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// make_images starts the images and returns at once: they take longer than an agent turn may last. When they are ready the agent is called again (event images_ready).\nconst r = $input.first().json;\nif (Number(r.started) > 0) return [{ json: { start: true, order_id: r.id, shop_id: r.shop_id } }];\nlet reason = 'there is no open order';\nif (r.id) {\n  if (!['draft', 'card_shown'].includes(r.status)) reason = 'this order is already being made or finished';\n  else if (Number(r.originals) === 0) reason = 'the shop has sent no photos for this order yet';\n  else if (r.images_status === 'running') reason = 'the images are already being made; wait for the images_ready event';\n  else if (r.has_images && !r.asked_again) reason = 'the images for this order are already made and the shop has not asked for different ones since: do not call make_images; use show_card with the images that exist (if show_card fails, say so plainly to the shop)';\n  else if (r.has_images && Number(r.redo_count) >= 2) reason = 'the limit of 2 image regenerations for this order is used; offer the images already made';\n  else if (Number(r.fal_today) + Number(r.originals) > Number(r.fal_cap)) reason = \"the shop has used today's limit of image generations; tell the shop politely that more images can be made tomorrow, and do not call make_images again today\";\n}\nreturn [{ json: { start: false, ok: false, reason } }];\n"
+      }
+    },
+    {
+      "id": "85c9a2ff-e9ba-51e2-1499-4f59790b077d",
+      "name": "Should Start",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1300,
+        1190
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "29f88d46-dea5-234d-9fec-8d99b5e170b9",
+              "leftValue": "={{ !!($json.start) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "606407c4-c617-8951-a2de-ac662db542bb",
+      "name": "Run Images",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        1560,
+        850
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "LRUd3qMXue7OVfna",
+          "cachedResultName": "RS Images"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "955d6cee-8604-4af3-06c0-3f86e47e0cae",
+      "name": "Images Started",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        510
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { ok: true, started: true, note: 'The images are being made now, not ready yet. Tell the shop in a few words to wait a moment. You will get an images_ready event when they are done.' } }];\n"
+      }
+    },
+    {
+      "id": "617cba16-7db8-f2e9-097a-e4209511d774",
+      "name": "Images Refused",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        1020
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// A tool's answer: what the step before it decided\nreturn [{ json: $input.first().json }];\n"
+      }
+    },
+    {
+      "id": "06cc7af2-9f2f-f6d0-bd7f-687769a604e6",
+      "name": "Card Facts",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        780,
+        1020
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT o.status, o.card_version, s.name, s.phone, s.address, s.delivery, s.hours, s.language,\n  (SELECT coalesce(jsonb_agg(m.text), '[]'::jsonb) FROM messages m WHERE m.order_id = o.id AND m.role = 'shop' AND m.text <> '') AS words,\n  (SELECT coalesce(jsonb_agg(jsonb_build_object('path', p.file_path, 'url', p.public_url) ORDER BY p.created_at), '[]'::jsonb) FROM photos p WHERE p.order_id = o.id AND p.kind <> 'original' AND p.generation = o.redo_count) AS images\nFROM orders o JOIN shops s ON s.id = o.shop_id WHERE o.id = $1::uuid AND o.shop_id = $2::uuid",
+        "options": {
+          "queryReplacement": "={{ [$('In').first().json.order_id, $('In').first().json.shop_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "a17ae909-b9c1-164e-b1bd-c6546d98babe",
+      "name": "Card Check",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        1020
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// show_card's checks, in code: what is required, that the images exist, and that every number on the card is the shop's own.\n// What the code itself says to a shop (the agent writes everything else). Keys are the shop's language: ar-iq Iraqi, ar other Arabic, en English.\nconst STRINGS = {\n  'ar-iq': {\n    card: 'هذي الصور. أسوي الفيديو؟', make_it: 'سويه', change: 'أغير شي', approve: 'تمام، عجبني',\n    making: 'تمام، دا أسوي الفيديو هسه. من يخلص أدزه إلك هنا.', busy: 'الفيديو دا ينسوى هسه، من يخلص أدزه إلك هنا.',\n    video_ready: 'خلص الفيديو. شوفه وكلي شرايك.', delivered: 'عاشت إيدك، وصل الفيديو. أي وقت تريد غيره دز الصور.',\n    error: 'صار عندنا خلل بسيط ودا نصلحه هسه. راح أرجعلك من يخلص.',\n    blocked: 'هذا البوت مو متاح لحسابك هسه. تواصل ويانا حتى نفعّله إلك.',\n  },\n  ar: {\n    card: 'هذه الصور. هل أبدأ بتجهيز الفيديو؟', make_it: 'ابدأ', change: 'تغيير شيء', approve: 'موافق',\n    making: 'تمام، جارٍ تجهيز الفيديو الآن. سأرسله إليك هنا فور انتهائه.', busy: 'الفيديو قيد التجهيز الآن، وسأرسله إليك هنا فور انتهائه.',\n    video_ready: 'الفيديو جاهز. شاهده وأخبرني برأيك.', delivered: 'تم، شكرًا لك. أرسل الصور متى أردت فيديو جديدًا.',\n    error: 'حدث خلل بسيط ونعمل على إصلاحه الآن. سأعود إليك فور انتهائه.',\n    blocked: 'هذا البوت غير متاح لحسابك حاليًا. تواصل معنا ليتم تفعيله لك.',\n  },\n  en: {\n    card: 'Here are the images. Shall I make the video?', make_it: 'Make it', change: 'Change something', approve: 'Approve',\n    making: 'Great, I am making the video now. I will send it here when it is ready.', busy: 'The video is being made now. I will send it here when it is ready.',\n    video_ready: 'Your video is ready. Have a look and tell me what you think.', delivered: 'Done, thank you. Send photos any time you want a new one.',\n    error: 'We hit a small problem and are fixing it now. I will get back to you soon.',\n    blocked: 'This bot is not available for your account yet. Please get in touch with us to have it switched on.',\n  },\n};\nconst say = (language, key) => (STRINGS[language] || STRINGS['ar-iq'])[key];\n// Numbers on a card or in a profile must be the shop's own, written as the shop wrote them: 15,000 is not 15000, and ١٥ is not 15. A whole number is compared,\n// not its digits one by one, so 51000 does not pass because 15000 was typed.\nconst NUMBER = /\\p{Nd}+(?:[.,،٫٬]\\p{Nd}+)*/gu;\nconst numbersIn = (s) => String(s ?? '').match(NUMBER) || [];\n// [{field, number}] of the numbers in fields ({name: text}) that appear in none of the sources (a list of texts)\nfunction foreignNumbers(fields, sources) {\n  const known = new Set(sources.flatMap(numbersIn));\n  const out = [];\n  for (const [field, value] of Object.entries(fields)) {\n    for (const number of numbersIn(value)) if (!known.has(number)) out.push({ field, number });\n  }\n  return out;\n}\n// The card: the images and the Make it button, nothing else. The shop never reads or approves the on-screen words (the render service's director writes them); the shop's own\n// facts (price, offer, phone, address, delivery, hours) and any words it dictated itself are kept in the order for the render, not shown.\nconst SLOTS = ['shop_name', 'headline', 'tagline', 'price', 'offer', 'address', 'hours', 'delivery', 'phone', 'cta'];\nconst REQUIRED = ['shop_name'];\nfunction cleanStrings(args) {\n  const out = {};\n  for (const s of SLOTS) {\n    const v = typeof args?.[s] === 'string' ? args[s].trim() : '';\n    if (v) out[s] = v;\n  }\n  return out;\n}\nfunction cardMessage({ shop_id, order_id, version, images, language }) {\n  return {\n    shop_id, order_id, text: say(language, 'card'), images,\n    buttons: [{ label: say(language, 'make_it'), action: 'make_it', order_id, version }, { label: say(language, 'change'), action: 'card_change', order_id, version }],\n  };\n}\nconst args = JSON.parse($('In').first().json.args || '{}');\nconst f = $('Card Facts').first().json;\nconst refuse = (reason) => [{ json: { ok: false, reason } }];\nif (!f.status) return refuse('there is no open order');\nif (!['draft', 'card_shown'].includes(f.status)) return refuse('this order is already being made or finished');\nconst strings = cleanStrings(args);\nif (!strings.shop_name && f.name) strings.shop_name = f.name;                       // (the shop's name is the profile's)\nconst missing = REQUIRED.filter((s) => !strings[s]);\nif (missing.length) return refuse(`required on-screen words are missing: ${missing.join(', ')}`);\nconst images = Array.isArray(f.images) ? f.images.slice(0, 6) : [];\nif (!images.length) return refuse('there are no images yet: call make_images and wait for the images_ready event');\nconst sources = [...(f.words || []), f.name, f.phone, f.address, f.delivery, f.hours].filter(Boolean);\nconst bad = foreignNumbers(strings, sources);\nif (bad.length) return refuse(`card not sent: the shop never wrote these numbers: ${[...new Set(bad.map((b) => b.number))].join(', ')}. Ask the shop for the exact number, or remove it.`);\nreturn [{ json: { ok: true, strings, images, language: f.language, items: Object.entries(strings).map(([slot, value]) => ({ slot, value })) } }];\n"
+      }
+    },
+    {
+      "id": "fd52e3c0-369f-39cf-f026-6f685374ccf9",
+      "name": "Card Ok",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1300,
+        1360
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "876de642-f238-79ce-00e1-41df03c56ae9",
+              "leftValue": "={{ !!($json.ok) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "202bdcea-304c-4660-fb43-9fbe54b4511d",
+      "name": "Card Refused",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        1190
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// A tool's answer: what the step before it decided\nreturn [{ json: $input.first().json }];\n"
+      }
+    },
+    {
+      "id": "911b89b6-99a8-21b4-baae-b51b1e44907d",
+      "name": "Card Text",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        1560,
+        1360
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/text/check",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ items: $json.items }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "2InXJhZSWEYcaIlQ",
+          "name": "RS Render"
+        }
+      }
+    },
+    {
+      "id": "8596fc98-27aa-b79c-1fcb-b99eb5544ad2",
+      "name": "Card Text Result",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        680
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "const c = $('Card Check').first().json;\nconst r = $input.first().json;\nif (!Array.isArray(r.results)) return [{ json: { ok: false, reason: 'the text check did not answer; try again' } }];\nconst bad = r.results.filter((x) => !x.ok);\nif (bad.length) return [{ json: { ok: false, reason: `card not sent: ${bad.map((x) => `${x.slot}: ${x.reason}`).join('; ')}` } }];\nreturn [{ json: c }];\n"
+      }
+    },
+    {
+      "id": "c4f70f9d-beba-aaf2-e144-540007336efa",
+      "name": "Card Text Ok",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2080,
+        170
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "b8810922-c41c-ed60-96ed-37577727aa3d",
+              "leftValue": "={{ !!($json.ok) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "3b675949-6163-7ace-a8d0-79938fa6204c",
+      "name": "Card Text Refused",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// A tool's answer: what the step before it decided\nreturn [{ json: $input.first().json }];\n"
+      }
+    },
+    {
+      "id": "feb0aa2b-c863-6e8d-49ac-943c4423f281",
+      "name": "Save Card",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        2340,
+        170
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE orders SET card_strings = $3::jsonb, card_images = $4::jsonb, card_line = NULL, card_version = card_version + 1, status = 'card_shown', card_shown_at = now(), updated_at = now()\nWHERE id = $1::uuid AND shop_id = $2::uuid AND status IN ('draft', 'card_shown') RETURNING card_version",
+        "options": {
+          "queryReplacement": "={{ [$('In').first().json.order_id, $('In').first().json.shop_id, JSON.stringify($json.strings), JSON.stringify($json.images)] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "f178c5cd-ec2c-1e21-e4ef-739dbbf77b17",
+      "name": "Card Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2600,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// What the code itself says to a shop (the agent writes everything else). Keys are the shop's language: ar-iq Iraqi, ar other Arabic, en English.\nconst STRINGS = {\n  'ar-iq': {\n    card: 'هذي الصور. أسوي الفيديو؟', make_it: 'سويه', change: 'أغير شي', approve: 'تمام، عجبني',\n    making: 'تمام، دا أسوي الفيديو هسه. من يخلص أدزه إلك هنا.', busy: 'الفيديو دا ينسوى هسه، من يخلص أدزه إلك هنا.',\n    video_ready: 'خلص الفيديو. شوفه وكلي شرايك.', delivered: 'عاشت إيدك، وصل الفيديو. أي وقت تريد غيره دز الصور.',\n    error: 'صار عندنا خلل بسيط ودا نصلحه هسه. راح أرجعلك من يخلص.',\n    blocked: 'هذا البوت مو متاح لحسابك هسه. تواصل ويانا حتى نفعّله إلك.',\n  },\n  ar: {\n    card: 'هذه الصور. هل أبدأ بتجهيز الفيديو؟', make_it: 'ابدأ', change: 'تغيير شيء', approve: 'موافق',\n    making: 'تمام، جارٍ تجهيز الفيديو الآن. سأرسله إليك هنا فور انتهائه.', busy: 'الفيديو قيد التجهيز الآن، وسأرسله إليك هنا فور انتهائه.',\n    video_ready: 'الفيديو جاهز. شاهده وأخبرني برأيك.', delivered: 'تم، شكرًا لك. أرسل الصور متى أردت فيديو جديدًا.',\n    error: 'حدث خلل بسيط ونعمل على إصلاحه الآن. سأعود إليك فور انتهائه.',\n    blocked: 'هذا البوت غير متاح لحسابك حاليًا. تواصل معنا ليتم تفعيله لك.',\n  },\n  en: {\n    card: 'Here are the images. Shall I make the video?', make_it: 'Make it', change: 'Change something', approve: 'Approve',\n    making: 'Great, I am making the video now. I will send it here when it is ready.', busy: 'The video is being made now. I will send it here when it is ready.',\n    video_ready: 'Your video is ready. Have a look and tell me what you think.', delivered: 'Done, thank you. Send photos any time you want a new one.',\n    error: 'We hit a small problem and are fixing it now. I will get back to you soon.',\n    blocked: 'This bot is not available for your account yet. Please get in touch with us to have it switched on.',\n  },\n};\nconst say = (language, key) => (STRINGS[language] || STRINGS['ar-iq'])[key];\n// The card: the images and the Make it button, nothing else. The shop never reads or approves the on-screen words (the render service's director writes them); the shop's own\n// facts (price, offer, phone, address, delivery, hours) and any words it dictated itself are kept in the order for the render, not shown.\nconst SLOTS = ['shop_name', 'headline', 'tagline', 'price', 'offer', 'address', 'hours', 'delivery', 'phone', 'cta'];\nconst REQUIRED = ['shop_name'];\nfunction cleanStrings(args) {\n  const out = {};\n  for (const s of SLOTS) {\n    const v = typeof args?.[s] === 'string' ? args[s].trim() : '';\n    if (v) out[s] = v;\n  }\n  return out;\n}\nfunction cardMessage({ shop_id, order_id, version, images, language }) {\n  return {\n    shop_id, order_id, text: say(language, 'card'), images,\n    buttons: [{ label: say(language, 'make_it'), action: 'make_it', order_id, version }, { label: say(language, 'change'), action: 'card_change', order_id, version }],\n  };\n}\nconst t = $('In').first().json;\nconst c = $('Card Text Result').first().json;\nconst version = $input.first().json.card_version;\nreturn [{ json: cardMessage({ shop_id: t.shop_id, order_id: t.order_id, version, images: c.images, language: c.language }) }];\n"
+      }
+    },
+    {
+      "id": "14743806-89f1-cd25-6371-341698628dbc",
+      "name": "Send Card",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "07YIWKbu17Q7YzS1",
+          "cachedResultName": "RS Send"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "c9b14f7e-9ceb-ede1-c3d2-7cc1ff5f43f0",
+      "name": "Card Return",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3120,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { ok: true, card_version: $('Save Card').first().json.card_version, note: \"The card is on the shop's screen with its buttons. Do not repeat it.\" } }];\n"
+      }
+    }
+  ],
+  "connections": {
+    "In": {
+      "main": [
+        [
+          {
+            "node": "Ctx",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ctx": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Order Photos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Text Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Cached",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Profile",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Shop Words",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Start Images",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Card Facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Order Photos": {
+      "main": [
+        [
+          {
+            "node": "Any Photos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any Photos": {
+      "main": [
+        [
+          {
+            "node": "Check Photos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Photos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Photos": {
+      "main": [
+        [
+          {
+            "node": "Photos Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photos Result": {
+      "main": [
+        [
+          {
+            "node": "Save Checks",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Checks": {
+      "main": [
+        [
+          {
+            "node": "Photos Return",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text Items": {
+      "main": [
+        [
+          {
+            "node": "Any Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any Text": {
+      "main": [
+        [
+          {
+            "node": "Check Text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Text Empty",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Text": {
+      "main": [
+        [
+          {
+            "node": "Text Return",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cached": {
+      "main": [
+        [
+          {
+            "node": "Is Fresh",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Fresh": {
+      "main": [
+        [
+          {
+            "node": "Catalogue Return",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fetch Catalogue",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Catalogue": {
+      "main": [
+        [
+          {
+            "node": "Compact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compact": {
+      "main": [
+        [
+          {
+            "node": "Save Cache",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Cache": {
+      "main": [
+        [
+          {
+            "node": "Catalogue Return",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Profile": {
+      "main": [
+        [
+          {
+            "node": "Profile Return",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shop Words": {
+      "main": [
+        [
+          {
+            "node": "Profile Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Profile Check": {
+      "main": [
+        [
+          {
+            "node": "Profile Ok",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Profile Ok": {
+      "main": [
+        [
+          {
+            "node": "Update Profile",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Profile Refused",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Profile": {
+      "main": [
+        [
+          {
+            "node": "Profile Saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Start Images": {
+      "main": [
+        [
+          {
+            "node": "Images Decide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Images Decide": {
+      "main": [
+        [
+          {
+            "node": "Should Start",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Should Start": {
+      "main": [
+        [
+          {
+            "node": "Run Images",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Images Refused",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Images": {
+      "main": [
+        [
+          {
+            "node": "Images Started",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Card Facts": {
+      "main": [
+        [
+          {
+            "node": "Card Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Card Check": {
+      "main": [
+        [
+          {
+            "node": "Card Ok",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Card Ok": {
+      "main": [
+        [
+          {
+            "node": "Card Text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Card Refused",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Card Text": {
+      "main": [
+        [
+          {
+            "node": "Card Text Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Card Text Result": {
+      "main": [
+        [
+          {
+            "node": "Card Text Ok",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Card Text Ok": {
+      "main": [
+        [
+          {
+            "node": "Save Card",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Card Text Refused",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Card": {
+      "main": [
+        [
+          {
+            "node": "Card Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Card Message": {
+      "main": [
+        [
+          {
+            "node": "Send Card",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Card": {
+      "main": [
+        [
+          {
+            "node": "Card Return",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "Gg2VnHKXqL3SMnB0"
+  }
+}

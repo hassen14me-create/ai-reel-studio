@@ -1,0 +1,60 @@
+{
+ "video": "~\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\76d4a9dd-8b73-4582-8b2b-2988d91d4e74\\11e8150b-096b-494c-911f-ec9d08e97f46\\scratch-2026-11-12-5a9dd8\\fresh-reel\\model-runs\\kimi-k2.6-taste\\round-2\\reel.mp4",
+ "contract_ok": false,
+ "contract_problem": "the audio clips (max volume 0 dB): lower it and use a soft limiter",
+ "review": {
+  "scores": {
+   "1": 4,
+   "2": 5,
+   "3": 3,
+   "4": 2,
+   "5": 4,
+   "6": 5,
+   "7": 3,
+   "8": 4,
+   "9": 3,
+   "10": 3
+  },
+  "total": 36,
+  "min": 2,
+  "pass": false,
+  "verdict": "The video opens with a dark frame and reveals the dish on a beat, with warm lighting and a clean dark background. The biggest weakness is the poor beat lock and inconsistent motion, with a jarring glitch at the end and long static stretches.",
+  "fixes": {
+   "4": "At t=1.033s, align the text pop to land exactly on the beat at 1.200s (0.167s later) to fix the median beat distance.",
+   "9": "At t=12.5s, replace the glitch transition with a slow fade to black over 0.8s to remove the fast move.",
+   "10": "From t=0.0s to 15.0s, apply a constant 5% scale drift per second to ensure motion is always present.",
+   "3": "Between t=6.0s and 8.0s, add a subtle light shift or background drift to break the 1.47s static stretch.",
+   "7": "At t=3.0s, move the large title “دجاج مشوي بالأرز” to the upper third, 10% from the top, to avoid the food’s center.",
+   "8": "At t=14.4s, reposition the end card text “مطعم الواحة” to be 25% from the right edge to clear the UI zone."
+  },
+  "lowest": [
+   {
+    "item": 4,
+    "name": "Beat lock",
+    "score": 2,
+    "fix": "At t=1.033s, align the text pop to land exactly on the beat at 1.200s (0.167s later) to fix the median beat distance."
+   },
+   {
+    "item": 3,
+    "name": "Shot discipline",
+    "score": 3,
+    "fix": "Between t=6.0s and 8.0s, add a subtle light shift or background drift to break the 1.47s static stretch."
+   },
+   {
+    "item": 7,
+    "name": "Text",
+    "score": 3,
+    "fix": "At t=3.0s, move the large title “دجاج مشوي بالأرز” to the upper third, 10% from the top, to avoid the food’s center."
+   },
+   {
+    "item": 9,
+    "name": "Transitions",
+    "score": 3,
+    "fix": "At t=12.5s, replace the glitch transition with a slow fade to black over 0.8s to remove the fast move."
+   }
+  ],
+  "usd": 0.00169,
+  "measure_text": "Measurements made by a script from the video file (rough; trust them over your reading of stills):\n- picture change per second (mean grey-level change per frame; below about 0.5 means almost nothing moves; 1 to 3 is a calm camera move; above 8 is a big jump): 0-1s: 0.03, 1-2s: 2.4, 2-3s: 0.79, 3-4s: 0.3, 4-5s: 1.24, 5-6s: 0.98, 6-7s: 0.31, 7-8s: 0.31, 8-9s: 0.37, 9-10s: 1.1, 10-11s: 0.54, 11-12s: 0.2, 12-13s: 14.43, 13-14s: 0.03, 14-15s: 0.1\n- hard cuts (the whole picture changes inside one frame) at: [5.0, 10.0]\n- fast moves (several big changes in a row: whip, dive, blur) starting at: [12.5]\n- longest stretch with practically no movement: 1.47 s (starting at 12.8 s)\n- moments where something starts to change (camera, text, light), seconds: [1.033, 1.033, 3.0, 5.0, 5.333, 10.0, 10.5, 12.5]\n- average brightness (0 black to 255 white) at t = 0, 1, 2, 3 s: [21.0, 22.0, 47.0, 61.0]\n- music: about 100.0 BPM (beat every 0.6001 s, first beat at 0.295 s); 96% of the beat positions carry an audible hit; first strong hit at 0.3 s\n- beat lock: of 8 picture events, 1 start within 0.05 s of a beat (chance alone would give about 17%), 2 within 0.05 s of a beat or a half beat (chance about 33%), 2 within 0.05 s of an audio hit; median distance to the nearest beat 0.138 s"
+ },
+ "usd": 0.00169
+}

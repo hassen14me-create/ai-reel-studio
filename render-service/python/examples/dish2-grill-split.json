@@ -1,0 +1,61 @@
+{
+ "version": 2,
+ "style": "food",
+ "note": "For the grill pack. Kinetic hook, a flash into three panels side by side, a push to the overview, a flash into a punch-in on the rice; the panel end card.",
+ "scenes": [
+  {
+   "block": "hook",
+   "beats": 6,
+   "words": [
+    "غداك",
+    "عدنا"
+   ],
+   "sub": "تمن ودجاج ولحم"
+  },
+  {
+   "block": "split",
+   "beats": 7,
+   "in": "flash",
+   "items": [
+    "chicken",
+    "rice",
+    "raisins"
+   ]
+  },
+  {
+   "block": "overview",
+   "beats": 7,
+   "in": "push",
+   "callouts": [
+    "meat",
+    "chicken"
+   ]
+  },
+  {
+   "block": "punch",
+   "beats": 5,
+   "in": "flash",
+   "focus": "rice",
+   "steps": 3
+  },
+  {
+   "block": "end_card",
+   "beats": 10,
+   "summary": "تمن  •  دجاج  •  لحم",
+   "cta": "اطلب هسه"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "title",
+   "text": "صينية الخير",
+   "scene": 2
+  },
+  {
+   "type": "watermark"
+  },
+  {
+   "type": "steam"
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "model": "deepseek/deepseek-v4-pro",
+ "started": "2026-11-14 00:17:47",
+ "cap_usd": 0.5,
+ "max_rounds": 3,
+ "critic_model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "rounds": [
+  {
+   "round": 1,
+   "kind": "first",
+   "usage": {
+    "prompt_tokens": 20707,
+    "completion_tokens": 20925,
+    "reasoning_tokens": 8413
+   },
+   "usage_raw": {
+    "prompt_tokens": 20707,
+    "completion_tokens": 20925,
+    "total_tokens": 41632,
+    "cost": 0.04038554806,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.04038554806,
+     "upstream_inference_prompt_cost": 0.01336802506,
+     "upstream_inference_completions_cost": 0.027017523
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 8413,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "model_usd": 0.04039,
+   "model_secs": 284.0,
+   "finish": "stop",
+   "max_tokens": 48000,
+   "code_chars": 31094,
+   "render_secs": 0.1,
+   "render_wait_secs": 0.0,
+   "exit": 1,
+   "result": "failed: the script exited with code 1"
+  },
+  {
+   "round": 2,
+   "kind": "error-fix",
+   "usage": {
+    "prompt_tokens": 33274,
+    "completion_tokens": 12399,
+    "reasoning_tokens": 367
+   },
+   "usage_raw": {
+    "prompt_tokens": 33274,
+    "completion_tokens": 12399,
+    "total_tokens": 45673,
+    "cost": 0.0485451,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0485451,
+     "upstream_inference_prompt_cost": 0.0299466,
+     "upstream_inference_completions_cost": 0.0185985
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 367,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "model_usd": 0.04855,
+   "model_secs": 83.5,
+   "finish": "stop",
+   "max_tokens": 48000,
+   "code_chars": 30770,
+   "render_secs": 42.2,
+   "render_wait_secs": 0.0,
+   "exit": 1,
+   "result": "failed: the script exited with code 1"
+  },
+  {
+   "round": 3,
+   "kind": "error-fix",
+   "usage": {
+    "prompt_tokens": 33543,
+    "completion_tokens": 12966,
+    "reasoning_tokens": 759
+   },
+   "usage_raw": {
+    "prompt_tokens": 33543,
+    "completion_tokens": 12966,
+    "total_tokens": 46509,
+    "cost": 0.0389881,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 16384,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0389881,
+     "upstream_inference_prompt_cost": 0.0195391,
+     "upstream_inference_completions_cost": 0.019449
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 759,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "model_usd": 0.03899,
+   "model_secs": 87.9,
+   "finish": "stop",
+   "max_tokens": 48000,
+   "code_chars": 30872,
+   "render_secs": 6.9,
+   "render_wait_secs": 0.0,
+   "exit": 1,
+   "result": "failed: the script exited with code 1"
+  }
+ ],
+ "stop_reason": "max rounds reached",
+ "final_video": null,
+ "vision": false,
+ "price_in_per_mtok": 0.8999999999999999,
+ "price_out_per_mtok": 1.5,
+ "describe_usd": 0.001051,
+ "total_usd": 0.12897,
+ "cost_items": [
+  {
+   "label": "describe photos",
+   "usd": 0.001051,
+   "estimated": false
+  },
+  {
+   "label": "round 1 code",
+   "usd": 0.040386,
+   "estimated": false
+  },
+  {
+   "label": "round 2 code",
+   "usd": 0.048545,
+   "estimated": false
+  },
+  {
+   "label": "round 3 code",
+   "usd": 0.038988,
+   "estimated": false
+  }
+ ],
+ "summary": {
+  "rounds_used": 3,
+  "total_usd": 0.129,
+  "render_secs_per_round": [
+   0.1,
+   42.2,
+   6.9
+  ],
+  "final_render_secs": null,
+  "valid_videos": 0,
+  "has_final": false
+ }
+}

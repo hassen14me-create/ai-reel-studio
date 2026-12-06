@@ -1,0 +1,20 @@
+{
+  "name": "ai-reel-render-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Render service: JSON in, reel out (HyperFrames + Chrome + ffmpeg)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/unit/*.test.mjs"
+  },
+  "dependencies": {
+    "fontkit": "2.0.4",
+    "hyperframes": "0.8.152",
+    "onnxruntime-node": "1.30.0",
+    "puppeteer-core": "25.13.0"
+  }
+}

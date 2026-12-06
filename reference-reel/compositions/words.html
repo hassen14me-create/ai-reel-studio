@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Word hits</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: "Amiri";
+          src: url("assets/fonts/Amiri-Bold.ttf") format("truetype");
+          font-weight: 700;
+          font-style: normal;
+        }
+        #root {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+        /* lower third: sits over the dark sole / floor band in every shot */
+        #words-root .wd {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 1210px;
+          height: 300px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+        }
+        #words-root .wd-in {
+          font-family: "Amiri", serif;
+          font-weight: 700;
+          font-size: 150px;
+          line-height: 1.45;
+          color: #f3ece0;
+          text-shadow:
+            0 6px 34px rgba(5, 4, 3, 0.62),
+            0 0 3px rgba(5, 4, 3, 0.45);
+        }
+        #words-root .wd-rule {
+          width: 72px;
+          height: 4px;
+          margin-top: 6px;
+          background: #c9a35b;
+          border-radius: 2px;
+        }
+      </style>
+
+      <div id="root" data-composition-id="words" data-width="1080" data-height="1920">
+        <div id="words-root">
+          <div class="wd" id="wd1">
+            <div class="wd-in" id="wd1-in" lang="ar" dir="rtl">تفاصيل</div>
+            <div class="wd-rule" id="wd1-rule"></div>
+          </div>
+          <div class="wd" id="wd2">
+            <div class="wd-in" id="wd2-in" lang="ar" dir="rtl">أناقة</div>
+            <div class="wd-rule" id="wd2-rule"></div>
+          </div>
+          <div class="wd" id="wd3">
+            <div class="wd-in" id="wd3-in" lang="ar" dir="rtl">ثقة</div>
+            <div class="wd-rule" id="wd3-rule"></div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          // Local time: host starts at 2.00 s in the reel.
+          const tl = gsap.timeline({ paused: true });
+
+          // 0.05 · "تفاصيل" (details) — soft rise out of blur on the slow-motion insole shot
+          tl.fromTo("#wd1-in", { opacity: 0, y: 36, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, 0.05);
+          tl.fromTo("#wd1-rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.45, ease: "power2.out" }, 0.25);
+          tl.to("#wd1-in", { opacity: 0, y: -18, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, 1.12);
+          tl.to("#wd1-rule", { scaleX: 0, opacity: 0, duration: 0.25, ease: "power2.in" }, 1.12);
+
+          // 2.15 · "أناقة" (elegance) — wipes in right-to-left, with the reading direction
+          tl.fromTo("#wd2-in", { clipPath: "inset(0% 0% 0% 100%)", y: 10 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.6, ease: "power3.inOut" }, 2.15);
+          tl.fromTo("#wd2-rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.45, ease: "power2.out" }, 2.45);
+          tl.to(["#wd2-in", "#wd2-rule"], { opacity: 0, duration: 0.28, ease: "power2.in" }, 3.15);
+
+          // 4.05 · "ثقة" (confidence) — slams in on the proud 3/4 view
+          tl.fromTo("#wd3-in", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.out" }, 4.05);
+          tl.fromTo("#wd3-rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.3, ease: "power2.out" }, 4.2);
+          tl.to(["#wd3-in", "#wd3-rule"], { opacity: 0, scale: 0.96, duration: 0.2, ease: "power2.in" }, 4.75);
+
+          window.__timelines["words"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

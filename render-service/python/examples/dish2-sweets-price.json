@@ -1,0 +1,63 @@
+{
+ "version": 2,
+ "style": "food",
+ "note": "For the sweets pack. Kinetic hook, an arch into chicken and rice side by side, a leak into a drift over the tray, a typed price whose digits drop in; the panel end card. The price and its words are test input (\"typed\"), on a made-up shop.",
+ "scenes": [
+  {
+   "block": "hook",
+   "beats": 5,
+   "style": "kinetic",
+   "words": [
+    "شوف",
+    "الصينية"
+   ],
+   "sub": "تمن ودجاج ولحم"
+  },
+  {
+   "block": "split",
+   "beats": 4,
+   "in": "arch",
+   "items": [
+    "chicken",
+    "rice"
+   ]
+  },
+  {
+   "block": "overview",
+   "beats": 5,
+   "in": "leak",
+   "move": "drift",
+   "callouts": [
+    "meat",
+    "raisins"
+   ]
+  },
+  {
+   "block": "price",
+   "beats": 4,
+   "in": "leak",
+   "price": "25,000",
+   "unit": "دينار",
+   "label": "الصينية بس"
+  },
+  {
+   "block": "end_card",
+   "beats": 7,
+   "summary": "تمن  •  دجاج  •  لحم",
+   "cta": "اطلب هسه"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "title",
+   "text": "صينية الخير"
+  },
+  {
+   "type": "watermark"
+  },
+  {
+   "type": "steam"
+  }
+ ],
+ "typed": "صينية الخير: الصينية بس 25,000 دينار، اليوم فقط"
+}

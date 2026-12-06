@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "style": "food",
+  "note": "One storyboard for every food pack (the contact sheet): scenes in beats, so each pack's tempo sets the length; the hook style and the label style are left to the pack.",
+  "scenes": [
+    { "block": "hook", "beats": 6, "words": ["غدا", "اليوم؟"], "sub": "تمن ودجاج ولحم" },
+    { "block": "closeup", "beats": 5, "focus": "chicken", "callout": true },
+    { "block": "spotlight", "beats": 6, "focus": "meat" },
+    { "block": "overview", "beats": 8, "callouts": ["chicken", "meat", "rice"] },
+    { "block": "end_card", "beats": 9, "summary": "تمن  •  دجاج  •  لحم", "cta": "اطلب هسه" }
+  ],
+  "overlays": [{ "type": "title", "text": "صينية الخير" }, { "type": "watermark" }, { "type": "steam" }]
+}

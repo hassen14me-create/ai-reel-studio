@@ -1,0 +1,62 @@
+{
+ "version": 2,
+ "style": "food",
+ "note": "For the home pack. Kinetic hook, a drift round the meat, chicken and rice side by side, the overview; label bars, push transitions, the panel end card.",
+ "scenes": [
+  {
+   "block": "hook",
+   "beats": 6,
+   "style": "kinetic",
+   "words": [
+    "شنو",
+    "الغدا",
+    "اليوم؟"
+   ],
+   "sub": "تمن ودجاج ولحم"
+  },
+  {
+   "block": "closeup",
+   "beats": 5,
+   "in": "push",
+   "move": "drift",
+   "focus": "meat",
+   "callout": true
+  },
+  {
+   "block": "split",
+   "beats": 6,
+   "in": "push",
+   "items": [
+    "chicken",
+    "rice"
+   ]
+  },
+  {
+   "block": "overview",
+   "beats": 7,
+   "callouts": [
+    "rice",
+    "meat"
+   ]
+  },
+  {
+   "block": "end_card",
+   "beats": 9,
+   "summary": "تمن  •  دجاج  •  لحم",
+   "cta": "اطلب هسه"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "title",
+   "text": "صينية الخير"
+  },
+  {
+   "type": "watermark"
+  },
+  {
+   "type": "steam"
+  }
+ ],
+ "labels": "bar"
+}

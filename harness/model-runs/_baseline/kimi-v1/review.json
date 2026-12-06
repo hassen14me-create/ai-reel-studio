@@ -1,0 +1,60 @@
+{
+ "video": "~\\AppData\\Local\\Claude-Data\\claude_pzs8sxrjxfjjc\\scratch-workspaces\\76d4a9dd-8b73-4582-8b2b-2988d91d4e74\\11e8150b-096b-494c-911f-ec9d08e97f46\\scratch-2026-11-12-5a9dd8\\fresh-reel\\model-runs\\kimi-k2.6\\final.mp4",
+ "contract_ok": true,
+ "contract_problem": "",
+ "review": {
+  "scores": {
+   "1": 4,
+   "2": 5,
+   "3": 2,
+   "4": 5,
+   "5": 3,
+   "6": 3,
+   "7": 3,
+   "8": 4,
+   "9": 2,
+   "10": 2
+  },
+  "total": 33,
+  "min": 2,
+  "pass": false,
+  "verdict": "The video starts with a dark frame and reveals the dish on beat, but the structure is chaotic with too many hard cuts and static shots. The biggest weakness is the complete breakdown of shot discipline and transitions, making it feel like a rapid, jarring slideshow instead of a smooth, cinematic promo.",
+  "fixes": {
+   "3": "At t=7.2s, replace the hard cut with a slow camera drift and background dimming to maintain a 5s shot; merge frames from 7.2s to 10.8s into one continuous shot with a 4% scale push.",
+   "9": "At t=7.2s, remove the hard cut; instead, fade the background from white to dark charcoal #1A1A1A over 0.6s while the camera slowly tilts 2 degrees.",
+   "10": "From t=0.0s to 15.0s, enforce a single motion: a 5% scale push per second with no tilts or zooms; disable all fast moves at 3.6s and 5.4s.",
+   "5": "At t=0.0s, set the light to warm side light from upper left at 50 degrees; crush shadows to 7% detail and boost specular highlights on chicken skin by 20%.",
+   "6": "At t=0.0s, replace the white marble background with a matte charcoal #2B2B2B; blur the background by 15px to isolate the dish.",
+   "7": "At t=0.6s, reposition the text “دجاج مشوي” to the upper third, 10% from top, and reduce size to 8% of frame height; ensure Arabic letters are joined with no letter-spacing."
+  },
+  "lowest": [
+   {
+    "item": 3,
+    "name": "Shot discipline",
+    "score": 2,
+    "fix": "At t=7.2s, replace the hard cut with a slow camera drift and background dimming to maintain a 5s shot; merge frames from 7.2s to 10.8s into one continuous shot with a 4% scale push."
+   },
+   {
+    "item": 9,
+    "name": "Transitions",
+    "score": 2,
+    "fix": "At t=7.2s, remove the hard cut; instead, fade the background from white to dark charcoal #1A1A1A over 0.6s while the camera slowly tilts 2 degrees."
+   },
+   {
+    "item": 10,
+    "name": "Motion consistency",
+    "score": 2,
+    "fix": "From t=0.0s to 15.0s, enforce a single motion: a 5% scale push per second with no tilts or zooms; disable all fast moves at 3.6s and 5.4s."
+   },
+   {
+    "item": 5,
+    "name": "Light and contrast",
+    "score": 3,
+    "fix": "At t=0.0s, set the light to warm side light from upper left at 50 degrees; crush shadows to 7% detail and boost specular highlights on chicken skin by 20%."
+   }
+  ],
+  "usd": 0.00186,
+  "measure_text": "Measurements made by a script from the video file (rough; trust them over your reading of stills):\n- picture change per second (mean grey-level change per frame; below about 0.5 means almost nothing moves; 1 to 3 is a calm camera move; above 8 is a big jump): 0-1s: 10.66, 1-2s: 1.37, 2-3s: 1.46, 3-4s: 5.77, 4-5s: 1.84, 5-6s: 7.48, 6-7s: 1.62, 7-8s: 3.58, 8-9s: 2.62, 9-10s: 2.37, 10-11s: 5.76, 11-12s: 0.7, 12-13s: 0.58, 13-14s: 0.86, 14-15s: 0.62\n- hard cuts (the whole picture changes inside one frame) at: [7.2, 7.8, 8.4, 9.0, 9.6, 10.23, 10.8]\n- fast moves (several big changes in a row: whip, dive, blur) starting at: [3.6, 5.4]\n- longest stretch with practically no movement: 0.03 s\n- moments where something starts to change (camera, text, light), seconds: [0.067, 1.267, 3.6, 5.4, 7.2, 7.8, 8.4, 9.0, 9.6, 10.233, 10.8, 13.233]\n- average brightness (0 black to 255 white) at t = 0, 1, 2, 3 s: [123.0, 183.0, 175.0, 165.0]\n- music: about 100.0 BPM (beat every 0.6001 s, first beat at 0.595 s); 96% of the beat positions carry an audible hit; first strong hit at 0.6 s\n- beat lock: of 12 picture events, 10 start within 0.05 s of a beat (chance alone would give about 17%), 10 within 0.05 s of a beat or a half beat (chance about 33%), 10 within 0.05 s of an audio hit; median distance to the nearest beat 0.004 s"
+ },
+ "usd": 0.00186
+}

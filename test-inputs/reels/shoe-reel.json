@@ -1,0 +1,17 @@
+{
+  "about": "TEST INPUTS ONLY. Part B first test (2026-10-16): shoe reel from paidtest1 footage. Roles from the paidtest1 review; texts approved by Hassan. Shot files are relative to --footage (VPS: /data/shots-test).",
+  "name": "shoe-test1",
+  "length": 16,
+  "music": { "src": "default", "bpm": 120, "beatOffset": 0, "offset": 0 },
+  "accent": "#c9a35b",
+  "shots": [
+    { "id": "s01", "file": "paidtest1/shoe/shots/s01.mp4", "roles": ["hook", "build"], "speed": "slow", "about": "close-up dolly over the toe and laces" },
+    { "id": "s02", "file": "paidtest1/shoe/shots/s02.mp4", "roles": ["build"], "speed": "slow", "about": "floating boot turning, zip side" },
+    { "id": "s03", "file": "paidtest1/shoe/shots/s03.mp4", "roles": ["build"], "speed": "slow", "about": "boot settling onto the floor" },
+    { "id": "s04", "file": "paidtest1/shoe/shots/s04.mp4", "roles": ["hero", "end"], "speed": "slow", "about": "hero side profile under a light beam" }
+  ],
+  "photos": [{ "id": "photo", "file": "../photo_2026-10-14_14-51-51.jpg", "move": "push" }],
+  "words": ["تفاصيل", "أناقة", "ثقة"],
+  "offer": "اطلبها هسه",
+  "endcard": { "title": "امشِ بثقة", "cta": "اطلب الآن", "contact": null }
+}

@@ -1,0 +1,1613 @@
+{
+  "id": "NLgZrpbdi88ChkwV",
+  "name": "RS Inbound",
+  "nodes": [
+    {
+      "id": "91f53fd4-1fd4-85ee-7d6e-30f2645d311f",
+      "name": "Telegram In",
+      "webhookId": "6f1f9c0e-5f7a-4b43-9a55-7b6f6a3d0c11",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "updates": [
+          "message",
+          "callback_query"
+        ],
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "kqoo87TPe8djSleH",
+          "name": "RS Telegram"
+        }
+      }
+    },
+    {
+      "id": "9df9089f-8058-743b-c730-9e1fee04ec00",
+      "name": "Normalise",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// One Telegram update -> what the rest of the flow needs. This file and send_plan.js are the only code that knows Telegram's shapes.\n// The language of a text, when it shows one: Arabic letters, or at least two Latin words. \"ok\", a number or an emoji say nothing.\nfunction detectLanguage(text) {\n  const t = String(text ?? '');\n  if (/\\p{Script=Arabic}/u.test(t)) return 'ar';\n  if ((t.match(/\\p{Script=Latin}{2,}/gu) || []).length >= 2) return 'en';\n  return null;\n}\n// The language a reply is written in: that of the shop's latest words. When this message has none (a photo, a button), the one the shop mostly wrote in\n// over its last messages, and Arabic when they are even or there is nothing yet. Arabic is Iraqi unless the shop is on file as another dialect.\nfunction replyLanguage(currentText, recentTexts, onFile) {\n  let language = detectLanguage(currentText);\n  if (!language) {\n    const votes = recentTexts.map(detectLanguage).filter(Boolean);\n    const english = votes.filter((v) => v === 'en').length;\n    language = english > votes.length - english ? 'en' : 'ar';\n  }\n  if (language === 'en') return 'en';\n  return onFile === 'ar' ? 'ar' : 'ar-iq';\n}\nconst LANGUAGE_NAME = { 'ar-iq': 'Iraqi Arabic (the Iraqi dialect)', ar: 'Arabic (not the Iraqi dialect)', en: 'English' };\nconst u = $input.first().json;\nconst cb = u.callback_query;\nconst m = cb ? cb.message || {} : u.message || {};\nconst chat = m.chat || {};\nconst from = (cb ? cb.from : m.from) || {};\n// who wrote, for the list of chats that were turned away (a name and a @username, never used for anything else)\nconst label = [[from.first_name, from.last_name].filter(Boolean).join(' '), from.username ? `@${from.username}` : ''].filter(Boolean).join(' ').slice(0, 120);\nconst raw = cb ? '' : String(m.text ?? m.caption ?? '').trim();\nconst opened = /^\\/start(\\s|$)/.test(raw);                 // Telegram's way of saying the shop just opened the chat: no words of the shop's\nconst text = opened ? '' : raw;\n\nlet photo = null;\nlet unsupported = null;\nif (!cb) {\n  if (Array.isArray(m.photo) && m.photo.length) {\n    const best = m.photo.reduce((a, b) => ((b.width || 0) * (b.height || 0) >= (a.width || 0) * (a.height || 0) ? b : a));\n    photo = { file_id: best.file_id, unique_id: best.file_unique_id, ext: 'jpg' };\n  } else if (m.document && /^image\\//i.test(m.document.mime_type || '')) {\n    const fromName = /\\.([a-z0-9]{2,5})$/i.exec(m.document.file_name || '');\n    const ext = (fromName ? fromName[1] : m.document.mime_type.split('/')[1] || 'jpg').toLowerCase();\n    photo = { file_id: m.document.file_id, unique_id: m.document.file_unique_id, ext };\n  } else {\n    unsupported = ['voice', 'audio', 'video', 'video_note', 'document', 'sticker', 'animation', 'contact', 'location'].find((k) => m[k]) || null;\n  }\n}\n\nlet button = null;\nif (cb) {\n  const [code, order_id, version] = String(cb.data || '').split('|');\n  const action = { m: 'make_it', c: 'card_change', a: 'video_approve', v: 'video_change' }[code];\n  if (action) button = { action, order_id: order_id || null, version: version === undefined ? null : Number(version) };\n}\n\nconst language = detectLanguage(text);\n\nreturn [{ json: {\n  channel: 'telegram', external_id: String(chat.id ?? ''), external_msg: `telegram:${u.update_id}`, label,\n  ignore: Boolean(!chat.id || chat.type !== 'private' || (cb && !button)),\n  text, opened, photo, media_group_id: m.media_group_id || null, button, callback_id: cb ? cb.id : null, unsupported, language,\n} }];\n"
+      }
+    },
+    {
+      "id": "5efcb904-15e1-d2af-ac47-c57625562154",
+      "name": "Use It",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "9abcbe9e-595a-a1cc-1546-9c069193bb96",
+              "leftValue": "={{ !!(!$json.ignore) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4a211a36-7251-d8d5-c1b1-e197cf7ebdeb",
+      "name": "Allowed",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT EXISTS (SELECT 1 FROM allowed_chats WHERE channel = $1 AND external_id = $2) AS allowed",
+        "options": {
+          "queryReplacement": "={{ [$('Normalise').first().json.channel, $('Normalise').first().json.external_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "88ec3470-f362-1296-ac76-a454c90ccab3",
+      "name": "Is Allowed",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "09f94bca-266c-579d-ea49-99ec2dce774a",
+              "leftValue": "={{ !!($json.allowed) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "79777147-795d-a66a-3b6a-638e5193f400",
+      "name": "Track Blocked",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH old AS (SELECT last_notified FROM blocked_chats WHERE channel = $1 AND external_id = $2)\nINSERT INTO blocked_chats (channel, external_id, label, attempts, first_seen, last_seen, last_notified)\nVALUES ($1, $2, $3, 1, now(), now(), now())\nON CONFLICT (channel, external_id) DO UPDATE SET attempts = blocked_chats.attempts + 1, last_seen = now(), label = COALESCE(NULLIF($3, ''), blocked_chats.label),\n  last_notified = CASE WHEN blocked_chats.last_notified IS NULL OR blocked_chats.last_notified < now() - interval '1 hour' THEN now() ELSE blocked_chats.last_notified END\nRETURNING (SELECT last_notified FROM old) IS NULL OR (SELECT last_notified FROM old) < now() - interval '1 hour' AS notify",
+        "options": {
+          "queryReplacement": "={{ [$('Normalise').first().json.channel, $('Normalise').first().json.external_id, $('Normalise').first().json.label] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "451933e4-453c-6a5f-8a22-352c6633ba68",
+      "name": "Notify Blocked",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1560,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "589c5b2b-a973-4d1a-81bc-c19677201456",
+              "leftValue": "={{ !!($json.notify) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "37ef0f20-a92e-bbc7-636e-5c4fd3c1bb6e",
+      "name": "Blocked Text",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// What the code itself says to a shop (the agent writes everything else). Keys are the shop's language: ar-iq Iraqi, ar other Arabic, en English.\nconst STRINGS = {\n  'ar-iq': {\n    card: 'هذي الصور. أسوي الفيديو؟', make_it: 'سويه', change: 'أغير شي', approve: 'تمام، عجبني',\n    making: 'تمام، دا أسوي الفيديو هسه. من يخلص أدزه إلك هنا.', busy: 'الفيديو دا ينسوى هسه، من يخلص أدزه إلك هنا.',\n    video_ready: 'خلص الفيديو. شوفه وكلي شرايك.', delivered: 'عاشت إيدك، وصل الفيديو. أي وقت تريد غيره دز الصور.',\n    error: 'صار عندنا خلل بسيط ودا نصلحه هسه. راح أرجعلك من يخلص.',\n    blocked: 'هذا البوت مو متاح لحسابك هسه. تواصل ويانا حتى نفعّله إلك.',\n  },\n  ar: {\n    card: 'هذه الصور. هل أبدأ بتجهيز الفيديو؟', make_it: 'ابدأ', change: 'تغيير شيء', approve: 'موافق',\n    making: 'تمام، جارٍ تجهيز الفيديو الآن. سأرسله إليك هنا فور انتهائه.', busy: 'الفيديو قيد التجهيز الآن، وسأرسله إليك هنا فور انتهائه.',\n    video_ready: 'الفيديو جاهز. شاهده وأخبرني برأيك.', delivered: 'تم، شكرًا لك. أرسل الصور متى أردت فيديو جديدًا.',\n    error: 'حدث خلل بسيط ونعمل على إصلاحه الآن. سأعود إليك فور انتهائه.',\n    blocked: 'هذا البوت غير متاح لحسابك حاليًا. تواصل معنا ليتم تفعيله لك.',\n  },\n  en: {\n    card: 'Here are the images. Shall I make the video?', make_it: 'Make it', change: 'Change something', approve: 'Approve',\n    making: 'Great, I am making the video now. I will send it here when it is ready.', busy: 'The video is being made now. I will send it here when it is ready.',\n    video_ready: 'Your video is ready. Have a look and tell me what you think.', delivered: 'Done, thank you. Send photos any time you want a new one.',\n    error: 'We hit a small problem and are fixing it now. I will get back to you soon.',\n    blocked: 'This bot is not available for your account yet. Please get in touch with us to have it switched on.',\n  },\n};\nconst say = (language, key) => (STRINGS[language] || STRINGS['ar-iq'])[key];\n// The one polite line for a chat that is not on the allow-list: in English when it wrote English, else in Iraqi Arabic. It says nothing about why.\nconst n = $('Normalise').first().json;\nreturn [{ json: { chat_id: n.external_id, text: say(n.language === 'en' ? 'en' : 'ar-iq', 'blocked') } }];\n"
+      }
+    },
+    {
+      "id": "99e2e61e-bc51-2a8e-d2fd-48331dcae570",
+      "name": "Say Blocked",
+      "webhookId": "476b8c44-6a68-b2c0-6d54-d903c9878eb2",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        2080,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.text }}",
+        "replyMarkup": "none",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "kqoo87TPe8djSleH",
+          "name": "RS Telegram"
+        }
+      }
+    },
+    {
+      "id": "921ca05e-d716-0b07-a6f1-ea826c3d5cda",
+      "name": "Find Shop",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        1300,
+        170
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO shops (name, channel, external_id, language)\nVALUES ('', $1, $2, CASE $3::text WHEN 'ar' THEN 'ar-iq' ELSE $3::text END)\nON CONFLICT (channel, external_id) WHERE external_id IS NOT NULL DO UPDATE SET language = CASE\n  WHEN $3::text IS NULL THEN shops.language\n  WHEN $3::text = 'ar' AND shops.language LIKE 'ar%' THEN shops.language\n  WHEN $3::text = 'ar' THEN 'ar-iq'\n  ELSE $3::text END\nRETURNING id, name, language",
+        "options": {
+          "queryReplacement": "={{ [$('Normalise').first().json.channel, $('Normalise').first().json.external_id, $('Normalise').first().json.language] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "21117e05-877f-a484-8d2a-ed7ec0cbbe1b",
+      "name": "Ctx",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        1560,
+        170
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO exec_context (execution_id, workflow, shop_id, order_id) VALUES ($1, $2, $3::uuid, $4::uuid)\nON CONFLICT (execution_id) DO UPDATE SET shop_id = COALESCE(EXCLUDED.shop_id, exec_context.shop_id), order_id = COALESCE(EXCLUDED.order_id, exec_context.order_id)",
+        "options": {
+          "queryReplacement": "={{ [$execution.id, $workflow.name, $('Find Shop').first().json.id, null] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "53da147e-36ea-16bd-b7a6-d4624f05395b",
+      "name": "Is Button",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1820,
+        170
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "e7625439-0ef3-5210-1d0f-3032b8b7d9f6",
+              "leftValue": "={{ !!($('Normalise').first().json.button) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "39f16807-6392-cc0f-3f5f-803dfc82de46",
+      "name": "Answer Button",
+      "webhookId": "3dd7eeaa-586a-f342-ac86-e7064da12f53",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        2080,
+        170
+      ],
+      "parameters": {
+        "resource": "callback",
+        "operation": "answerQuery",
+        "queryId": "={{ $('Normalise').first().json.callback_id }}",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "kqoo87TPe8djSleH",
+          "name": "RS Telegram"
+        }
+      }
+    },
+    {
+      "id": "8b4000e2-d0fa-bb5f-5b56-42337d86ec75",
+      "name": "Button Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// A pressed button as a channel-neutral event\nconst n = $('Normalise').first().json;\nconst shop_id = $('Find Shop').first().json.id;\nconst event = { card_change: 'card_change', video_change: 'video_change' }[n.button.action] || 'button';\nreturn [{ json: { shop_id, order_id: n.button.order_id, text: '', photos: [], button: n.button, event, note: null } }];\n"
+      }
+    },
+    {
+      "id": "51ccf707-d244-3d60-6032-477bc4f08184",
+      "name": "Route Button",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2600,
+        0
+      ],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "renameOutput": true,
+              "outputKey": "make_it",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "e2d1db0d-1de4-d5c3-51d7-55cb19468f47",
+                    "leftValue": "={{ $json.button.action }}",
+                    "rightValue": "make_it",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "card_change",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "fe93f46d-14ce-1717-a5ea-b38952884053",
+                    "leftValue": "={{ $json.button.action }}",
+                    "rightValue": "card_change",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "video_approve",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "03adfce2-75cf-2eae-8216-8bf29d16f2ce",
+                    "leftValue": "={{ $json.button.action }}",
+                    "rightValue": "video_approve",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "video_change",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "ac26daa9-45aa-f0b2-e42a-f23323672a26",
+                    "leftValue": "={{ $json.button.action }}",
+                    "rightValue": "video_change",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "05ef8ed3-d8b9-a2cf-ba6d-0c05c8c5f998",
+      "name": "Run Approve",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "8A4EPLHDRbsP2un9",
+          "cachedResultName": "RS Approve"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "eb78a843-5b36-f587-7640-73ddc97bf81b",
+      "name": "Card To Draft",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        2860,
+        170
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE orders SET status = 'draft', changed_at = now(), updated_at = now() WHERE id = $1::uuid AND shop_id = $2::uuid AND status = 'card_shown' RETURNING id",
+        "options": {
+          "queryReplacement": "={{ [$json.order_id, $json.shop_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "6baaf786-c3d8-2fec-ead1-8f86d505174f",
+      "name": "Mark Delivered",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        2860,
+        340
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH o AS (UPDATE orders SET status = 'delivered', updated_at = now() WHERE id = $1::uuid AND shop_id = $2::uuid AND status = 'sent' RETURNING id),\nv AS (UPDATE videos SET status = 'delivered' WHERE order_id IN (SELECT id FROM o) AND status = 'sent')\nSELECT id FROM o",
+        "options": {
+          "queryReplacement": "={{ [$json.order_id, $json.shop_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "699a27b5-23c1-6695-a553-084920d8aa86",
+      "name": "Was Delivered",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3120,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "d5bddd6d-213a-842d-54a2-62997ee9125a",
+              "leftValue": "={{ !!($json.id) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "55e40493-9263-6bd0-d8ec-f965868a6174",
+      "name": "Delivered Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3380,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// What the code itself says to a shop (the agent writes everything else). Keys are the shop's language: ar-iq Iraqi, ar other Arabic, en English.\nconst STRINGS = {\n  'ar-iq': {\n    card: 'هذي الصور. أسوي الفيديو؟', make_it: 'سويه', change: 'أغير شي', approve: 'تمام، عجبني',\n    making: 'تمام، دا أسوي الفيديو هسه. من يخلص أدزه إلك هنا.', busy: 'الفيديو دا ينسوى هسه، من يخلص أدزه إلك هنا.',\n    video_ready: 'خلص الفيديو. شوفه وكلي شرايك.', delivered: 'عاشت إيدك، وصل الفيديو. أي وقت تريد غيره دز الصور.',\n    error: 'صار عندنا خلل بسيط ودا نصلحه هسه. راح أرجعلك من يخلص.',\n    blocked: 'هذا البوت مو متاح لحسابك هسه. تواصل ويانا حتى نفعّله إلك.',\n  },\n  ar: {\n    card: 'هذه الصور. هل أبدأ بتجهيز الفيديو؟', make_it: 'ابدأ', change: 'تغيير شيء', approve: 'موافق',\n    making: 'تمام، جارٍ تجهيز الفيديو الآن. سأرسله إليك هنا فور انتهائه.', busy: 'الفيديو قيد التجهيز الآن، وسأرسله إليك هنا فور انتهائه.',\n    video_ready: 'الفيديو جاهز. شاهده وأخبرني برأيك.', delivered: 'تم، شكرًا لك. أرسل الصور متى أردت فيديو جديدًا.',\n    error: 'حدث خلل بسيط ونعمل على إصلاحه الآن. سأعود إليك فور انتهائه.',\n    blocked: 'هذا البوت غير متاح لحسابك حاليًا. تواصل معنا ليتم تفعيله لك.',\n  },\n  en: {\n    card: 'Here are the images. Shall I make the video?', make_it: 'Make it', change: 'Change something', approve: 'Approve',\n    making: 'Great, I am making the video now. I will send it here when it is ready.', busy: 'The video is being made now. I will send it here when it is ready.',\n    video_ready: 'Your video is ready. Have a look and tell me what you think.', delivered: 'Done, thank you. Send photos any time you want a new one.',\n    error: 'We hit a small problem and are fixing it now. I will get back to you soon.',\n    blocked: 'This bot is not available for your account yet. Please get in touch with us to have it switched on.',\n  },\n};\nconst say = (language, key) => (STRINGS[language] || STRINGS['ar-iq'])[key];\nconst e = $('Button Event').first().json;\nconst language = $('Find Shop').first().json.language;\nreturn [{ json: { shop_id: e.shop_id, order_id: e.order_id, text: say(language, 'delivered') } }];\n"
+      }
+    },
+    {
+      "id": "2bd9ccbd-6a7f-1b55-e1f8-d9b72230c1ae",
+      "name": "Say Delivered",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        3640,
+        0
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "07YIWKbu17Q7YzS1",
+          "cachedResultName": "RS Send"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "70477fa4-fbbd-1a14-d91c-ffdb0e59ef03",
+      "name": "Video To Draft",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        2860,
+        510
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE orders SET status = 'draft', changed_at = now(), updated_at = now() WHERE id = $1::uuid AND shop_id = $2::uuid AND status = 'sent' RETURNING id",
+        "options": {
+          "queryReplacement": "={{ [$json.order_id, $json.shop_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "17f602b7-f03f-fbf8-7e49-69abe6b5d632",
+      "name": "Change Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3120,
+        170
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: $('Button Event').first().json }];\n"
+      }
+    },
+    {
+      "id": "de5a1ac4-ac44-7ca9-7822-5e267305f4a3",
+      "name": "Agent For Change",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        3380,
+        170
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YAeDcuJP1NmATqy1",
+          "cachedResultName": "RS Agent"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    },
+    {
+      "id": "8b897ea5-1639-832e-198d-ba46f9c9d403",
+      "name": "Ensure Order",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        2080,
+        340
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH open AS (SELECT id FROM orders WHERE shop_id = $1::uuid AND status IN ('draft', 'card_shown') ORDER BY updated_at DESC LIMIT 1),\nins AS (INSERT INTO orders (shop_id, status) SELECT $1::uuid, 'draft' WHERE NOT EXISTS (SELECT 1 FROM open) RETURNING id)\nSELECT id FROM open UNION ALL SELECT id FROM ins",
+        "options": {
+          "queryReplacement": "={{ [$('Find Shop').first().json.id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "5d1433bf-d6ac-96cb-58e3-513a0514b81e",
+      "name": "Ctx Order",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        2340,
+        170
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO exec_context (execution_id, workflow, shop_id, order_id) VALUES ($1, $2, $3::uuid, $4::uuid)\nON CONFLICT (execution_id) DO UPDATE SET shop_id = COALESCE(EXCLUDED.shop_id, exec_context.shop_id), order_id = COALESCE(EXCLUDED.order_id, exec_context.order_id)",
+        "options": {
+          "queryReplacement": "={{ [$execution.id, $workflow.name, $('Find Shop').first().json.id, $('Ensure Order').first().json.id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "2c80aa8a-1962-eef0-e21c-aa643d0844c0",
+      "name": "Save Message",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        2600,
+        170
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO messages (shop_id, order_id, role, text, external_id, media_group_id) VALUES ($1::uuid, $2::uuid, 'shop', $3, $4, $5)\nON CONFLICT (external_id) WHERE external_id IS NOT NULL DO NOTHING RETURNING id",
+        "options": {
+          "queryReplacement": "={{ [$('Find Shop').first().json.id, $('Ensure Order').first().json.id, $('Normalise').first().json.text, $('Normalise').first().json.external_msg, $('Normalise').first().json.media_group_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "7a0a4c27-6d4e-5a82-ecf9-940547d0538f",
+      "name": "Is New",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2860,
+        680
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "39b44824-b926-e64e-d69c-e37999e37ece",
+              "leftValue": "={{ !!($json.id) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "01887957-39fc-bb4b-d727-4aefb1c54de6",
+      "name": "Has Photo",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        3120,
+        340
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "a1278c64-b50b-a161-4132-0f775abb104b",
+              "leftValue": "={{ !!($('Normalise').first().json.photo) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c1eb215a-4386-d3f7-99e4-c3bc604642b8",
+      "name": "Prepare Photo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3380,
+        340
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Where the photo goes: render-service/data/media/<shop_id>/<file>\nconst n = $('Normalise').first().json;\nconst shop_id = $('Find Shop').first().json.id;\nconst safe = String(n.photo.unique_id).replace(/[^A-Za-z0-9_-]/g, '');\nconst ext = /^[a-z0-9]{2,5}$/.test(n.photo.ext) ? n.photo.ext : 'jpg';\nconst rel = `${shop_id}/${safe}.${ext}`;\nreturn [{ json: { shop_id, rel, abs: `<PROJECT_ROOT>/render-service/data/media/${rel}`, file_id: n.photo.file_id } }];\n"
+      }
+    },
+    {
+      "id": "b9bf1663-a487-486e-696e-0d2ed24908ed",
+      "name": "Make Folder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3640,
+        170
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/media/folder",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ folder: $json.shop_id }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "2InXJhZSWEYcaIlQ",
+          "name": "RS Render"
+        }
+      }
+    },
+    {
+      "id": "4f376541-ddb7-4714-a957-0b0531fcd71e",
+      "name": "Download",
+      "webhookId": "081c39c8-5200-8f4f-9239-af4d78106801",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3900,
+        0
+      ],
+      "parameters": {
+        "resource": "file",
+        "operation": "get",
+        "fileId": "={{ $('Prepare Photo').first().json.file_id }}",
+        "download": true,
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "kqoo87TPe8djSleH",
+          "name": "RS Telegram"
+        }
+      }
+    },
+    {
+      "id": "60a060ed-3588-caf8-f3f5-74e96603deca",
+      "name": "Write Photo",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        4160,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ $('Prepare Photo').first().json.abs }}",
+        "dataPropertyName": "data",
+        "options": {}
+      }
+    },
+    {
+      "id": "fdec17bf-d3b2-7435-5829-59d9b90b795f",
+      "name": "Fit Photo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        4420,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8765/photos/fit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ photo: $('Prepare Photo').first().json.rel }) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "2InXJhZSWEYcaIlQ",
+          "name": "RS Render"
+        }
+      }
+    },
+    {
+      "id": "79dc033f-cc7d-fc5e-d564-f1043f700e82",
+      "name": "Photo Path",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4680,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// The photo as stored: the upright, right-sized copy when /photos/fit made one, else the file as it came.\nconst p = $('Prepare Photo').first().json;\nconst fit = $input.first().json;\nreturn [{ json: { rel: fit.rel || p.rel } }];\n"
+      }
+    },
+    {
+      "id": "366e05a1-3b28-6684-75b8-32fee145e3b0",
+      "name": "Save Photo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        4940,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH p AS (INSERT INTO photos (shop_id, order_id, file_path, kind, media_group_id, channel_file_id) VALUES ($1::uuid, $2::uuid, $3, 'original', $4, $5)\n  ON CONFLICT (shop_id, channel_file_id) WHERE channel_file_id IS NOT NULL DO UPDATE SET order_id = EXCLUDED.order_id, file_path = EXCLUDED.file_path, media_group_id = EXCLUDED.media_group_id RETURNING id),\no AS (UPDATE orders SET changed_at = now(), updated_at = now() WHERE id = $2::uuid RETURNING id)\nSELECT p.id FROM p, o",
+        "options": {
+          "queryReplacement": "={{ [$('Find Shop').first().json.id, $('Ensure Order').first().json.id, $json.rel, $('Normalise').first().json.media_group_id, $('Normalise').first().json.photo.unique_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "ebf7a5ad-78d7-3548-4720-24cdd326085f",
+      "name": "Is Album",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5200,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "88fcc59b-599c-0d80-4dd1-18ed78f23fd6",
+              "leftValue": "={{ !!($('Normalise').first().json.media_group_id) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "7584da5b-afc2-9dbf-6658-fc742d28a82e",
+      "name": "Wait For Album",
+      "webhookId": "367f6ca0-41ad-668b-906c-4424644d8112",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        5460,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 4,
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "bb868ead-a940-72e2-1eb1-ca81beccec80",
+      "name": "Leader",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        5720,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT (SELECT id FROM messages WHERE media_group_id = $1 ORDER BY created_at DESC, id DESC LIMIT 1) = $2::uuid AS leader,\n  (SELECT string_agg(text, ' ') FROM messages WHERE media_group_id = $1 AND text <> '') AS caption,\n  (SELECT coalesce(jsonb_agg(file_path ORDER BY created_at), '[]'::jsonb) FROM photos WHERE media_group_id = $1) AS photos",
+        "options": {
+          "queryReplacement": "={{ [$('Normalise').first().json.media_group_id, $('Save Message').first().json.id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "f6cd2ed8-a64b-80ad-9f69-10a122cda1d0",
+      "name": "Am Leader",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        5980,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "0f9e4588-1821-cd99-95bb-f95d4f0f2c8f",
+              "leftValue": "={{ !!($json.leader) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b62812be-c8e0-ed4c-cf53-f4b59968b8be",
+      "name": "Build Event",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3380,
+        510
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// The channel-neutral event for RS Agent: {shop_id, order_id, text, photos[], button, event, note}. An album's event holds all its photos and its caption.\nconst n = $('Normalise').first().json;\nconst shop_id = $('Find Shop').first().json.id;\nconst order_id = $('Ensure Order').first().json.id;\nlet text = n.text;\nlet photos = [];\nif ($('Leader').isExecuted) {\n  const g = $('Leader').first().json;\n  text = String(g.caption ?? '').trim();\n  photos = g.photos || [];\n} else if ($('Save Photo').isExecuted) {\n  photos = [$('Photo Path').first().json.rel];\n}\nconst note = n.opened ? 'the shop just opened this chat; greet them in one short line and ask for a photo of the dish' : n.unsupported ? `the shop sent a ${n.unsupported}, which you cannot read or use` : null;\nreturn [{ json: { shop_id, order_id, text, photos, button: null, event: 'shop_message', note } }];\n"
+      }
+    },
+    {
+      "id": "1a3adcbd-4326-f096-4bdb-d7a1b9bfdde5",
+      "name": "Run Agent",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        3640,
+        340
+      ],
+      "parameters": {
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "YAeDcuJP1NmATqy1",
+          "cachedResultName": "RS Agent"
+        },
+        "mode": "once",
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Telegram In": {
+      "main": [
+        [
+          {
+            "node": "Normalise",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalise": {
+      "main": [
+        [
+          {
+            "node": "Use It",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Use It": {
+      "main": [
+        [
+          {
+            "node": "Allowed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Allowed": {
+      "main": [
+        [
+          {
+            "node": "Is Allowed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Allowed": {
+      "main": [
+        [
+          {
+            "node": "Find Shop",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Track Blocked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Track Blocked": {
+      "main": [
+        [
+          {
+            "node": "Notify Blocked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Notify Blocked": {
+      "main": [
+        [
+          {
+            "node": "Blocked Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Blocked Text": {
+      "main": [
+        [
+          {
+            "node": "Say Blocked",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Shop": {
+      "main": [
+        [
+          {
+            "node": "Ctx",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ctx": {
+      "main": [
+        [
+          {
+            "node": "Is Button",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Button": {
+      "main": [
+        [
+          {
+            "node": "Answer Button",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Ensure Order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Answer Button": {
+      "main": [
+        [
+          {
+            "node": "Button Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Button Event": {
+      "main": [
+        [
+          {
+            "node": "Route Button",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Button": {
+      "main": [
+        [
+          {
+            "node": "Run Approve",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Card To Draft",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mark Delivered",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Video To Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Card To Draft": {
+      "main": [
+        [
+          {
+            "node": "Change Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Video To Draft": {
+      "main": [
+        [
+          {
+            "node": "Change Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Change Event": {
+      "main": [
+        [
+          {
+            "node": "Agent For Change",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mark Delivered": {
+      "main": [
+        [
+          {
+            "node": "Was Delivered",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Was Delivered": {
+      "main": [
+        [
+          {
+            "node": "Delivered Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Delivered Message": {
+      "main": [
+        [
+          {
+            "node": "Say Delivered",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ensure Order": {
+      "main": [
+        [
+          {
+            "node": "Ctx Order",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ctx Order": {
+      "main": [
+        [
+          {
+            "node": "Save Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Message": {
+      "main": [
+        [
+          {
+            "node": "Is New",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is New": {
+      "main": [
+        [
+          {
+            "node": "Has Photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Photo": {
+      "main": [
+        [
+          {
+            "node": "Prepare Photo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Photo": {
+      "main": [
+        [
+          {
+            "node": "Make Folder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make Folder": {
+      "main": [
+        [
+          {
+            "node": "Download",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download": {
+      "main": [
+        [
+          {
+            "node": "Write Photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Photo": {
+      "main": [
+        [
+          {
+            "node": "Fit Photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fit Photo": {
+      "main": [
+        [
+          {
+            "node": "Photo Path",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photo Path": {
+      "main": [
+        [
+          {
+            "node": "Save Photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Photo": {
+      "main": [
+        [
+          {
+            "node": "Is Album",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Album": {
+      "main": [
+        [
+          {
+            "node": "Wait For Album",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Build Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait For Album": {
+      "main": [
+        [
+          {
+            "node": "Leader",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Leader": {
+      "main": [
+        [
+          {
+            "node": "Am Leader",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Am Leader": {
+      "main": [
+        [
+          {
+            "node": "Build Event",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Event": {
+      "main": [
+        [
+          {
+            "node": "Run Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "Gg2VnHKXqL3SMnB0"
+  }
+}

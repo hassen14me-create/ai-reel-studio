@@ -1,0 +1,8 @@
+SCORES: 1=2 2=5 3=2 4=3 5=3 6=2 7=2 8=2 9=2 10=3
+VERDICT: The video opens with the dish already on screen but uses a jarring, static white background and rapid, uncoordinated text animations. Its biggest weakness is the complete violation of structure and motion rules, with chaotic cuts, no consistent camera movement, and a flat, overexposed background that kills the food’s appeal.
+FIX 1: At t=0.0s, replace the dish-on-white opening with a dark charcoal #1A1A1A frame; reveal the dish on the first strong beat at t=1.2s with a slow 5% zoom-in.
+FIX 3: Split the video into 3 shots: 0.0-4.5s (dish + text), 4.5-10.0s (close-up + light shift), 10.0-15.0s (end card); ensure each shot has a continuous 4-6s motion (e.g., 4% drift per second).
+FIX 6: Replace the white marble background with a warm dark wood #4A2E1B; blur it slightly to isolate the dish and crush blacks to 8% shadow detail.
+FIX 7: Remove all text except “دجاج مشوي بالأرز” (large, 10% frame height) and “مطعم الواحة” (small, 3%); position both in the upper third, never over the food, using a clean bold Arabic font with no letter-spacing.
+FIX 9: Replace all hard cuts with slow background fades or light shifts; eliminate the glitch at t=11.4s and the zoom blur at t=9.3s.
+FIX 10: Apply a single motion style: a slow 5% scale-up per second with a 2-degree tilt, consistent from t=0.0s to t=15.0s; remove all fast moves and static stretches.

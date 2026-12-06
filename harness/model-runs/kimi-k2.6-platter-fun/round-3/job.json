@@ -1,0 +1,53 @@
+{
+ "photos": {
+  "photo": "~\\reel-harness\\assets\\test-platter.jpg"
+ },
+ "dish_ar": "مقبلات مشكّلة",
+ "dish_en": "mixed fried appetizer platter: kubba, samosas, crispy rolls, grilled eggplant, fries and kebab patties",
+ "shop_ar": "مطعم الواحة",
+ "language": "ar",
+ "fonts_dir": "~\\reel-harness\\assets\\fonts",
+ "fonts": [
+  "ArefRuqaa-Bold.ttf",
+  "Cairo-Variable.ttf",
+  "Lalezar-Regular.ttf",
+  "Tajawal-ExtraBold.ttf"
+ ],
+ "out": "~\\reel-harness\\model-runs\\kimi-k2.6-platter-fun\\round-3\\reel.mp4",
+ "events": "~\\reel-harness\\model-runs\\kimi-k2.6-platter-fun\\round-3\\events.json",
+ "size": [
+  1080,
+  1920
+ ],
+ "fps": 30,
+ "duration": 15.0,
+ "bpm": 100,
+ "beats": [
+  0.0,
+  0.6,
+  1.2,
+  1.8,
+  2.4,
+  3.0,
+  3.6,
+  4.2,
+  4.8,
+  5.4,
+  6.0,
+  6.6,
+  7.2,
+  7.8,
+  8.4,
+  9.0,
+  9.6,
+  10.2,
+  10.8,
+  11.4,
+  12.0,
+  12.6,
+  13.2,
+  13.8,
+  14.4,
+  15.0
+ ]
+}

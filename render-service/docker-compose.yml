@@ -1,0 +1,38 @@
+# /opt/render-v2 — its own compose project. Joins the existing n8n network as an EXTERNAL network,
+# so n8n reaches it at http://render-v2:8080. No published ports; /opt/n8n is not touched.
+name: render-v2
+
+services:
+  render-v2:
+    container_name: render-v2
+    build: .
+    image: ai-reel-render-v2:1.0.0
+    restart: unless-stopped
+    env_file: .env # RENDER_TOKEN (required) — set by Hassan, never committed
+    environment:
+      JOB_TTL_DAYS: "7"
+      DELIVERY_KBPS: "12000" # two-pass delivery encode, ~26 MB per reel
+      # HyperFrames capture. "auto" = low-memory mode on this 8 GB VPS (1 worker, screenshot capture).
+      RENDER_WORKERS: "auto"
+      RENDER_LOW_MEMORY: "auto"
+    expose:
+      - "8080"
+    volumes:
+      - ./data:/data # jobs, prep cache, inbox (owned by uid 1000)
+    networks:
+      - n8n
+    shm_size: 1gb # Chrome crashes with Docker's default 64 MB /dev/shm
+    mem_limit: 5g # a runaway render is OOM-killed here, not n8n
+    memswap_limit: 5g # no swap for the render: host swap stays an emergency buffer
+    cpus: 3 # always leave a core for n8n
+    cpu_shares: 256 # and lose to n8n under contention (default weight is 1024)
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  n8n:
+    external: true
+    name: n8n_default

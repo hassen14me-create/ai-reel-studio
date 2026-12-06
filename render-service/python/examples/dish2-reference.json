@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "style": "food",
+  "fps": 30,
+  "safe_zone": false,
+  "seed": 4,
+  "note": "Reproduces the reference reel (reference-coded-video/render_dish2.py + audio_dish2.py): its layout, camera path and label positions. 18 s.",
+  "scenes": [
+    { "block": "hook", "dur": 3.0, "words": ["تمن", "دجاج", "ولحم"], "sub": "بصينية وحدة!",
+      "camera": [{ "at": 0, "focus": [690, 596], "zoom": 1.55 }] },
+    { "block": "closeup", "dur": 1.95, "focus": "chicken",
+      "camera": [{ "at": 0.6, "focus": "chicken", "zoom": 1.75 }],
+      "callouts": [{ "item": "chicken", "at": 0.7, "until": 2.15, "offset": [-30, -135] }] },
+    { "block": "closeup", "dur": 1.8, "focus": "meat",
+      "camera": [{ "at": 0 }, { "at": 0.7, "focus": "meat", "zoom": 1.75 }, { "at": 1.8, "zoom": 1.8 }],
+      "callouts": [{ "item": "meat", "at": 1.0, "until": 1.85, "offset": [40, -120] }] },
+    { "block": "overview", "dur": 5.05,
+      "camera": [{ "at": 1.6, "focus": "plate", "zoom": 1.0 }, { "at": 5.85, "zoom": 1.07 }],
+      "callouts": [
+        { "item": "chicken", "offset": [-30, -135] }, { "item": "meat", "offset": [40, -120] },
+        { "item": "rice", "offset": [-30, 130] }, { "item": "raisins", "offset": [60, 120] }
+      ] },
+    { "block": "end_card", "dur": 6.2, "summary": "تمن  •  دجاج  •  لحم", "cta": "اطلب هسه" }
+  ],
+  "overlays": [{ "type": "title", "text": "صينية الخير" }, { "type": "watermark" }, { "type": "steam" }]
+}

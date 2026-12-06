@@ -1,0 +1,79 @@
+{
+  "name": "grill",
+  "about": "Grill / masgouf: charcoal black, ember orange and smoke white, Cairo Black + Cairo ExtraBold, a grill-grate pattern with rising embers, line-drawn flame; a chobi-style dabke groove (deep tabl, darbuka, claps) at 120 bpm with a reed (mijwiz-like) melody in maqam Bayati on D.",
+  "fonts": { "display": "Cairo-Variable.ttf@Black", "body": "Cairo-Variable.ttf@ExtraBold" },
+  "font_scale": { "display": 0.85 },
+  "palette": {
+    "cream": "#FFF6EC", "gold": "#FF8A2A", "dark": "#1E1A17", "deep": "#121010", "shade": "#0B0A09", "ring": "#2A2420",
+    "tint": "#17120F", "tint_alpha": 0.6, "pattern": "#FF9A4D", "particle": "#FF8A2A", "sheen": "#FFE6C8", "steam": "#FFFFFF",
+    "button_top": "#FFA552", "button_bottom": "#F06418", "text_shadow": "#000000", "flash": "#FFE2C0", "leak": "#FFA060",
+    "panel": "#141110", "panel_alpha": 0.9
+  },
+  "accents": [
+    { "id": "ember", "about": "ember orange", "palette": {} },
+    { "id": "chili", "about": "chili red",
+      "palette": { "gold": "#F2533B", "pattern": "#F2705A", "particle": "#FF6B3D", "sheen": "#FFDCD2", "button_top": "#FF7D60", "button_bottom": "#D53A22" } }
+  ],
+  "pattern": "grate",
+  "particles": "embers",
+  "emblem": "flame",
+  "end_cards": ["panel", "stack", "phone"],
+  "blocks": ["closeup", "overview", "spotlight", "punch", "split", "price"],
+  "hooks": ["kinetic", "pop", "stamp", "phrase"],
+  "labels": ["bar"],
+  "moves": ["push", "pull", "focus"],
+  "transitions": ["move", "cut", "flash", "push", "zoom"],
+  "prices": ["slam", "drop"],
+  "transition_len": { "flash": 0.1, "push": 0.3, "zoom": 0.36 },
+  "rules": { "min_beats": 3, "max_beats": 10, "calm_after_fast": 1.0, "max_flashes": 6 },
+  "defaults": { "closeup": { "arrive": 0.35, "arrive_after_hook": 0.35 }, "spotlight": { "arrive": 0.4, "arrive_after_hook": 0.4 }, "overview": { "pull": 1.0 } },
+
+  "music": {
+    "about": "Eighth-note steps; B deep tabl, D doum, T tek, K soft tek, C clap (two letters = both).",
+    "bpm": 120, "start": 0.0, "tail": 1.0, "pattern": ["B", null, "TC", "K", "D", null, "TC", "K"],
+    "kit": { "B": { "sound": "tabl", "gain": 1.0 }, "D": { "sound": "doum", "gain": 0.75 }, "T": { "sound": "tek", "gain": 0.34 },
+             "K": { "sound": "tek", "gain": 0.15 }, "C": { "sound": "clap", "gain": 0.32 } },
+    "ghost_gain": 0.1,
+    "notes": { "D3": 146.83, "A3": 220.0, "D4": 293.66, "Eq4": 320.24, "F4": 349.23, "G4": 392.0, "A4": 440.0, "Bb4": 466.16, "C5": 523.25, "D5": 587.33 },
+    "phrases": [
+      ["D4", "Eq4", "F4", "G4", "F4", "Eq4", "D4", null, "D4", "Eq4", "F4", "G4", "A4", null, "G4", "F4"],
+      ["A4", "Bb4", "A4", "G4", "F4", "G4", "A4", null, "G4", "F4", "Eq4", "F4", "Eq4", "D4", null, null]
+    ],
+    "melody": { "instrument": "reed", "len": 0.24, "bright": 0.5, "gain": 0.2, "stop_before_end_card": 0.1 },
+    "drone": { "instrument": "string", "note": "D3", "every": 2.0, "len": 1.9, "bright": 0.3, "gain": 0.26 },
+    "ending": { "instrument": "reed", "notes": ["A4", "G4", "F4", "Eq4", "D4"], "every": 0.25, "len": 0.3, "bright": 0.5, "gain": 0.22 },
+    "final": [{ "instrument": "string", "note": "D3", "before_button": 0.15, "len": 2.5, "bright": 0.3, "gain": 0.35 },
+              { "instrument": "reed", "note": "D4", "before_button": 0, "len": 1.3, "bright": 0.5, "gain": 0.2 }],
+    "button_doum": 1.0, "button_drum": "tabl",
+    "master": { "drive": 1.1, "fade_in": 0.05, "fade_out": 0.7, "peak": 0.89 }
+  },
+
+  "sfx": {
+    "hook_word": { "sound": "hit", "f0": 150, "f1": 60, "len": 0.22, "noise": 0.5, "gain": 0.55 },
+    "hook_sub": { "sound": "sizzle", "len": 0.45, "gain": 0.22, "offset": -0.05 },
+    "hook_exit": { "sound": "whoosh", "len": 0.6, "gain": 0.45, "offset": -0.05 },
+    "title": { "sound": "hit", "f0": 130, "f1": 55, "len": 0.3, "noise": 0.4, "gain": 0.45 },
+    "callout": { "sound": "pop", "f0": 620, "f1": 180, "gain": 0.42 },
+    "callout_group": { "sound": "pop", "f0": 600, "f0_step": 50, "f1": 180, "gain": 0.4 },
+    "camera_pan": { "sound": "sizzle", "len": 0.6, "gain": 0.3, "offset": 0.05, "min_move": 60 },
+    "camera_pull": { "sound": "whoosh", "len": 0.9, "gain": 0.45, "offset": 0, "min_zoom_out": 0.3 },
+    "end_card": { "sound": "whoosh", "len": 0.8, "up": false, "gain": 0.4 },
+    "name": { "sound": "bell", "freqs": [293.66, 440.0, 587.33], "gain": 0.3 },
+    "sheen": { "sound": "sizzle", "len": 0.5, "gain": 0.18 },
+    "phone": { "sound": "pop", "f0": 700, "f1": 200, "gain": 0.45 },
+    "location": { "sound": "pop", "f0": 650, "f1": 190, "gain": 0.4 },
+    "button": { "sound": "hit", "f0": 130, "f1": 50, "len": 0.35, "noise": 0.4, "gain": 0.6 },
+    "punch": { "sound": "hit", "f0": 105, "f1": 40, "len": 0.4, "noise": 0.6, "gain": 0.8 },
+    "spotlight": { "sound": "sizzle", "len": 0.9, "gain": 0.28 },
+    "stamp": { "sound": "hit", "f0": 110, "f1": 42, "len": 0.4, "noise": 0.7, "gain": 0.85 },
+    "price_badge": { "sound": "hit", "f0": 160, "f1": 70, "len": 0.25, "noise": 0.5, "gain": 0.55 },
+    "price_digit": { "sound": "pop", "f0": 800, "f1": 260, "gain": 0.26 },
+    "ribbon": { "sound": "sizzle", "len": 0.5, "gain": 0.26 },
+    "split": { "sound": "hit", "f0": 150, "f1": 60, "len": 0.2, "noise": 0.5, "gain": 0.45 },
+    "focus": { "sound": "sizzle", "len": 0.35, "gain": 0.22 },
+    "t_cut": { "sound": "hit", "f0": 150, "f1": 60, "len": 0.18, "noise": 0.6, "gain": 0.45 },
+    "t_flash": { "sound": "hit", "f0": 120, "f1": 45, "len": 0.3, "noise": 0.7, "gain": 0.7 },
+    "t_push": { "sound": "whoosh", "len": 0.4, "gain": 0.4 },
+    "t_zoom": { "sound": "whoosh", "len": 0.5, "gain": 0.5 }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "style": "food",
+  "safe_zone": true,
+  "note": "A second storyboard from the same blocks: 24 s, a two-word hook, one closeup per item before the overview, every time and label position left to the defaults, safe-zone layout.",
+  "scenes": [
+    { "block": "hook", "dur": 3.0, "words": ["غدا", "اليوم؟"], "sub": "تمن ودجاج ولحم" },
+    { "block": "closeup", "dur": 3.0, "focus": "chicken", "callout": true },
+    { "block": "closeup", "dur": 3.0, "focus": "meat", "callout": true },
+    { "block": "closeup", "dur": 3.0, "focus": "rice", "callout": true },
+    { "block": "overview", "dur": 6.0, "callouts": ["chicken", "meat", "rice"] },
+    { "block": "end_card", "dur": 6.0, "summary": "تمن  •  دجاج  •  لحم", "cta": "اطلب هسه" }
+  ],
+  "overlays": [{ "type": "title", "text": "صينية الخير" }, { "type": "watermark" }, { "type": "steam" }]
+}

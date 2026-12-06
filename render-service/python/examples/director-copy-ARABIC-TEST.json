@@ -1,0 +1,9 @@
+{
+  "_note": "TEST TEXT ONLY, for checking how the engine draws Arabic: Iraqi dialect, diacritics (fatha, damma, shadda), eastern and western digits in one line, a percent sign and a dash. A made-up shop, price and offer. Not a real client.",
+  "shop_name": "مَطعَم النَّخيل",
+  "headline": "تَمَّن ودَجاج",
+  "tagline": "وجبة لـ ٣ أشخاص – 15000",
+  "price": "15000 دينار",
+  "offer": "خصم ٢٠٪",
+  "cta": "اطلُب هسّه"
+}

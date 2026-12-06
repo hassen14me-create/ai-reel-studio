@@ -1,0 +1,1131 @@
+{
+  "id": "07YIWKbu17Q7YzS1",
+  "name": "RS Send",
+  "nodes": [
+    {
+      "id": "09485558-f1db-b2a0-21cc-62ecece757da",
+      "name": "In",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "67dc12c9-f333-46b6-3794-4fab3c062af0",
+      "name": "Ctx",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO exec_context (execution_id, workflow, shop_id, order_id) VALUES ($1, $2, $3::uuid, $4::uuid)\nON CONFLICT (execution_id) DO UPDATE SET shop_id = COALESCE(EXCLUDED.shop_id, exec_context.shop_id), order_id = COALESCE(EXCLUDED.order_id, exec_context.order_id)",
+        "options": {
+          "queryReplacement": "={{ [$execution.id, $workflow.name, $json.shop_id, $json.order_id ?? null] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "99451c98-a618-dd57-8d3b-7162ca758290",
+      "name": "Shop",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT channel, external_id FROM shops WHERE id = $1::uuid",
+        "options": {
+          "queryReplacement": "={{ [$('In').first().json.shop_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "d3da48eb-29d8-5449-eabb-7e4c83821798",
+      "name": "Plan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// A channel-neutral message {shop_id, order_id, text, images[{path, url}], buttons[{label, action, order_id, version}], video_path} -> how Telegram sends it.\n// An album cannot carry buttons, so an album goes first and the text with the buttons right after it; one image or a video carries both itself.\nconst m = $('In').first().json;\nconst shop = $('Shop').first().json;\nif (!shop.external_id || shop.channel !== 'telegram') throw new Error(`no way to reach shop ${m.shop_id}`);\n\nconst abs = (p) => {\n  const s = String(p).replace(/\\\\/g, '/');\n  return /^[A-Za-z]:\\//.test(s) ? s : `<PROJECT_ROOT>/render-service/data/media/${s.replace(/^\\/+/, '')}`;\n};\nconst esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst data = (b) => ({ make_it: `m|${b.order_id}|${b.version}`, card_change: `c|${b.order_id}|${b.version}`, video_approve: `a|${b.order_id}`, video_change: `v|${b.order_id}` }[b.action]);\n\nconst text = String(m.text ?? '').trim();\nconst images = Array.isArray(m.images) ? m.images : [];\nconst buttons = Array.isArray(m.buttons) ? m.buttons : [];\nif (buttons.length && buttons.length !== 2) throw new Error('a message has two buttons or none');\n// an album is 2 to 6 pictures that all have a public url (RS Send has one Send Album node for each size); anything else with several pictures goes one by one\nconst albumOk = images.length >= 2 && images.length <= 6 && images.every((i) => i.url);\nconst route = m.video_path ? 'video' : images.length === 1 ? 'one' : albumOk ? `album${images.length}` : images.length > 1 ? 'many' : 'text';\nif (route === 'text' && !text) throw new Error('nothing to send');\n\nreturn [{ json: {\n  chat_id: shop.external_id, route, text, text_html: esc(text), has_buttons: buttons.length === 2,\n  b0_label: buttons[0]?.label ?? '', b0_data: buttons[0] ? data(buttons[0]) : '', b1_label: buttons[1]?.label ?? '', b1_data: buttons[1] ? data(buttons[1]) : '',\n  video: m.video_path ? abs(m.video_path) : null, one: images[0] ? abs(images[0].path) : null,\n  album: images.map((i) => ({ type: 'photo', media: i.url })), files: images.map((i) => abs(i.path)),\n} }];\n"
+      }
+    },
+    {
+      "id": "0628d2ef-ec24-321f-ad6b-0bccba4b1828",
+      "name": "Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "renameOutput": true,
+              "outputKey": "video",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "952295ce-beba-a18c-9727-c15695a345da",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "video",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "one",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "88433c81-ef48-658c-f058-3823aaa61421",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "one",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "album2",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "760dcb14-0a5c-10c6-e9c7-7e6ec01ee437",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "album2",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "album3",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "0a8a1c90-e451-cbc5-f5ad-3bcaa79ef9b4",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "album3",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "album4",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "fffef54f-d6c4-32cf-d204-513c15b22e75",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "album4",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "album5",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "46d27725-fc58-e00d-44ab-20c97cbe5730",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "album5",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "album6",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "c41ed816-ce92-f443-0957-e70bbbaf2ada",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "album6",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "many",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "90a9d4e9-950a-f8ed-e000-ce9feac06667",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "many",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "text",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "af65a9a1-3aa0-1e0c-c62b-05a0b647ddf7",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "text",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "59006e7e-4a52-9f43-3e97-39531dafba0e",
+      "name": "Read Video",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "={{ $('Plan').first().json.video }}",
+        "options": {
+          "dataPropertyName": "data"
+        }
+      }
+    },
+    {
+      "id": "f21c2b3e-ec63-6631-ed2d-2e8e3fa9c1fb",
+      "name": "Send Video",
+      "webhookId": "1f29de36-a1f0-c9bf-cb19-6cf645a7f80d",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1560,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendVideo",
+        "chatId": "={{ $('Plan').first().json.chat_id }}",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "replyMarkup": "={{ $('Plan').first().json.has_buttons ? 'inlineKeyboard' : 'none' }}",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $('Plan').first().json.b0_label }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $('Plan').first().json.b0_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $('Plan').first().json.b1_label }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $('Plan').first().json.b1_data }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "caption": "={{ $('Plan').first().json.text }}"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "kqoo87TPe8djSleH",
+          "name": "RS Telegram"
+        }
+      }
+    },
+    {
+      "id": "6ec08aa3-6d5f-26f2-372f-6c46f26ddc2a",
+      "name": "Read One",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        170
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "={{ $('Plan').first().json.one }}",
+        "options": {
+          "dataPropertyName": "data"
+        }
+      }
+    },
+    {
+      "id": "a0b738fe-6aa2-fe12-4f5b-ba23a46566b0",
+      "name": "Send One",
+      "webhookId": "e5d741f2-bd3c-d68c-29cd-e9a374f80b75",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1560,
+        170
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendPhoto",
+        "chatId": "={{ $('Plan').first().json.chat_id }}",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "replyMarkup": "={{ $('Plan').first().json.has_buttons ? 'inlineKeyboard' : 'none' }}",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $('Plan').first().json.b0_label }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $('Plan').first().json.b0_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $('Plan').first().json.b1_label }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $('Plan').first().json.b1_data }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "caption": "={{ $('Plan').first().json.text }}"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "kqoo87TPe8djSleH",
+          "name": "RS Telegram"
+        }
+      }
+    },
+    {
+      "id": "05d146a2-ecf7-a546-e910-93264e23e5e9",
+      "name": "Send Album 2",
+      "webhookId": "2167d7a3-537c-f074-843a-c08fa3323282",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        340
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMediaGroup",
+        "chatId": "={{ $('Plan').first().json.chat_id }}",
+        "media": {
+          "media": [
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[0].media }}",
+              "additionalFields": {}
+            },
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[1].media }}",
+              "additionalFields": {}
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "kqoo87TPe8djSleH",
+          "name": "RS Telegram"
+        }
+      }
+    },
+    {
+      "id": "22963657-be0c-c8ab-9605-c7b79b58b298",
+      "name": "Send Album 3",
+      "webhookId": "c9383f5e-3a23-dd5b-af24-fbb92037c2eb",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        510
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMediaGroup",
+        "chatId": "={{ $('Plan').first().json.chat_id }}",
+        "media": {
+          "media": [
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[0].media }}",
+              "additionalFields": {}
+            },
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[1].media }}",
+              "additionalFields": {}
+            },
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[2].media }}",
+              "additionalFields": {}
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "kqoo87TPe8djSleH",
+          "name": "RS Telegram"
+        }
+      }
+    },
+    {
+      "id": "715f39f6-fd8c-b32a-152e-c3a48ce7f89f",
+      "name": "Send Album 4",
+      "webhookId": "791f9985-c21d-a06a-da9c-8365545ed1a9",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        680
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMediaGroup",
+        "chatId": "={{ $('Plan').first().json.chat_id }}",
+        "media": {
+          "media": [
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[0].media }}",
+              "additionalFields": {}
+            },
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[1].media }}",
+              "additionalFields": {}
+            },
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[2].media }}",
+              "additionalFields": {}
+            },
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[3].media }}",
+              "additionalFields": {}
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "kqoo87TPe8djSleH",
+          "name": "RS Telegram"
+        }
+      }
+    },
+    {
+      "id": "fb5ceaee-70b7-6af4-e5c7-d675694cda37",
+      "name": "Send Album 5",
+      "webhookId": "34f2916f-3067-958b-cf6d-1fb6a1efa733",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        850
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMediaGroup",
+        "chatId": "={{ $('Plan').first().json.chat_id }}",
+        "media": {
+          "media": [
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[0].media }}",
+              "additionalFields": {}
+            },
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[1].media }}",
+              "additionalFields": {}
+            },
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[2].media }}",
+              "additionalFields": {}
+            },
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[3].media }}",
+              "additionalFields": {}
+            },
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[4].media }}",
+              "additionalFields": {}
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "kqoo87TPe8djSleH",
+          "name": "RS Telegram"
+        }
+      }
+    },
+    {
+      "id": "53ba7d33-1d11-7d1c-c53b-f315ed4293fd",
+      "name": "Send Album 6",
+      "webhookId": "679179a3-8638-688f-670c-aa6940439ffd",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        1020
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMediaGroup",
+        "chatId": "={{ $('Plan').first().json.chat_id }}",
+        "media": {
+          "media": [
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[0].media }}",
+              "additionalFields": {}
+            },
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[1].media }}",
+              "additionalFields": {}
+            },
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[2].media }}",
+              "additionalFields": {}
+            },
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[3].media }}",
+              "additionalFields": {}
+            },
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[4].media }}",
+              "additionalFields": {}
+            },
+            {
+              "type": "photo",
+              "media": "={{ $('Plan').first().json.album[5].media }}",
+              "additionalFields": {}
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "kqoo87TPe8djSleH",
+          "name": "RS Telegram"
+        }
+      }
+    },
+    {
+      "id": "1df875e0-c093-8918-68aa-2e2ce439429e",
+      "name": "Many Paths",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        1190
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "return $('Plan').first().json.files.map((path) => ({ json: { path } }));\n"
+      }
+    },
+    {
+      "id": "3add4060-b8ed-b8eb-ea2b-bd11d4e078d5",
+      "name": "Read Many",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        340
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "={{ $json.path }}",
+        "options": {
+          "dataPropertyName": "data"
+        }
+      }
+    },
+    {
+      "id": "d6fd9632-835a-5fae-262e-aed2ad97c305",
+      "name": "Send Many",
+      "webhookId": "34881037-6b28-aab1-bafd-120b59a6026f",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1820,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendPhoto",
+        "chatId": "={{ $('Plan').first().json.chat_id }}",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "replyMarkup": "none",
+        "additionalFields": {}
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "kqoo87TPe8djSleH",
+          "name": "RS Telegram"
+        }
+      }
+    },
+    {
+      "id": "c72c964d-2e36-6ce2-e944-c20a9a39346d",
+      "name": "One Item",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: {} }];\n"
+      }
+    },
+    {
+      "id": "61ded126-856c-e60e-9fbc-14f8a84a9cfb",
+      "name": "Send Text",
+      "webhookId": "d12930d0-a2b6-80ca-5a15-51e83072fe21",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1300,
+        1360
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Plan').first().json.chat_id }}",
+        "text": "={{ $('Plan').first().json.text_html }}",
+        "replyMarkup": "={{ $('Plan').first().json.has_buttons ? 'inlineKeyboard' : 'none' }}",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "={{ $('Plan').first().json.b0_label }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $('Plan').first().json.b0_data }}"
+                    }
+                  },
+                  {
+                    "text": "={{ $('Plan').first().json.b1_label }}",
+                    "additionalFields": {
+                      "callback_data": "={{ $('Plan').first().json.b1_data }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "kqoo87TPe8djSleH",
+          "name": "RS Telegram"
+        }
+      }
+    },
+    {
+      "id": "19edc7b4-3ef1-9297-3fa5-d16fd92a4021",
+      "name": "Log",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "position": [
+        1560,
+        510
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO messages (shop_id, order_id, role, text) VALUES ($1::uuid, $2::uuid, 'agent', $3)",
+        "options": {
+          "queryReplacement": "={{ [$('In').first().json.shop_id, $('In').first().json.order_id ?? null, $('In').first().json.text ?? ''] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "06a4f805-815e-b9ca-2643-60771c84ca78",
+      "name": "Sent",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        170
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { ok: true } }];\n"
+      }
+    }
+  ],
+  "connections": {
+    "In": {
+      "main": [
+        [
+          {
+            "node": "Ctx",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ctx": {
+      "main": [
+        [
+          {
+            "node": "Shop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shop": {
+      "main": [
+        [
+          {
+            "node": "Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Read Video",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Read One",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Album 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Album 3",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Album 4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Album 5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Album 6",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Many Paths",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Album 2": {
+      "main": [
+        [
+          {
+            "node": "Send Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Album 3": {
+      "main": [
+        [
+          {
+            "node": "Send Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Album 4": {
+      "main": [
+        [
+          {
+            "node": "Send Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Album 5": {
+      "main": [
+        [
+          {
+            "node": "Send Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Album 6": {
+      "main": [
+        [
+          {
+            "node": "Send Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Video": {
+      "main": [
+        [
+          {
+            "node": "Send Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Video": {
+      "main": [
+        [
+          {
+            "node": "Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read One": {
+      "main": [
+        [
+          {
+            "node": "Send One",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send One": {
+      "main": [
+        [
+          {
+            "node": "Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Many Paths": {
+      "main": [
+        [
+          {
+            "node": "Read Many",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Many": {
+      "main": [
+        [
+          {
+            "node": "Send Many",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Many": {
+      "main": [
+        [
+          {
+            "node": "One Item",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One Item": {
+      "main": [
+        [
+          {
+            "node": "Send Text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Text": {
+      "main": [
+        [
+          {
+            "node": "Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log": {
+      "main": [
+        [
+          {
+            "node": "Sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "Gg2VnHKXqL3SMnB0"
+  }
+}

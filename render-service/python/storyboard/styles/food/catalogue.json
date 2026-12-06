@@ -1,0 +1,133 @@
+{
+  "version": 1,
+  "about": "What the engine can make today, by video kind, for the director to choose from (storyboard/catalogue.py loads and checks it; docs/catalogue.md says how to read it). Only what exists: a kind, a look or a slot that would need a new engine block is not listed here (see 'not yet possible' in the docs). 'packs' is checked against the packs; dish_types, view_angles and moods are guidance for the model, which is given them with each id (code cannot see a mood). No id here adds anything to the screen: all text is the owner's, confirmed on the card.",
+  "vocabulary": {
+    "dish_types": ["any", "rice_and_stew", "grilled_meat", "fish", "sandwich", "pastry", "dessert", "drink"],
+    "view_angles": ["any", "top_down", "angled", "close"],
+    "moods": ["warm", "calm", "bold", "fast", "playful", "elegant"]
+  },
+  "slots": {
+    "shop_name": { "shows_in": ["end_card"], "chars_key": null, "max_chars": 30, "about": "The end card's name and the small watermark." },
+    "headline": { "shows_in": ["hook"], "chars_key": "hook_word", "max_chars": 10, "max_words": 4, "about": "The hook's words: max_chars is per word; four words only in a kinetic hook, else three." },
+    "tagline": { "shows_in": ["hook", "end_card"], "chars_key": "summary", "max_chars": 32, "about": "The end card's line, and the hook's line when it is 24 characters or fewer." },
+    "price": { "shows_in": ["price"], "chars_key": "price", "max_chars": 14, "about": "Only as typed. A number token, and one other word as its unit (10 characters)." },
+    "offer": { "shows_in": ["ribbon"], "chars_key": "ribbon", "max_chars": 14, "about": "Only as typed: the ribbon across a corner." },
+    "cta": { "shows_in": ["end_card"], "chars_key": "cta", "max_chars": 12, "about": "The end card's button." },
+    "address": { "shows_in": ["end_card"], "chars_key": "info_line", "max_chars": 34, "about": "Only as typed. A line on the end card, with a pin." },
+    "hours": { "shows_in": ["end_card"], "chars_key": "info_line", "max_chars": 34, "about": "Only as typed. A line on the end card." },
+    "delivery": { "shows_in": ["end_card"], "chars_key": "info_line", "max_chars": 34, "about": "Only as typed. A line on the end card." },
+    "phone": { "shows_in": ["end_card"], "chars_key": "info_line", "max_chars": 34, "about": "Only as typed: digits, spaces, + and -. A line on the end card, with a phone icon." }
+  },
+  "looks": {
+    "hooks": {
+      "pop": { "packs": ["home", "grill", "sweets"], "dish_types": ["any"], "view_angles": ["any"], "moods": ["warm", "playful"] },
+      "kinetic": { "packs": ["home", "grill", "sweets"], "dish_types": ["any"], "view_angles": ["any"], "moods": ["bold", "fast"] },
+      "stamp": { "packs": ["grill"], "dish_types": ["grilled_meat", "sandwich"], "view_angles": ["any"], "moods": ["bold"] },
+      "calligraphy": { "packs": ["home", "sweets"], "dish_types": ["rice_and_stew", "pastry", "dessert"], "view_angles": ["any"], "moods": ["elegant", "calm", "warm"] },
+      "phrase": { "packs": ["home", "grill", "sweets"], "dish_types": ["any"], "view_angles": ["any"], "moods": ["warm", "calm", "elegant"] }
+    },
+    "transitions": {
+      "cut": { "packs": ["home", "grill", "sweets"], "dish_types": ["any"], "view_angles": ["any"], "moods": ["fast", "bold", "calm"] },
+      "flash": { "packs": ["grill"], "dish_types": ["grilled_meat", "sandwich"], "view_angles": ["any"], "moods": ["bold", "fast"] },
+      "push": { "packs": ["home", "grill"], "dish_types": ["any"], "view_angles": ["any"], "moods": ["fast", "playful"] },
+      "zoom": { "packs": ["grill"], "dish_types": ["grilled_meat"], "view_angles": ["top_down", "angled"], "moods": ["bold", "fast"] },
+      "dip": { "packs": ["home", "sweets"], "dish_types": ["any"], "view_angles": ["any"], "moods": ["calm", "elegant"] },
+      "arch": { "packs": ["home", "sweets"], "dish_types": ["rice_and_stew", "pastry", "dessert"], "view_angles": ["any"], "moods": ["elegant", "warm"] },
+      "leak": { "packs": ["sweets"], "dish_types": ["dessert", "pastry", "drink"], "view_angles": ["any"], "moods": ["elegant", "playful"] }
+    },
+    "moves": {
+      "push": { "packs": ["home", "grill", "sweets"], "cutout": true, "photo_packs": ["home", "grill", "sweets"], "dish_types": ["any"], "view_angles": ["any"], "moods": ["calm", "fast"] },
+      "pull": { "packs": ["home", "grill", "sweets"], "cutout": true, "photo_packs": ["home", "grill", "sweets"], "dish_types": ["any"], "view_angles": ["any"], "moods": ["calm"] },
+      "hold": { "packs": ["home", "grill", "sweets"], "cutout": false, "photo_packs": ["home", "grill", "sweets"], "dish_types": ["any"], "view_angles": ["any"], "moods": ["fast"] },
+      "drift": { "packs": ["home", "grill", "sweets"], "cutout": true, "photo_packs": ["home", "sweets"], "dish_types": ["any"], "view_angles": ["any"], "moods": ["calm", "elegant"] },
+      "tilt": { "packs": ["home", "sweets"], "cutout": false, "photo_packs": ["home", "sweets"], "dish_types": ["any"], "view_angles": ["angled"], "moods": ["calm", "elegant"] },
+      "focus": { "packs": ["home", "grill", "sweets"], "cutout": false, "photo_packs": ["home", "grill", "sweets"], "dish_types": ["any"], "view_angles": ["close"], "moods": ["elegant", "bold"] },
+      "rise": { "packs": ["home", "grill", "sweets"], "cutout": true, "photo_packs": [], "dish_types": ["any"], "view_angles": ["any"], "moods": ["warm", "elegant"] },
+      "fall": { "packs": ["home", "grill", "sweets"], "cutout": true, "photo_packs": [], "dish_types": ["any"], "view_angles": ["any"], "moods": ["calm"] },
+      "slide_l": { "packs": ["home", "grill", "sweets"], "cutout": true, "photo_packs": [], "dish_types": ["any"], "view_angles": ["any"], "moods": ["fast", "playful"] },
+      "slide_r": { "packs": ["home", "grill", "sweets"], "cutout": true, "photo_packs": [], "dish_types": ["any"], "view_angles": ["any"], "moods": ["fast", "playful"] },
+      "orbit": { "packs": ["home", "grill", "sweets"], "cutout": true, "photo_packs": [], "dish_types": ["any"], "view_angles": ["top_down", "angled"], "moods": ["elegant", "playful"] }
+    },
+    "backgrounds": {
+      "lantern_glow": { "packs": ["home"], "dish_types": ["rice_and_stew", "any"], "view_angles": ["any"], "moods": ["warm", "calm"] },
+      "arch_niche": { "packs": ["home"], "dish_types": ["rice_and_stew", "pastry"], "view_angles": ["angled"], "moods": ["elegant", "warm"] },
+      "star_lattice": { "packs": ["home"], "dish_types": ["any"], "view_angles": ["top_down", "any"], "moods": ["elegant", "calm"] },
+      "sunburst": { "packs": ["home"], "dish_types": ["any"], "view_angles": ["any"], "moods": ["playful", "bold"] },
+      "saffron_floor": { "packs": ["home"], "dish_types": ["rice_and_stew", "fish"], "view_angles": ["angled"], "moods": ["warm"] },
+      "ember_floor": { "packs": ["grill"], "dish_types": ["grilled_meat", "any"], "view_angles": ["any"], "moods": ["warm", "bold"] },
+      "flame_spot": { "packs": ["grill"], "dish_types": ["grilled_meat", "sandwich"], "view_angles": ["any"], "moods": ["bold", "fast"] },
+      "brick_wall": { "packs": ["grill"], "dish_types": ["grilled_meat", "fish"], "view_angles": ["angled"], "moods": ["warm", "calm"] },
+      "neon_ring": { "packs": ["grill"], "dish_types": ["sandwich", "any"], "view_angles": ["any"], "moods": ["bold", "playful"] },
+      "rose_blush": { "packs": ["sweets"], "dish_types": ["dessert", "pastry"], "view_angles": ["any"], "moods": ["elegant", "playful"] },
+      "pistachio_pop": { "packs": ["sweets"], "dish_types": ["dessert", "drink"], "view_angles": ["any"], "moods": ["playful"] },
+      "cocoa_velvet": { "packs": ["sweets"], "dish_types": ["dessert", "drink"], "view_angles": ["angled"], "moods": ["elegant", "calm"] },
+      "candy_stripes": { "packs": ["sweets"], "dish_types": ["dessert", "pastry"], "view_angles": ["any"], "moods": ["playful", "bold"] }
+    }
+  },
+  "kinds": {
+    "dish_hero": {
+      "about": "One dish is the star: the camera moves over one photo. With several photos, one video per photo.",
+      "style": "single",
+      "videos": "one_per_photo",
+      "blocks": { "photo": ["hook", "closeup", "overview", "punch", "price", "end_card"], "cutout": ["hook", "shot", "price", "end_card"] },
+      "slots": { "required": ["shop_name", "headline", "cta"], "optional": ["tagline", "price", "offer", "address", "hours", "delivery", "phone"], "needs_one_of": [] },
+      "looks": {
+        "hooks": ["pop", "kinetic", "stamp", "calligraphy", "phrase"],
+        "transitions": ["cut", "flash", "push", "zoom", "dip", "arch", "leak"],
+        "moves": ["push", "pull", "hold", "drift", "tilt", "focus", "rise", "fall", "slide_l", "slide_r", "orbit"],
+        "backgrounds": ["lantern_glow", "arch_niche", "star_lattice", "sunburst", "saffron_floor", "ember_floor", "flame_spot", "brick_wall", "neon_ring", "rose_blush", "pistachio_pop", "cocoa_velvet", "candy_stripes"]
+      },
+      "pacing": { "photos": [1, 6], "shot_beats": { "home": [2, 12], "grill": [1, 10], "sweets": [2, 10] } }
+    },
+    "multi_shot": {
+      "about": "One photo cut into several views (wide, close, details) like an edit. Needs a photo wide enough for two views.",
+      "style": "multi",
+      "videos": "one",
+      "blocks": { "photo": ["hook", "shot", "price", "end_card"], "cutout": ["hook", "shot", "price", "end_card"] },
+      "slots": { "required": ["shop_name", "headline", "cta"], "optional": ["tagline", "price", "offer", "address", "hours", "delivery", "phone"], "needs_one_of": [] },
+      "looks": {
+        "hooks": ["pop", "kinetic", "stamp", "calligraphy", "phrase"],
+        "transitions": ["cut", "flash", "push", "zoom", "dip", "arch", "leak"],
+        "moves": ["push", "pull", "hold", "drift", "rise", "fall", "slide_l", "slide_r", "orbit"],
+        "backgrounds": ["lantern_glow", "arch_niche", "star_lattice", "sunburst", "saffron_floor", "ember_floor", "flame_spot", "brick_wall", "neon_ring", "rose_blush", "pistachio_pop", "cocoa_velvet", "candy_stripes"]
+      },
+      "pacing": { "photos": [1, 1], "shot_beats": { "home": [2, 8], "grill": [1, 8], "sweets": [2, 8] } }
+    },
+    "menu_reel": {
+      "about": "Several photos cut together into one video, matched to one look.",
+      "style": "multi",
+      "videos": "one",
+      "blocks": { "photo": ["hook", "shot", "price", "end_card"], "cutout": ["hook", "shot", "price", "end_card"] },
+      "slots": { "required": ["shop_name", "headline", "cta"], "optional": ["tagline", "price", "offer", "address", "hours", "delivery", "phone"], "needs_one_of": [] },
+      "looks": {
+        "hooks": ["pop", "kinetic", "stamp", "calligraphy", "phrase"],
+        "transitions": ["cut", "flash", "push", "zoom", "dip", "arch", "leak"],
+        "moves": ["push", "pull", "hold", "drift", "rise", "fall", "slide_l", "slide_r", "orbit"],
+        "backgrounds": ["lantern_glow", "arch_niche", "star_lattice", "sunburst", "saffron_floor", "ember_floor", "flame_spot", "brick_wall", "neon_ring", "rose_blush", "pistachio_pop", "cocoa_velvet", "candy_stripes"]
+      },
+      "pacing": { "photos": [2, 6], "shot_beats": { "home": [2, 8], "grill": [1, 8], "sweets": [2, 8] } }
+    },
+    "offer_push": {
+      "about": "A fast cut that sells a typed price or offer: quick shots, a bold hook. Only when the owner typed a price or an offer.",
+      "style": "multi",
+      "videos": "one",
+      "blocks": { "photo": ["hook", "shot", "price", "end_card"], "cutout": ["hook", "shot", "price", "end_card"] },
+      "slots": { "required": ["shop_name", "headline", "cta"], "optional": ["tagline", "price", "offer", "address", "hours", "delivery", "phone"], "needs_one_of": ["price", "offer"] },
+      "looks": {
+        "hooks": ["kinetic", "stamp", "pop"],
+        "transitions": ["cut", "flash", "push", "zoom"],
+        "moves": ["push", "pull", "hold", "slide_l", "slide_r", "drift"],
+        "backgrounds": ["sunburst", "lantern_glow", "flame_spot", "ember_floor", "neon_ring", "candy_stripes", "pistachio_pop"]
+      },
+      "pacing": {
+        "photos": [1, 6],
+        "shot_beats": { "home": [2, 6], "grill": [1, 6], "sweets": [2, 6] },
+        "shots": {
+          "home": { "intro": [3, 4], "main": [2, 3], "drop": [2, 2] },
+          "grill": { "intro": [2, 3], "main": [2, 2], "drop": [1, 2] },
+          "sweets": { "intro": [3, 4], "main": [2, 3], "drop": [2, 2] }
+        }
+      }
+    }
+  }
+}

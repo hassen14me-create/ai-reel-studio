@@ -1,0 +1,62 @@
+{
+ "version": 2,
+ "style": "food",
+ "note": "For the grill pack. Pop hook, a cut to the chicken, a zoom-through to the overview with the typed «اليوم فقط» ribbon, a cut to a typed price that slams down; the stack end card. The price and its words are test input (\"typed\"), on a made-up shop.",
+ "scenes": [
+  {
+   "block": "hook",
+   "beats": 7,
+   "style": "pop",
+   "words": [
+    "غدا",
+    "اليوم؟"
+   ],
+   "sub": "تمن ودجاج ولحم"
+  },
+  {
+   "block": "closeup",
+   "beats": 5,
+   "in": "cut",
+   "focus": "chicken",
+   "callout": true
+  },
+  {
+   "block": "overview",
+   "beats": 6,
+   "in": "zoom"
+  },
+  {
+   "block": "price",
+   "beats": 6,
+   "in": "cut",
+   "style": "slam",
+   "price": "25,000",
+   "unit": "دينار",
+   "label": "الصينية بس"
+  },
+  {
+   "block": "end_card",
+   "beats": 10,
+   "summary": "تمن  •  دجاج  •  لحم",
+   "cta": "اطلب هسه"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "title",
+   "text": "صينية الخير"
+  },
+  {
+   "type": "watermark"
+  },
+  {
+   "type": "steam"
+  },
+  {
+   "type": "ribbon",
+   "text": "اليوم فقط",
+   "scene": 2
+  }
+ ],
+ "typed": "صينية الخير: الصينية بس 25,000 دينار، اليوم فقط"
+}

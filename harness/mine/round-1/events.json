@@ -1,0 +1,111 @@
+{
+ "text": [
+  {
+   "words": "جوعان؟",
+   "x": 404.8,
+   "y": 320.0,
+   "width": 270.4,
+   "height": 80.0,
+   "start": 0.6,
+   "end": 1.8
+  },
+  {
+   "words": "دجاج مشوي",
+   "x": 144.0,
+   "y": 282.8,
+   "width": 792.0,
+   "height": 214.4,
+   "start": 1.8,
+   "end": 4.2
+  },
+  {
+   "words": "بالأرز",
+   "x": 452.8,
+   "y": 520.0,
+   "width": 174.4,
+   "height": 80.0,
+   "start": 3.0,
+   "end": 4.2
+  },
+  {
+   "words": "طيب ولذيذ",
+   "x": 333.6,
+   "y": 287.6,
+   "width": 412.8,
+   "height": 84.8,
+   "start": 4.8,
+   "end": 8.4
+  },
+  {
+   "words": "تفضّل",
+   "x": 328.8,
+   "y": 283.2,
+   "width": 422.4,
+   "height": 213.6,
+   "start": 9.0,
+   "end": 12.0
+  },
+  {
+   "words": "مطعم الواحة",
+   "x": 276.4,
+   "y": 226.8,
+   "width": 527.2,
+   "height": 266.4,
+   "start": 12.6,
+   "end": 15.0
+  },
+  {
+   "words": "اطلب هسه",
+   "x": 279.6,
+   "y": 552.0,
+   "width": 520.8,
+   "height": 136.0,
+   "start": 13.2,
+   "end": 15.0
+  }
+ ],
+ "changes": [
+  {
+   "time": 4.2,
+   "kind": "shot",
+   "what": "camera glides to a close-up of the chicken"
+  },
+  {
+   "time": 6.0,
+   "kind": "light",
+   "what": "warm sheen sweeps the food"
+  },
+  {
+   "time": 7.2,
+   "kind": "light",
+   "what": "the key light warms up"
+  },
+  {
+   "time": 8.4,
+   "kind": "shot",
+   "what": "camera pulls back to the whole tray"
+  },
+  {
+   "time": 8.4,
+   "kind": "background",
+   "what": "charcoal fades to warm dark wood"
+  },
+  {
+   "time": 10.2,
+   "kind": "light",
+   "what": "the key light eases back"
+  },
+  {
+   "time": 11.4,
+   "kind": "light",
+   "what": "second sheen"
+  },
+  {
+   "time": 12.6,
+   "kind": "background",
+   "what": "espresso end card, tray shrinks"
+  }
+ ],
+ "cuts": [],
+ "end_card": 12.6
+}

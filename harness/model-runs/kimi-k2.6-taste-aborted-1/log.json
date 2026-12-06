@@ -1,0 +1,65 @@
+{
+ "model": "moonshotai/kimi-k2.6",
+ "director_model": "moonshotai/kimi-k2.6",
+ "started": "2026-11-14 02:49:24",
+ "cap_usd": 0.5,
+ "max_rounds": 3,
+ "critic_model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "taste_file": "TASTE.md",
+ "pass_mark": "42 of 50, no score of 1",
+ "plan": {
+  "model": "moonshotai/kimi-k2.6",
+  "attempts": [
+   {
+    "usd": 0.02663,
+    "secs": 130.0,
+    "finish": "length",
+    "prompt_tokens": 2251,
+    "completion_tokens": 16000,
+    "reasoning_tokens": 16000
+   },
+   {
+    "usd": 0.02662,
+    "secs": 125.9,
+    "finish": "length",
+    "prompt_tokens": 2282,
+    "completion_tokens": 16000,
+    "reasoning_tokens": 15365
+   }
+  ],
+  "error": "no usable plan after 2 attempts",
+  "usd": 0.05325
+ },
+ "rounds": [],
+ "stop_reason": null,
+ "final_video": null,
+ "vision": true,
+ "price_in_per_mtok": 0.65,
+ "price_out_per_mtok": 3.41,
+ "describe_usd": 0.000751,
+ "total_usd": 0.054,
+ "cost_items": [
+  {
+   "label": "describe photos",
+   "usd": 0.000751,
+   "estimated": false
+  },
+  {
+   "label": "director plan",
+   "usd": 0.026628,
+   "estimated": false
+  },
+  {
+   "label": "director plan",
+   "usd": 0.026619,
+   "estimated": false
+  }
+ ],
+ "cost_by_kind": {
+  "describe": 0.00075,
+  "director": 0.05325,
+  "code": 0.0,
+  "review": 0.0,
+  "other": 0.0
+ }
+}

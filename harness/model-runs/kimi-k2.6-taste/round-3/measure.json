@@ -1,0 +1,68 @@
+{
+ "picture": {
+  "frames": 450,
+  "per_sec_change": [
+   0.03,
+   2.0,
+   0.74,
+   0.36,
+   1.34,
+   0.74,
+   0.37,
+   0.37,
+   0.49,
+   1.39,
+   0.46,
+   0.21,
+   15.56,
+   0.04,
+   0.11
+  ],
+  "cuts": [
+   5.0,
+   10.0,
+   12.5
+  ],
+  "fast_moves": [
+   12.6
+  ],
+  "longest_static_s": 1.23,
+  "static_from": 13.0,
+  "events": [
+   1.5,
+   1.7,
+   3.0,
+   5.0,
+   8.5,
+   9.5,
+   10.0,
+   10.5,
+   12.5
+  ],
+  "luma_0_3s": [
+   21.0,
+   22.0,
+   49.0,
+   61.0
+  ],
+  "static_thr": 0.6
+ },
+ "audio": {
+  "bpm": 100.0,
+  "period_s": 0.6001,
+  "phase_s": 0.295,
+  "hits": 55,
+  "grid_support": 0.96,
+  "first_strong_hit_s": 0.3,
+  "dur": 15.0
+ },
+ "beat_lock": {
+  "events": 9,
+  "on_beat": 2,
+  "on_beat_or_half": 3,
+  "on_audio_hit": 4,
+  "chance_beat": 0.17,
+  "chance_half": 0.33,
+  "median_abs_offset_s": 0.196
+ }
+}

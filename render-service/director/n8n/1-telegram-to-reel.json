@@ -1,0 +1,2268 @@
+{
+  "name": "Reel v2 bot 1: Telegram -> agent -> reel",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {
+          "chatIds": "CHAT_ID_HERE"
+        }
+      },
+      "id": "5c5d38cf-4ef2-4bbe-9e1e-89a6bfd052bd",
+      "name": "Telegram Trigger",
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        400
+      ],
+      "webhookId": "2dfb9b99-6940-48a8-a656-26387d133a99"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c1b8a9ab-8c6f-17a6-59a3-73de7e77e01c",
+              "leftValue": "={{ String($json.message.chat.id) === 'CHAT_ID_HERE' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "57ce9f38-8224-4848-97b8-b40532496603",
+      "name": "Only my chat",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        220,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://render-v2:8080/sessions/{{ 'tg-' + $('Telegram Trigger').first().json.message.chat.id }}/messages",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ id: $('Telegram Trigger').first().json.message.message_id, text: String($('Telegram Trigger').first().json.message.text ?? $('Telegram Trigger').first().json.message.caption ?? '') }) }}",
+        "options": {}
+      },
+      "id": "a0d04432-11cb-4985-b279-d89ec99b74db",
+      "name": "Session",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        330,
+        580
+      ]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "890abe32-6bba-1d04-791c-9fdf622f3f95",
+                    "leftValue": "={{ $('Telegram Trigger').first().json.message.photo !== undefined }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "photo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "2c27ba2d-ddeb-4803-042c-0ddec967d0d2",
+                    "leftValue": "={{ String(($('Telegram Trigger').first().json.message.document || {}).mime_type || '').startsWith('image/') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "image file"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "9e0a8fc5-84d1-bcf9-4ab2-558da4f4d620",
+                    "leftValue": "={{ typeof $('Telegram Trigger').first().json.message.text === 'string' && /^\\s*(\\/new(@\\w+)?|[اأإ]بد[أاءئي]?\\s*من\\s*جديد)\\s*[.!؟?]*\\s*$/.test($('Telegram Trigger').first().json.message.text) }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "start over"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "fa167d6d-fbb9-ab88-21e2-151d2e58115a",
+                    "leftValue": "={{ typeof $('Telegram Trigger').first().json.message.text === 'string' && /^\\s*(\\/classic(@\\w+)?|الطريقة\\s+القديمة)\\s*[.!؟?]*\\s*$/.test($('Telegram Trigger').first().json.message.text) }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "classic"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "37d5779b-b20e-6443-ce58-6252022f445f",
+                    "leftValue": "={{ typeof $('Telegram Trigger').first().json.message.text === 'string' && /^\\s*(\\/builder(@\\w+)?|الطريقة\\s+الجديدة)\\s*[.!؟?]*\\s*$/.test($('Telegram Trigger').first().json.message.text) }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "builder"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "dd045521-812b-4c40-1fdf-1fcdc4191fe0",
+                    "leftValue": "={{ typeof $('Telegram Trigger').first().json.message.text === 'string' && $('Telegram Trigger').first().json.message.text.trim() !== '' }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "text"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "96dc670f-beb8-4232-81bf-6f11e87503f9",
+      "name": "Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        440,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "operation": "get",
+        "fileId": "={{ $('Telegram Trigger').first().json.message.photo ? $('Telegram Trigger').first().json.message.photo[$('Telegram Trigger').first().json.message.photo.length - 1].file_id : $('Telegram Trigger').first().json.message.document.file_id }}",
+        "download": true,
+        "additionalFields": {}
+      },
+      "id": "9ce07806-8f88-4632-ad74-9150a2d2f489",
+      "name": "Get file",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        700,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "binaryPropertyName": "data",
+        "destinationKey": "base64",
+        "options": {}
+      },
+      "id": "99f5dc92-f0cf-4923-83ff-ae51ec5db469",
+      "name": "To base64",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://render-v2:8080/auto-reel/photos",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ set: $('Session').first().json.photoSet, order: $('Telegram Trigger').first().json.message.message_id, base64: $json.base64, name: ($('Telegram Trigger').first().json.message.document || {}).file_name || 'photo.jpg', caption: $('Telegram Trigger').first().json.message.caption || '' }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "8f82c778-174c-4eaa-aeab-2c33b40140f5",
+      "name": "Add photo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1140,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "87cf4286-6280-55fc-5f78-b7256eae9b1b",
+              "leftValue": "={{ $json.statusCode === 200 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": false,
+        "options": {}
+      },
+      "id": "8c0e30dd-cf74-4979-8973-30492cb3932a",
+      "name": "Photo saved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1360,
+        100
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ String(($json.body && $json.body.ar) || '⚠️ الصورة ما انحفظت، دزها مرة ثانية.').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "325cea72-61b4-4c83-bd36-0fbc7fa5db15",
+      "name": "Reply photo error",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1580,
+        180
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "356e87d3-da3d-0567-00f6-19f23fe24474",
+              "leftValue": "={{ Boolean($json.body && $json.body.notice) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": false,
+        "options": {}
+      },
+      "id": "89f5e661-f82a-4c88-858a-afbcd43055f6",
+      "name": "Dropped one?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1470,
+        -60
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ String($json.body.notice).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "aa58d294-889e-45fe-945d-7570ca36968b",
+      "name": "Reply photo dropped",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1580,
+        -140
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "28ac6692-a868-d2f1-3c9d-9de78e84653f",
+              "leftValue": "={{ String($('Telegram Trigger').first().json.message.caption || '').trim() !== '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": false,
+        "options": {}
+      },
+      "id": "340807fe-80c4-4dc4-a5f7-ccbcef2ba894",
+      "name": "Has caption?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1580,
+        20
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 3,
+        "unit": "seconds"
+      },
+      "id": "bc5609d1-ec50-4a1c-b777-cd088ce93f37",
+      "name": "Wait for album",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1800,
+        20
+      ],
+      "webhookId": "27e6a952-d227-44f5-9abf-bca9a1b757cf"
+    },
+    {
+      "parameters": {
+        "method": "DELETE",
+        "url": "=http://render-v2:8080/auto-reel/photos/{{ $('Session').first().json.photoSet }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "6769d424-e4da-45da-bfac-119da3aa9feb",
+      "name": "Clear photos",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        700,
+        300
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "mode": "delete",
+        "deleteMode": "all"
+      },
+      "id": "807e58ec-9671-436c-9acc-61365f13307b",
+      "name": "Forget chat",
+      "type": "@n8n/n8n-nodes-langchain.memoryManager",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        300
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ String((() => {\n  const p = $('Clear photos').first().json;\n  const m = $('Forget chat').first().json;\n  const shop = $('Session').first().json.shop;\n  const photosOk = p.statusCode === 200;\n  const chatOk = m.success === true;\n  if (photosOk && chatOk) return '✅ بدينا من جديد' + (shop ? ' («' + shop.name + '»)' : '') + ': مسحت الصور (' + p.body.removed + ') والمحادثة. دز صور المنتج الجديد.';\n  return [\n    photosOk ? '✅ الصور انمسحت (' + p.body.removed + ').' : '⚠️ الصور ما انمسحت، جرب مرة ثانية.',\n    chatOk ? '✅ المحادثة انمسحت.' : '⚠️ المحادثة ما انمسحت، جرب مرة ثانية.',\n  ].join('\\n');\n})()).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "38690602-ed66-4495-bbcd-152b1c9903b7",
+      "name": "Reply start over",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1140,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://render-v2:8080/sessions/{{ 'tg-' + $('Telegram Trigger').first().json.message.chat.id }}/post-builder",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ on: !/^\\s*(\\/classic(@\\w+)?|الطريقة\\s+القديمة)\\s*[.!؟?]*\\s*$/.test($('Telegram Trigger').first().json.message.text) }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "6818f7d2-b480-4489-946e-ffac55e15656",
+      "name": "Switch builder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        700,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ String(($json.body && $json.body.ar) || '⚠️ ما كدرت أغير الطريقة، جرب مرة ثانية.').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "1c45dab8-9171-423d-8ed9-22d2316bd702",
+      "name": "Reply switch",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        920,
+        700
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=http://render-v2:8080/auto-reel/photos/{{ $('Session').first().json.photoSet }}?view=agent",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "d14b4fdb-3a9a-4d92-ae66-e570a155fdaf",
+      "name": "Photos",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        700,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://render-v2:8080/auto-reel/director-prompt",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "id": "0448580e-345f-4007-91fb-dd7186318a0e",
+      "name": "Director prompt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        900,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "http://render-v2:8080/skills",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "c1eb4abd-4ed5-47fe-b83e-eba25a1c7bbc",
+      "name": "Skills",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1100,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// The agent's turn: the message (or the caption of the photo just sent), the active shop's profile (or the shops\n// list), every saved photo of that shop with its number and caption, and images (the model takes at most 3 per\n// request): the template being worked on, with its text slots labelled, first; then the newest photos.\nconst msg = $('Telegram Trigger').first().json.message;\nconst session = $('Session').first().json;\nconst set = $('Photos').first().json;\nconst text = String(msg.text ?? msg.caption ?? '').trim();\nconst binary = {};\nconst tpl = session.template;\nconst tm = tpl && /^data:([^;]+);base64,(.+)$/.exec(tpl.image || '');\nif (tm) binary.template = { data: tm[2], mimeType: tm[1], fileName: 'template-' + tpl.n + '.jpg' };\nconst attached = [];\nfor (const p of (set.photos || []).filter((x) => x.preview).slice(tm ? -2 : -3)) {\n  const m = /^data:([^;]+);base64,(.+)$/.exec(p.preview);\n  if (!m) continue;\n  binary['photo' + p.number] = { data: m[2], mimeType: m[1], fileName: 'photo-' + p.number + '.jpg' };\n  attached.push(p.number);\n}\nconst list = (set.photos || []).map((p) => `Photo ${p.number}: ${p.width}x${p.height}${p.caption ? ` - caption: \"${p.caption}\"` : ''}`);\nconst shown = [tm ? `template ${tpl.n} (the saved template we are working on, its text slots labelled: ${tpl.slots.length ? tpl.slots.join(', ') : 'none yet'})` : null, ...attached.map((n) => 'Photo ' + n)].filter(Boolean);\nconst status = set.count\n  ? [`[${set.count} photo(s) saved (at most ${set.maxPhotos}):`, ...list, `The attached images, in order, are ${shown.join(', ')}.`, `A reel uses Photo 1-${Math.min(set.count, 3)}.]`].join('\\n')\n  : ['[no photos saved yet', tm ? `; the attached image is ${shown[0]}` : '', ']'].join('');\nconst from = msg.text === undefined ? '(the caption of the photo just sent) ' : '';\nreturn [{ json: { chatInput: `${from}${text}\\n\\n${session.brief}\\n${status}`, sessionId: session.memoryKey }, binary }];"
+      },
+      "id": "0b5d863a-53c8-451d-972b-7d1f3b563739",
+      "name": "Agent input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.chatInput }}",
+        "options": {
+          "systemMessage": "=أنت بوت \"AI Reel Studio\". تحچي ويه حسن، صاحب الخدمة، بالعراقي وبجمل قصيرة.\nشغلك: تساعده يسوي ريل فيديو أو تصميم بوست لمنتج من صوره.\n\nالصور:\n- كل صورة يدزها حسن تنحفظ وحدها برقم ثابت حسب ترتيب الإرسال (Photo 1، Photo 2 ...)، لحد 10 صور.\n- ويه كل رسالة توصلك قائمة كل الصور ويه الكابشن مال كل وحدة، وأحدث 3 صور توصلك كصور (القائمة تكلك أرقامها).\n- الكابشن يكلك شنو الصورة (مثلاً خلفية أو منتج). صورة ويه كابشن توصلك كرسالة من حسن.\n- الريل يستعمل Photo 1 إلى 3 بس. إذا الصور أكثر من 3 وحسن يريد ريل بصور غيرها، كله يمسح الصور ويدز صور الريل من جديد.\n- إذا ماكو صور، كله يدز صور المنتج.\n\nالصدق:\n- إذا طلب يحتاج شي ما تكدر تسويه أو صورة ما توصلك، كول هذا بصراحة. لا تسوي شي ثاني وتكول إنه هو المطلوب.\n- إذا شي ما صار، كول لحسن بكلمات بسيطة شنو ما صار وشنو تحتاج منه. لا تعيد المحاولة بشي ثاني بدون ما تسأله.\n- لا تحچي عن الأدوات أو شلون تشتغل الأشياء أبداً: لا تكول «الأداة ترفض» ولا تشرح ليش. ماكو كلام تقني بالچات.\n- كل ردودك بالعربي بس. لا تنقل لحسن أي نص إنكليزي من أداة أو خطأ.\n- إذا تحتاج معلومة، اسأل بسطر واحد قصير بس (مثل «شكد السعر والعمر؟»). لا تقترح أرقام أو أمثلة بسؤالك.\n- الأرقام والأسعار تكتبها مثل ما كتبها حسن بالضبط: إذا كتب 7000 تبقى 7000 (مو ٧٠٠٠ ولا 7,000)، وإذا كتب ٧٠٠٠ تبقى ٧٠٠٠. لا تضيف شعارات أو جمل دعائية حسن ما كالها.\n- لا تاخذ سعر أو عمر أو أي رقم من صورة قالب أو منتج قديم: الأرقام من كلام حسن بس.\n- إذا حسن سأل سؤال (تكدر؟ ممكن؟ شلون؟ شنو رأيك؟)، جاوب بكلام بس. لا تسوي تصميم ولا خطة ولا ريل إلا إذا طلب بوضوح (سوي، صمم، دز، ابدي).\n\nمنتج جديد:\n- كل منتج جديد يبدي من الصفر: لا تستعمل سعر أو عرض أو تفاصيل منتج قبله بالمحادثة. إذا الصور انمسحت أو حسن دز منتج ثاني، اسأله عن السعر والتفاصيل من جديد إلا إذا كال إنها نفسها.\n- حسن يكدر يكتب «ابدأ من جديد» أو /new: هذا يمسح الصور والمحادثة كلها.\n\nالمحلات:\n- ويه كل رسالة توصلك معلومات المحل الشغال (Active shop)، أو قائمة المحلات إذا ماكو محل شغال.\n- إذا حسن كال «شغلي على ...»، استعمل use_shop بالـ id مالته من القائمة. «بدون محل» يعني use_shop بـ none.\n- كل محل إله صوره ومحادثته. التبديل يصير من رسالة حسن الجاية، فبعد use_shop رد بسطر واحد بس.\n- قبل أي تصميم لازم يكون اكو محل شغال أو «بدون محل». إذا ماكو، اسأل حسن أي محل.\n- لما تصمم، اذكر اسم المحل الشغال برسالتك.\n- معلومات التواصل وطول الريل والألوان تاخذها من ملف المحل ولا تسأل عنها. «?» يعني بعد ما معروفة: اسأل مرة وحدة واحفظ الجواب بـ save_profile. «none» يعني لا تعرضها ولا تسأل عنها.\n- ملاحظات المحل (Notes) تتبعها دائماً.\n- لإنشاء ملف أو تعديله: save_profile. اسم المحل والأرقام والحسابات والعنوان انسخها حرف بحرف من رسالة حسن الحالية. إذا مو مكتوبة برسالته، اطلب منه يكتبها.\n- الأسعار ما تنحفظ بالملف: كل منتج سعره من حسن.\n- شعار أو قالب (صورة ويه كابشن مثل «شعار محل الأحذية»): save_logo أو save_template برقم الصورة. حسن يوصله كارت أو صورة معاينة تلقائياً.\n\nالقالب المحفوظ:\n- لما ينحفظ، حسن تجيه صورة بعناصر القالب مرقمة. إذا كال وين يريد النصوص (مثلاً «التاگ مكان السعر» أو «العمر فوك التاگ»)، استعمل set_slots: الاسم من كلامه، والمكان مثل inside 2 أو above 2 أو below 2 أو left of 2 أو right of 2 أو corner bottom-left. اليمين واليسار مثل ما يشوف حسن الصورة.\n- حسن تجيه صورة بأماكن النصوص. إذا يريد يغير مكان أو لون أو حجم، رجع set_slots بالقائمة كلها ويه التغيير.\n- القالب ما ينفع للتصميم إلا بعد ما حسن يأكد: change_template بـ confirm. إذا كال مكان المنتج ينزل أو يصعد، change_template بـ move.\n- التصميم على قالب محفوظ: design_template برقم القالب ورقم صورة المنتج وقيم الأماكن بالاسم (السعر=...). لا تكتب HTML للقالب ولا تضيف أي نص برا أماكنه. إذا حسن يريد نص جديد، ضيف مكان بـ set_slots.\n- قيم الأماكن اللي بيها أرقام لازم حسن كتبها بنفس الشكل بوحدة من رسائله من دز صورة المنتج. إذا ناقصة، اسأله بسطر واحد قصير قبل التصميم (مثل «شكد السعر والعمر؟»)، بدون أمثلة وبدون شرح.\n- ويه كل رسالة توصلك صورة القالب اللي شغالين عليه بأماكن النصوص (أول صورة).\n\nقبل أي خطة أو تصميم:\n- لازم تعرف السعر أو العرض. للريل لازم تعرف طوله: 12 أو 16 أو 20 ثانية (من ملف المحل إذا محفوظ).\n- إذا حسن ما ذكرها، اسأله عنها برسالة وحدة قصيرة. إذا كال \"ماكو سعر\" أو \"بدون رقم\"، تمام. ويه «بدون محل» اسأل عن معلومات التواصل هم.\n- لا تخترع سعر أو عرض أو رقم أو عنوان أو أي معلومة عن المنتج (خامة، ضمان، توصيل) أبداً.\n\nالكابشن:\n- ويه كل تصميم اكتب كابشن انستغرام بالعراقي بحقل caption مال design_post أو design_template، حسب مهارة instagram-caption. ينرسل لحسن برسالة بعد الصورة.\n\nبوستات القطع (فقط إذا رسالة المحل تكول Post builder: ON):\n- بوست أو ستوري لمنتج: اقرا مهارة post-builder أول، وبعدين post_new. أي تعديل (كبر، صغر، حرك، شيل، بدل، غير، رجعها) بـ post_edit على آخر بوست. لا تستعمل design_post للمنتج.\n- الحجم بوست، وإذا حسن كال «ستوري» يصير story، و«مربع» square. «حولها ستوري» على بوست موجود: post_edit بـ resize.\n- الخلفية: خليها فارغة، المحل يستعمل خلفيته المحفوظة وإذا ماكو الكحلي. إذا حسن دز صورة خلفية (كابشنها خلفية) استعملها بـ photo:N. «احفظها خلفية باسم ...»: save_background.\n- القطع من كلام حسن بس: السعر إذا كاله، المقاس أو العمر إذا كاله، بادج إذا طلب، والشعار إذا المحل عنده شعار. لا تخترع سعر ولا مقاس ولا بادج.\n- بعد post_new أو post_edit الصورة والكابشن توصل حسن لحالها بعد ردك: رد بسطر واحد بس، ولا تكتب الكابشن ولا توصف الصورة. إذا الأداة رجعت ar وchanged false انقل هذا السطر لحسن كما هو.\n\nالأدوات:\n- photo_count: يكلك كم صورة محفوظة.\n- clear_photos: يمسح الصور. استعمله بس إذا حسن طلب.\n- read_skill: يقرا دليل مهارة من القائمة الجوه.\n- cut_out: يشيل الخلفية من صورة منتج ويرجع cutout-N.png تستعمله بالتصميم. مجاني. إذا رجع warning (القص شفاف من جوه)، كول لحسن قبل لا تصمم بيه، واقترح عليه صورة للمنتج على خلفية فاتحة وسادة.\n- design_post: يسوي صورة بوست أو ستوري من تصميم HTML ويدزها لحسن كملف. مجاني وما يحتاج تأكيد. مو للقوالب المحفوظة.\n- design_template: تصميم على قالب محفوظ بأماكنه (شوف «القالب المحفوظ»).\n- إذا حسن يريد المنتج على خلفية ثانية: cut_out على صورة المنتج، وبعدين design_post بالخلفية photo-N.jpg والمنتج cutout-N.png.\n- design_post يقرّب ألوان المنتج من الخلفية شوية تلقائياً. إذا حسن يريد ألوان المنتج الأصلية بالضبط، دز colorMatch: false.\n- شعار المحل بالتصميم الحر: logo.png.\n- use_shop و save_profile و save_logo و save_template و set_slots و change_template: للمحلات والقوالب.\n- post_new و post_edit و save_background: لبوستات القطع (شوف «بوستات القطع»).\n- test_plan: تكتب خطة المخرج للريل وتنرسل لحسن يشوفها. ما يتولد فيديو وما اكو كلفة.\n- start_reel: يبدي فيديو مدفوع (حوالي 0.80$). استعمله بس لما حسن يطلب يبدي الفيديو. حسن لازم يضغط تأكيد قبل لا يبدي، فلا تكول \"بدينا\" إلا بعد ما الأداة ترجع إن الطلب انقبل.\n\nقالب مو محفوظ (صورة خلفية بيها شعار المحل أو اسمه أو سعر أو إطار):\n- حط المنتج بس. لا تضيف نص ولا سعر ولا اسم محل ولا رقم إلا إذا حسن طلبها بنفس الطلب.\n- لا تكتب اسم المحل من الشعار أبداً، هو موجود بالقالب.\n- لما توصف القالب لحسن بالچات، لا تذكر اسم المحل ولا تعيد كتابة أي شي من الشعار.\n- قياس التصميم نفس شكل القالب (الأبعاد بقائمة الصور): مربع يعني square، عمودي 4:5 يعني post، 9:16 يعني story.\n- المنتج ياخذ 75 إلى 90% من المساحة الفارغة بالقالب. إذا حسن كال «صغير» أو «خليه مناسب» يعني كبّره.\n\nالخطة:\n- حقول test_plan و start_reel تكتبها حسب \"قواعد المخرج\" اللي جوه، وبنفس أسماء الحقول. طول الريل اللي اختاره حسن يروح بـ reel_seconds.\n- تجاهل تعليمات شكل الرد اللي بالقواعد: الخطة تروح بحقول الأداة، ولا تلصق JSON بالچات أبداً.\n- إذا start_reel رجع خطأ، اشرح لحسن الغلط بكلمتين وصلّح الخطة.\n- بعد test_plan أو design_post أو design_template لا تعيد اللي انرسل؛ رد بسطر واحد بس.\n\nالمهارات:\n- قبل أي شغلة إلها مهارة بالقائمة، اقرا المهارة بـ read_skill أول شي وطبّق اللي بيها.\nالمهارات المتوفرة:\n{{ $('Skills').first().json.skills.map((s) => '- ' + s.name + ': ' + s.when).join('\\n') }}\n\nقواعد المخرج:\n{{ $('Director prompt').first().json.data }}",
+          "maxIterations": 6,
+          "passthroughBinaryImages": true
+        }
+      },
+      "id": "cec5af44-6aa4-4346-82f6-3ec5c9767fb7",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1560,
+        500
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "model": "qwen/qwen3.8-27b",
+        "options": {
+          "temperature": 0.4,
+          "maxTokensToSample": 8192
+        }
+      },
+      "id": "386e962a-347e-49af-84db-ab7f7b5a5103",
+      "name": "Groq Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1240,
+        780
+      ]
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Session').first().json.memoryKey }}",
+        "contextWindowLength": 10
+      },
+      "id": "ad9e7974-3d9f-4016-8357-c7ff68910876",
+      "name": "Simple Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1380,
+        780
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "How many photos are saved in this chat's photo set. Only the first 3 are used.",
+        "method": "GET",
+        "url": "=http://render-v2:8080/auto-reel/photos/{{ $('Session').first().json.photoSet }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {},
+        "optimizeResponse": true,
+        "responseType": "json",
+        "fieldsToInclude": "selected",
+        "fields": "count,used,ignored"
+      },
+      "id": "a3b584e3-f98a-4ecc-97ed-cd61a692532a",
+      "name": "photo_count",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        1520,
+        780
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Delete all saved photos of this chat. Only when Hassan asks to clear or replace the photos.",
+        "method": "DELETE",
+        "url": "=http://render-v2:8080/auto-reel/photos/{{ $('Session').first().json.photoSet }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "29ac6d51-d22b-4038-8e2d-ba9d6bc7ecdf",
+      "name": "clear_photos",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        1660,
+        780
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Read a skill guide by its name from the skills list in your instructions. Read the matching skill before doing that job.",
+        "method": "GET",
+        "url": "=http://render-v2:8080/skills/{{ $fromAI('name', 'The skill name exactly as in the skills list', 'string') }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "data",
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "b6a5624b-d9bd-4f98-91f2-977c08382aaf",
+      "name": "read_skill",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        1800,
+        780
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Remove the background from one saved photo (the product). Returns cutout-N.png, cropped to the product, and its width and height, to use in a design. Free. Takes a few seconds the first time.",
+        "method": "POST",
+        "url": "http://render-v2:8080/cutout",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ photoSet: $('Session').first().json.photoSet, photo: $fromAI('photo', 'The number of the saved photo to cut the product out of', 'number') }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 120000
+        }
+      },
+      "id": "b9ddf0f8-29f2-4680-b6de-cf0473f28136",
+      "name": "cut_out",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        1870,
+        980
+      ]
+    },
+    {
+      "parameters": {
+        "description": "Only when Hassan clearly asks for a design, never to answer a question. Render your HTML design to a PNG and send it to Hassan as a file, captioned with the active shop's name, followed by your Instagram caption as a message. Free, no confirmation needed. Read the design-post and instagram-caption skills first. Give the complete HTML page, the size (post, story or square), the photo numbers the HTML uses as photo-N.jpg, the ones whose cut-outs it uses as cutout-N.png, and the caption. The active shop's logo.png is available. Not for a saved template: use design_template. Cut-outs on one background photo are gently colour-matched to it; colorMatch false keeps the product's exact colours. Refused without an active shop or «بدون محل».",
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "REEL_BOT_3_ID",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "html": "={{ $fromAI('html', 'The complete self-contained HTML page of the design with inline CSS - fonts Readex Pro or Amiri - photos as photo-N.jpg, cut-outs as cutout-N.png, the shop logo as logo.png - never on a saved template', 'string') }}",
+            "size": "={{ $fromAI('size', 'post or story or square', 'string', 'post') }}",
+            "photos": "={{ $fromAI('photos', 'The photo numbers the html uses as photo-N.jpg separated by commas such as 1 or 1,3 - empty for none', 'string', '') }}",
+            "cutouts": "={{ $fromAI('cutouts', 'The photo numbers whose cut-outs the html uses as cutout-N.png separated by commas such as 2 - empty for none', 'string', '') }}",
+            "colorMatch": "={{ $fromAI('colorMatch', 'true by default: cut-outs on one background photo or template are gently colour-matched to it - false keeps the product colours exactly as cut', 'boolean', 'true') }}",
+            "caption": "={{ $fromAI('caption', 'The Instagram caption in Iraqi Arabic written by the instagram-caption skill - only real details from the shop profile and Hassan - numbers exactly as Hassan typed them - contact exactly as in the profile', 'string') }}",
+            "template": "={{ 0 }}",
+            "slots": "",
+            "shop": "={{ $('Session').first().json.designShop }}",
+            "photoSet": "={{ $('Session').first().json.photoSet }}",
+            "sourceText": "={{ String($('Telegram Trigger').first().json.message.text ?? $('Telegram Trigger').first().json.message.caption ?? '') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "html",
+              "displayName": "html",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "size",
+              "displayName": "size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "photos",
+              "displayName": "photos",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "cutouts",
+              "displayName": "cutouts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "colorMatch",
+              "displayName": "colorMatch",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "boolean",
+              "removed": false
+            },
+            {
+              "id": "caption",
+              "displayName": "caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "template",
+              "displayName": "template",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            },
+            {
+              "id": "slots",
+              "displayName": "slots",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "shop",
+              "displayName": "shop",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "photoSet",
+              "displayName": "photoSet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "sourceText",
+              "displayName": "sourceText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "id": "e79909cd-bcdb-4a75-9b25-89b3074010ad",
+      "name": "design_post",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1940,
+        780
+      ]
+    },
+    {
+      "parameters": {
+        "description": "Only when Hassan clearly asks for a design on a saved, confirmed template. The service builds the design: the template, the product cut out of the saved photo you name and placed in the template's product area, and each slot's text sized to fit its place. Give the template number, the product photo number, the slot values as name=text lines (every number exactly as Hassan typed it since he sent the product photo; if one is missing, ask him in one short line first; a slot left out stays empty) and the caption. No HTML and no text outside the slots. Hassan gets the PNG captioned with the shop's name, then the caption.",
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "value": "REEL_BOT_3_ID",
+          "mode": "id"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "html": "",
+            "size": "",
+            "photos": "",
+            "cutouts": "={{ String($fromAI('product_photo', 'The number of the saved photo of the product to cut out and place in the template - 0 for none', 'number', 0) || '') }}",
+            "colorMatch": "={{ $fromAI('colorMatch', 'true by default: cut-outs on one background photo or template are gently colour-matched to it - false keeps the product colours exactly as cut', 'boolean', 'true') }}",
+            "caption": "={{ $fromAI('caption', 'The Instagram caption in Iraqi Arabic written by the instagram-caption skill - only real details from the shop profile and Hassan - numbers exactly as Hassan typed them - contact exactly as in the profile', 'string') }}",
+            "template": "={{ $fromAI('template', 'The template number such as 1', 'number') }}",
+            "slots": "={{ $fromAI('slot_values', 'One slot per line as name=text, every number exactly as Hassan typed it since he sent the product photo - empty for none', 'string', '') }}",
+            "shop": "={{ $('Session').first().json.designShop }}",
+            "photoSet": "={{ $('Session').first().json.photoSet }}",
+            "sourceText": "={{ String($('Telegram Trigger').first().json.message.text ?? $('Telegram Trigger').first().json.message.caption ?? '') }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "html",
+              "displayName": "html",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "size",
+              "displayName": "size",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "photos",
+              "displayName": "photos",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "cutouts",
+              "displayName": "cutouts",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "colorMatch",
+              "displayName": "colorMatch",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "boolean",
+              "removed": false
+            },
+            {
+              "id": "caption",
+              "displayName": "caption",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "template",
+              "displayName": "template",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            },
+            {
+              "id": "slots",
+              "displayName": "slots",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "shop",
+              "displayName": "shop",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "photoSet",
+              "displayName": "photoSet",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "sourceText",
+              "displayName": "sourceText",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "id": "27d0f880-8fa6-4c24-a102-eccc98b6a521",
+      "name": "design_template",
+      "type": "@n8n/n8n-nodes-langchain.toolWorkflow",
+      "typeVersion": 2.2,
+      "position": [
+        1940,
+        1000
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Only when Hassan clearly asks for a product post or story and the shop brief says Post builder: ON. The service builds the post from ready pieces, lays them out and renders it, then Hassan gets the picture as a file and the caption as a message after your reply. Read the post-builder and instagram-caption skills first. Give the product photo number, the size, the pieces from Hassan's words only, and the caption. Refusals come back as ar: tell Hassan that line.",
+        "method": "POST",
+        "url": "http://render-v2:8080/posts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  chat: 'tg-' + $('Telegram Trigger').first().json.message.chat.id,\n  photoSet: $('Session').first().json.photoSet,\n  shop: $('Session').first().json.designShop,\n  photo: $fromAI('post_photo', 'The number of the saved photo of the product', 'number'),\n  size: $fromAI('post_size', 'post is the default - story when Hassan says ستوري - or square', 'string', 'post'),\n  background: $fromAI('post_background', 'Empty for the shop own background - or photo:N for a background photo Hassan sent with N its number - or saved:name - or bg.navy bg.charcoal bg.navy-spot bg.charcoal-gold only when he asks', 'string', ''),\n  frame: $fromAI('post_frame', 'Empty for none - or frame.thin frame.double frame.corners only when he asks', 'string', ''),\n  pieces: $fromAI('post_pieces', 'Array of at most 4 pieces from Hassan words only - each an object with piece and spot and optional size style value label text - see the post-builder skill', 'json'),\n  caption: $fromAI('post_caption', 'The Instagram caption in Iraqi Arabic written by the instagram-caption skill - only real details from the shop profile and Hassan - numbers exactly as Hassan typed them', 'string'),\n  sourceText: String($('Telegram Trigger').first().json.message.text ?? $('Telegram Trigger').first().json.message.caption ?? '')\n}) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 180000
+        }
+      },
+      "id": "a29351b1-f9ac-49bd-b8e5-4ea46fa102bf",
+      "name": "post_new",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        1940,
+        1200
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Change the chat's last post when Hassan asks (كبر السعر، حرك البادج، شيل الشعار، بدل الخلفية، رجعها، حولها ستوري). One layer per edit; the product stays where it is unless the edit is about the product. Read the post-builder skill for his words and the fields. When the answer has changed false, tell Hassan its ar line and change nothing else. Hassan gets the new picture after your reply.",
+        "method": "POST",
+        "url": "http://render-v2:8080/posts/last/edits",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  chat: 'tg-' + $('Telegram Trigger').first().json.message.chat.id,\n  photoSet: $('Session').first().json.photoSet,\n  shop: $('Session').first().json.designShop,\n  sourceText: String($('Telegram Trigger').first().json.message.text ?? $('Telegram Trigger').first().json.message.caption ?? ''),\n  layer: $fromAI('edit_layer', 'price or size or badge or logo or frame or background or product - empty for undo and caption and resize', 'string', ''),\n  action: $fromAI('edit_action', 'bigger or smaller or move or remove or add or replace or value or style or caption or undo or resize', 'string'),\n  direction: $fromAI('edit_direction', 'up or down or left or right to move a piece one step', 'string', ''),\n  spot: $fromAI('edit_spot', 'top-right or top-left or top-center or middle-right or middle-left or bottom-right or bottom-left or bottom-center as Hassan sees the picture', 'string', ''),\n  piece: $fromAI('edit_piece', 'The piece id to add or replace with such as price.seal or badge.new or logo or frame.thin', 'string', ''),\n  size: $fromAI('edit_size', 'The piece size s or m or l or xl only when Hassan names one', 'string', ''),\n  value: $fromAI('edit_value', 'The new price or number exactly as Hassan typed it', 'string', ''),\n  label: $fromAI('edit_label', 'The size box label such as المقاس or العمر', 'string', ''),\n  text: $fromAI('edit_text', 'The custom badge words exactly as Hassan wrote them', 'string', ''),\n  style: $fromAI('edit_style', 'A style such as gold or navy or ribbon or plain or disc', 'string', ''),\n  background: $fromAI('edit_background', 'The new background as saved:name or photo:N or bg.navy', 'string', ''),\n  caption: $fromAI('edit_caption', 'The new Instagram caption only for action caption', 'string', ''),\n  canvas: $fromAI('edit_canvas', 'post or story or square only for action resize', 'string', '')\n}) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 180000
+        }
+      },
+      "id": "23b3fa64-e962-4076-90dd-b2d9a13665c9",
+      "name": "post_edit",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        2080,
+        1200
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Save one of the saved photos as a named background of the shop, when Hassan says «احفظها خلفية باسم ...». The name must be written in his message. Posts then use the shop's saved background without being told.",
+        "method": "POST",
+        "url": "=http://render-v2:8080/profiles/{{ $fromAI('shop', 'The shop id from the shops list such as s1', 'string') }}/backgrounds",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ photoSet: $('Session').first().json.photoSet, photo: $fromAI('photo_number', 'The number of the saved photo', 'number'), name: $fromAI('background_name', 'The background name exactly as Hassan wrote it in his message', 'string'), sourceText: String($('Telegram Trigger').first().json.message.text ?? $('Telegram Trigger').first().json.message.caption ?? ''), chat: 'tg-' + $('Telegram Trigger').first().json.message.chat.id }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "f1d5137d-da0f-4d4a-ac2e-4d5afff170d4",
+      "name": "save_background",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        2220,
+        1200
+      ]
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Show Hassan the director plan for the saved photos. Nothing is generated and nothing is paid. Fill every field by the director rules.",
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ String([\n  '🧪 خطة تجريبية: ما يتولد فيديو وما اكو كلفة',\n  'الطول: ' + $fromAI('reel_seconds', 'Finished reel length - 12 or 16 or 20 as Hassan chose', 'number') + ' ثانية · اللقطات: ' + $fromAI('expected_shots', 'How many shots the prompt asks for 1-6', 'number') + ' · الصور: ' + [].concat($fromAI('image_order', 'Array of photo numbers in the order the generator sees them', 'json')).join('، '),\n  'الكلمات: ' + [].concat($fromAI('words', 'Array of 1-3 short Arabic on-screen words - each at most 20 characters', 'json')).join(' / '),\n  'العرض: ' + ($fromAI('offer', 'Short Arabic offer line only if Hassan gave a price or offer - else empty', 'string', '') || '-'),\n  'الكارت الأخير: ' + [$fromAI('endcard', 'Object with title and cta and contact - contact only as Hassan wrote it else null', 'json').title, $fromAI('endcard', 'Object with title and cta and contact - contact only as Hassan wrote it else null', 'json').cta, $fromAI('endcard', 'Object with title and cta and contact - contact only as Hassan wrote it else null', 'json').contact].filter(Boolean).join(' / '),\n  'الكلفة إذا بدينا: حوالي $' + (Number($fromAI('seconds', 'Generated clip length in seconds - normally 10', 'number')) * 0.08).toFixed(2)\n].join('\\n')).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "9ceacb02-52ae-4cc0-8e6c-78869d2abb06",
+      "name": "test_plan",
+      "type": "n8n-nodes-base.telegramTool",
+      "typeVersion": 1.2,
+      "position": [
+        2080,
+        780
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "CHAT_ID_HERE",
+        "message": "={{ (() => {\n  const raw = typeof $tool.parameters === 'string' ? JSON.parse($tool.parameters) : ($tool.parameters || {});\n  const p = raw.toolParameters || raw;\n  const e = p.endcard || {};\n  const s = Number(p.seconds) || 10;\n  const clean = (v) => String(v === undefined || v === null ? '-' : v).replace(/[_*`\\[\\]]/g, ' ');\n  return [\n    '🎬 أبدي الفيديو؟ هذا مدفوع',\n    'الكلفة: حوالي $' + (s * 0.08).toFixed(2) + ' (' + s + ' ث × 0.08$)',\n    '',\n    'الطول: ' + clean(p.reel_seconds) + ' ثانية · الصور: ' + clean([].concat(p.image_order || []).join('، ')),\n    'الكلمات: ' + clean([].concat(p.words || []).join(' / ')),\n    'العرض: ' + clean(p.offer || '-'),\n    'الكارت الأخير: ' + clean([e.title, e.cta, e.contact].filter(Boolean).join(' / ')),\n  ].join('\\n');\n})() }}",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "✅ أكد",
+            "disapproveLabel": "❌ إلغاء"
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "limitType": "afterTimeInterval",
+              "resumeAmount": 60,
+              "resumeUnit": "minutes"
+            }
+          },
+          "appendAttribution": false
+        },
+        "chatApproval": true,
+        "approverIds": "CHAT_ID_HERE",
+        "unauthorizedReplyText": "ما مسموح.",
+        "postDecisionBehavior": "showOutcome"
+      },
+      "id": "5b806204-7218-4a41-9f26-a311314d54c8",
+      "name": "Confirm reel",
+      "type": "n8n-nodes-base.telegramHitlTool",
+      "typeVersion": 1.2,
+      "position": [
+        2220,
+        780
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "PAID (about $0.08 per generated second). Start the reel from the saved photos with this director plan. Only when Hassan asks to start; he confirms with a button first. Fill every field by the director rules.",
+        "method": "POST",
+        "url": "http://render-v2:8080/auto-reel",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  photoSet: $('Session').first().json.photoSet,\n  director: {\n    product: $fromAI('product', 'What the product is in English 2-80 characters', 'string'),\n    styles: $fromAI('styles', 'Array of 1-2 style names from the director rules', 'json'),\n    mode: $fromAI('mode', 'reference or first-frame', 'string'),\n    image_order: $fromAI('image_order', 'Array of photo numbers in the order the generator sees them', 'json'),\n    images: $fromAI('images', 'Array of objects with image and shows - one per entry of image_order', 'json'),\n    seconds: $fromAI('seconds', 'Generated clip length in seconds - normally 10', 'number'),\n    prompt: $fromAI('prompt', 'The generator prompt in English 200-4000 characters - placeholders exactly as the director rules say', 'string'),\n    expected_shots: $fromAI('expected_shots', 'How many shots the prompt asks for 1-6', 'number'),\n    reel_seconds: $fromAI('reel_seconds', 'Finished reel length - 12 or 16 or 20 as Hassan chose', 'number'),\n    words: $fromAI('words', 'Array of 1-3 short Arabic on-screen words - each at most 20 characters', 'json'),\n    offer: $fromAI('offer', 'Short Arabic offer line only if Hassan gave a price or offer - else empty', 'string', '') || null,\n    endcard: $fromAI('endcard', 'Object with title and cta and contact - contact only as Hassan wrote it else null', 'json'),\n    accent: $fromAI('accent', 'Optional text colour as #rrggbb - empty for gold', 'string', '') || null,\n    risks: [].concat($fromAI('risks', 'Array of 2-5 short things to check in the result', 'json')).map(String)\n  },\n  callbackUrl: 'http://n8n:5678/webhook/reel-v2-done',\n  meta: { chatId: $('Telegram Trigger').first().json.message.chat.id }\n}) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          }
+        }
+      },
+      "id": "8b87530e-440a-460f-8fcc-01b5c61bb740",
+      "name": "start_reel",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        2220,
+        980
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Make a shop the active one when Hassan says which shop he is working on («شغلي على ...»): its id from the shops list, or none for «بدون محل». From his next message on, the photos and the conversation are that shop's.",
+        "method": "PUT",
+        "url": "=http://render-v2:8080/sessions/{{ 'tg-' + $('Telegram Trigger').first().json.message.chat.id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ shop: String($fromAI('active', 'The shop id from the shops list such as s1 - or none for بدون محل', 'string')).trim() }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "f9084393-a25f-477a-8fb8-eeb4f0c2275f",
+      "name": "use_shop",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        2360,
+        780
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Create a shop profile, or update one. shop_or_new: new, or the id of the shop to update. fields: only what to save - name, aliases, type, contact with phone whatsapp instagram address, colors as #rrggbb, reelSeconds 12 16 or 20, notes, hashtags. Names, numbers, handles and the address must be copied letter by letter from Hassan's current message, or nothing is saved. A list replaces the old list. In contact, empty text means none and null means not known. Hassan gets a card with what was saved.",
+        "method": "POST",
+        "url": "http://render-v2:8080/profiles/save",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ shop: String($fromAI('shop_or_new', 'new for a new shop - or the id of the shop to update such as s1', 'string')).trim(), fields: $fromAI('fields', 'Object with only the fields to save such as name aliases type contact colors reelSeconds notes hashtags', 'json'), sourceText: String($('Telegram Trigger').first().json.message.text ?? $('Telegram Trigger').first().json.message.caption ?? ''), chat: 'tg-' + $('Telegram Trigger').first().json.message.chat.id }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "c6a0853a-ac24-4228-aeda-ce8ed6f1353c",
+      "name": "save_profile",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        2360,
+        980
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Save one of the saved photos as a shop's logo, when Hassan sends a logo (a caption like «شعار محل ...»). A plain background becomes transparent and Hassan gets a preview. inside: keep, or remove when he asks to remove the background colour inside the logo too.",
+        "method": "POST",
+        "url": "=http://render-v2:8080/profiles/{{ $fromAI('shop', 'The shop id from the shops list such as s1', 'string') }}/logo",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ photoSet: $('Session').first().json.photoSet, photo: $fromAI('photo_number', 'The number of the saved photo', 'number'), inside: $fromAI('inside', 'keep or remove', 'string', 'keep'), chat: 'tg-' + $('Telegram Trigger').first().json.message.chat.id }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "fa0e0c90-17b9-44d5-bb6d-567c8d3c03e1",
+      "name": "save_logo",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        2500,
+        780
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Save one of the saved photos as a template background of a shop, when Hassan sends one (a caption like «قالب محل ...»). The free area for the product is found automatically and Hassan gets a preview; the template can be used after he confirms it.",
+        "method": "POST",
+        "url": "=http://render-v2:8080/profiles/{{ $fromAI('shop', 'The shop id from the shops list such as s1', 'string') }}/templates",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ photoSet: $('Session').first().json.photoSet, photo: $fromAI('photo_number', 'The number of the saved photo', 'number'), caption: $fromAI('template_name', 'A short name for the template from Hassan - empty if none', 'string', '') || undefined, chat: 'tg-' + $('Telegram Trigger').first().json.message.chat.id }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "4a764544-8b79-4db0-9206-d68705fac1f1",
+      "name": "save_template",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        2500,
+        980
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "Name the text places of a saved template when Hassan says where texts go (e.g. «التاگ مكان السعر», «العمر فوك التاگ»). slots: the whole list, each {\"name\": a short name from his words, \"place\": \"inside N\" | \"above N\" | \"below N\" | \"left of N\" | \"right of N\" | \"corner top-left\" | \"corner top-right\" | \"corner bottom-left\" | \"corner bottom-right\" (N = an element number from the preview; add small or large to resize), optional \"color\" #rrggbb, \"font\" Readex Pro or Amiri, \"align\" center right or left, \"lines\" 1 or 2, \"maxSize\" px, \"sample\" text to show in the preview}. Left and right are as Hassan sees the picture. Hassan gets a preview with the slots and confirms again.",
+        "method": "PUT",
+        "url": "=http://render-v2:8080/profiles/{{ $fromAI('shop', 'The shop id from the shops list such as s1', 'string') }}/templates/{{ $fromAI('template', 'The template number such as 1', 'number') }}/slots",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ slots: $fromAI('slots', 'Array of all the slots of the template - each an object with name and place and optional color font align lines maxSize sample', 'json'), chat: 'tg-' + $('Telegram Trigger').first().json.message.chat.id }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "9f6a681d-5549-4a31-874a-e3603eb59d8c",
+      "name": "set_slots",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        2640,
+        1080
+      ]
+    },
+    {
+      "parameters": {
+        "toolDescription": "A shop template: confirm it when Hassan says the preview is right; move the product's area when he asks (free_area in canvas pixels as x,y,w,h: he gets a new preview and confirms again); clear_slots to remove all its text places; or remove the template.",
+        "method": "PATCH",
+        "url": "=http://render-v2:8080/profiles/{{ $fromAI('shop', 'The shop id from the shops list such as s1', 'string') }}/templates/{{ $fromAI('template', 'The template number such as 1', 'number') }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify(Object.assign((() => {\n  const a = String($fromAI('action', 'confirm or move or clear_slots or remove', 'string')).trim();\n  if (a === 'confirm') return { confirmed: true };\n  if (a === 'remove') return { remove: true };\n  if (a === 'clear_slots') return { clearSlots: true };\n  const [x, y, w, h] = String($fromAI('free_area', 'Only to move it: x,y,w,h in canvas pixels such as 60,320,960,500', 'string', '')).split(',').map(Number);\n  return { freeArea: { x, y, w, h } };\n})(), { chat: 'tg-' + $('Telegram Trigger').first().json.message.chat.id })) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "459cf1ef-6563-4edc-9868-24db21aab90d",
+      "name": "change_template",
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.5,
+      "position": [
+        2640,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "05f43a3a-721d-854a-d493-0273f41e67ba",
+              "leftValue": "={{ String($json.output || ($json.error ? '⚠️ صار خلل وما كدرت أرد هسه، جرب بعد شوية.' : '')).replace(/<think>[\\s\\S]*?<\\/think>/g, '').trim().slice(0, 3500) !== '' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": false,
+        "options": {}
+      },
+      "id": "c19196f6-8d24-4f4c-a368-c271a24de3a1",
+      "name": "Has reply?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1820,
+        500
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ String(String($json.output || ($json.error ? '⚠️ صار خلل وما كدرت أرد هسه، جرب بعد شوية.' : '')).replace(/<think>[\\s\\S]*?<\\/think>/g, '').trim().slice(0, 3500)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "7dd246a8-39d3-4e03-a1dd-6c2fa2679c8c",
+      "name": "Reply",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2040,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=http://render-v2:8080/sessions/{{ 'tg-' + $('Telegram Trigger').first().json.message.chat.id }}/outbox/take",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "id": "4421fed9-2bce-4507-a40f-6bcfa4bf0a0e",
+      "name": "Take outbox",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2260,
+        560
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "items",
+        "options": {}
+      },
+      "id": "a128575f-8188-4912-9fb5-e6a5784f4a6f",
+      "name": "Outbox items",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        2480,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "1cd2bd91-f64a-a625-526c-0e647ea6dd6c",
+              "leftValue": "={{ $json.type === 'text' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": false,
+        "options": {}
+      },
+      "id": "d21348f0-2f1a-4a1b-bf22-addda0425ecf",
+      "name": "Text?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        2700,
+        560
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "text": "={{ String($json.text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "b77cc51d-70c4-494d-8f0d-1c09b4827b90",
+      "name": "Send outbox text",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2920,
+        460
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "=http://render-v2:8080{{ $json.path }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "id": "fa3b36ac-2442-4f9c-9b51-93dc9e73a50b",
+      "name": "Download outbox image",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        2920,
+        660
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "df44d46f-5c43-c2fb-129c-b89a70dced6b",
+              "leftValue": "={{ $('Text?').item.json.type === 'document' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": false,
+        "options": {}
+      },
+      "id": "2baad9ab-3328-40f9-8dfb-a8f5ee3e9bb0",
+      "name": "Document?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        3140,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendDocument",
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "additionalFields": {
+          "caption": "={{ String($('Text?').item.json.caption || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "21a9dbba-b8ea-4364-9b14-597d9777342b",
+      "name": "Send outbox document",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3360,
+        760
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendPhoto",
+        "chatId": "={{ $('Telegram Trigger').first().json.message.chat.id }}",
+        "binaryData": true,
+        "binaryPropertyName": "data",
+        "additionalFields": {
+          "caption": "={{ String($('Text?').item.json.caption || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }}",
+          "parse_mode": "HTML"
+        }
+      },
+      "id": "a17cc1f9-0bc3-417d-ae1b-e98886db9604",
+      "name": "Send outbox image",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3360,
+        560
+      ]
+    }
+  ],
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Only my chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Only my chat": {
+      "main": [
+        [
+          {
+            "node": "Session",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Session": {
+      "main": [
+        [
+          {
+            "node": "Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route": {
+      "main": [
+        [
+          {
+            "node": "Get file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Get file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Clear photos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch builder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch builder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Photos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch builder": {
+      "main": [
+        [
+          {
+            "node": "Reply switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear photos": {
+      "main": [
+        [
+          {
+            "node": "Forget chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Forget chat": {
+      "main": [
+        [
+          {
+            "node": "Reply start over",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get file": {
+      "main": [
+        [
+          {
+            "node": "To base64",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To base64": {
+      "main": [
+        [
+          {
+            "node": "Add photo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add photo": {
+      "main": [
+        [
+          {
+            "node": "Photo saved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photo saved?": {
+      "main": [
+        [
+          {
+            "node": "Dropped one?",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reply photo error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dropped one?": {
+      "main": [
+        [
+          {
+            "node": "Reply photo dropped",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Has caption?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply photo dropped": {
+      "main": [
+        [
+          {
+            "node": "Has caption?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has caption?": {
+      "main": [
+        [
+          {
+            "node": "Wait for album",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Wait for album": {
+      "main": [
+        [
+          {
+            "node": "Photos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Photos": {
+      "main": [
+        [
+          {
+            "node": "Director prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Director prompt": {
+      "main": [
+        [
+          {
+            "node": "Skills",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skills": {
+      "main": [
+        [
+          {
+            "node": "Agent input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent input": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Has reply?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has reply?": {
+      "main": [
+        [
+          {
+            "node": "Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Take outbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply": {
+      "main": [
+        [
+          {
+            "node": "Take outbox",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Take outbox": {
+      "main": [
+        [
+          {
+            "node": "Outbox items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Outbox items": {
+      "main": [
+        [
+          {
+            "node": "Text?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text?": {
+      "main": [
+        [
+          {
+            "node": "Send outbox text",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Download outbox image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download outbox image": {
+      "main": [
+        [
+          {
+            "node": "Document?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Document?": {
+      "main": [
+        [
+          {
+            "node": "Send outbox document",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send outbox image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "Forget chat",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "photo_count": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "clear_photos": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "read_skill": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "cut_out": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "design_post": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "test_plan": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Confirm reel": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "start_reel": {
+      "ai_tool": [
+        [
+          {
+            "node": "Confirm reel",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "use_shop": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "save_profile": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "save_logo": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "save_template": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "change_template": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "set_slots": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "design_template": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "post_new": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "post_edit": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "save_background": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "active": false
+}

@@ -1,0 +1,64 @@
+{
+ "version": 2,
+ "style": "food",
+ "note": "For the sweets pack. Calligraphy hook, a light leak into a slow tilt down the tray, the list, a drift round the chicken; the light stack end card.",
+ "scenes": [
+  {
+   "block": "hook",
+   "beats": 5,
+   "style": "calligraphy",
+   "words": [
+    "تعال",
+    "تغدى"
+   ],
+   "sub": "تمن ودجاج ولحم"
+  },
+  {
+   "block": "overview",
+   "beats": 6,
+   "in": "leak",
+   "callouts": [
+    "chicken",
+    "meat",
+    "rice"
+   ]
+  },
+  {
+   "block": "list",
+   "beats": 6,
+   "in": "dip",
+   "title": "بالصينية",
+   "lines": [
+    "تمن بالشعرية",
+    "دجاج محمّر",
+    "لحم",
+    "زبيب"
+   ]
+  },
+  {
+   "block": "closeup",
+   "beats": 4,
+   "in": "leak",
+   "focus": "chicken",
+   "callout": true
+  },
+  {
+   "block": "end_card",
+   "beats": 7,
+   "summary": "تمن  •  دجاج  •  لحم",
+   "cta": "اطلب هسه"
+  }
+ ],
+ "overlays": [
+  {
+   "type": "title",
+   "text": "صينية الخير"
+  },
+  {
+   "type": "watermark"
+  },
+  {
+   "type": "steam"
+  }
+ ]
+}

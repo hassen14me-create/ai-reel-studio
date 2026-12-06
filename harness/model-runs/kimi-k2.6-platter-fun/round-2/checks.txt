@@ -1,0 +1,14 @@
+round-2/reel.mp4: events.json + frames; beats: harness list (100.0 BPM); 3 checks FAIL
+ FAIL contract         events.json is there and complete  [events.json]
+        - events.json text item 637 («تعالوا») has impossible numbers (width 0, height 0, start 13.20, end 15.00); width and height must be above 0 and 0 <= start < end <= 15.
+ FAIL events_true      events.json matches the text seen in the video  [events.json against frames (OCR)]
+        - The video shows text at x 140 to 771, y 92 to 403 (3.73 s) that no text entry in events.json covers. The nearest entry is «لكل شي» with x 377, y 175, width 325, height 128, 1.8 to 4.2 s. Compute x, y, width and height from the picture you really draw (top-left corner = centre minus half the size, at the final scale) and list every string.
+ ok   text_in_frame    text fully inside the frame  [events.json + frames (OCR)]
+ ok   text_safe        text inside the top 80% and left 85%  [events.json + frames (OCR)]
+ ok   text_off_dish    text not over the dish's central area  [events.json boxes, dish from frames + frames (OCR)]
+ ok   on_beat          every event within 0.05 s of a beat  [events.json against the beat list + audio against the beat list]  100% of the listed beats carry an audible hit.
+ ok   hard_cuts        hard cuts only into the end card  [frames + events.json]
+ ok   shot_length      shots last 4 to 6 s  [events.json]
+ FAIL change_every_2s  a visible change at least every 2 s  [video_measure.py + events.json]
+        - Nothing new starts between 10.2 and 12.6 s (2.4 s). Something new must start at least every 2 s: add one change (light, background, camera or a text item) on the beat at 11.4 s and list it in events.json.
+ ok   audio_peak       audio peak under -1 dBFS  [decoded audio]  peak -3.0 dBFS.

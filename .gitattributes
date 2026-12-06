@@ -1,0 +1,9 @@
+# Everything here ends up in a Linux container: keep LF line endings on every OS.
+* text=auto eol=lf
+*.ttf binary
+*.flac binary
+*.mp3 binary
+*.mp4 binary
+*.wav binary
+*.png binary
+*.jpg binary

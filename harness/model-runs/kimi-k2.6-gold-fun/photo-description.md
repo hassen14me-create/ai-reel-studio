@@ -1,0 +1,5 @@
+Top: Whole roasted chicken atop biryani rice with peas, potatoes, fried onions in a metal tray. Camera directly overhead. Warm golds, browns, greens; soft, even light from above. Food bright, saturated. Centred at 0.5W x 0.5H, fills ~0.7W. White marble background, clean. Empty space top/bottom for text.
+
+Scene: Same dish. Camera at 45° slant, slightly above. Rich browns, golden rice, green peas pop under directional light from front-left. Food looks glossy, saturated. Centred at 0.5W x 0.5H, fills ~0.7W. White marble, faint shadow under tray. Empty space top-left and bottom-right for text.
+
+Side: Same dish. Camera low, 15° up, eye-level with tray rim. Deep browns, caramelized chicken, golden rice under soft front light. Food appears rich, slightly less saturated. Centred at 0.5W x 0.5H, fills ~0.7W. White marble table, slight edge blur in background. Empty space top and bottom for text. No distractions.

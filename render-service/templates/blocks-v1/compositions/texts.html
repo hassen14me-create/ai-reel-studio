@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" data-composition-variables='[
+  {"id":"events","type":"string","label":"Text moments (JSON list, written by the render service)","default":"[]"},
+  {"id":"accent","type":"color","label":"Accent colour","default":"#c9a35b"}
+]'>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Text moments</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: "Amiri";
+          src: url("assets/fonts/Amiri-Bold.ttf") format("truetype");
+          font-weight: 700;
+          font-style: normal;
+        }
+        #root {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+        /* Every band is placed by the service inside the Reels/TikTok safe zone (x 65-1015, y 270-1250). */
+        #tx-root .tx {
+          position: absolute;
+          left: 65px;
+          right: 65px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          opacity: 0;
+        }
+        #tx-root .tx-in {
+          font-family: "Amiri", serif;
+          font-weight: 700;
+          line-height: 1.45;
+          white-space: nowrap;
+          color: #f3ece0;
+          text-shadow:
+            0 6px 34px rgba(5, 4, 3, 0.62),
+            0 0 3px rgba(5, 4, 3, 0.45);
+        }
+        #tx-root .tx-card .tx-in {
+          padding: 6px 46px 10px;
+          border-radius: 20px;
+          background: rgba(10, 8, 6, 0.58);
+          text-shadow: none;
+        }
+        #tx-root .tx-rule {
+          width: 72px;
+          height: 4px;
+          margin-top: 6px;
+          background: #c9a35b;
+          border-radius: 2px;
+        }
+      </style>
+
+      <div id="root" data-composition-id="texts" data-width="1080" data-height="1920">
+        <div id="tx-root"></div>
+      </div>
+
+      <script>
+        (function () {
+          // Everything comes from variables (per-instance values written by the render service).
+          const v = window.__hyperframes.getVariables();
+          let events = [];
+          try {
+            events = JSON.parse(v.events || "[]");
+          } catch (e) {
+            events = [];
+          }
+          const root = document.querySelector("#tx-root");
+          const tl = gsap.timeline({ paused: true });
+          events.forEach((ev, i) => {
+            const box = document.createElement("div");
+            box.className = "tx" + (ev.style === "card" ? " tx-card" : "");
+            box.id = "tx" + i;
+            box.style.top = ev.top + "px";
+            box.style.height = ev.height + "px";
+            const t = document.createElement("div");
+            t.className = "tx-in";
+            t.id = "tx" + i + "-in";
+            t.setAttribute("lang", "ar");
+            t.setAttribute("dir", "rtl");
+            t.textContent = ev.text;
+            t.style.fontSize = ev.size + "px";
+            const rule = document.createElement("div");
+            rule.className = "tx-rule";
+            rule.id = "tx" + i + "-rule";
+            if (v.accent) rule.style.background = v.accent;
+            box.appendChild(t);
+            box.appendChild(rule);
+            root.appendChild(box);
+
+            const sel = "#tx" + i;
+            const inSel = "#tx" + i + "-in";
+            const ruleSel = "#tx" + i + "-rule";
+            const end = ev.t + ev.dur;
+            tl.set(sel, { opacity: 1 }, ev.t);
+            if (ev.style === "wipe") {
+              // wipes in right-to-left, with the reading direction
+              tl.fromTo(inSel, { clipPath: "inset(0% 0% 0% 100%)", y: 10 }, { clipPath: "inset(0% 0% 0% 0%)", y: 0, duration: 0.6, ease: "power3.inOut" }, ev.t);
+              tl.fromTo(ruleSel, { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.45, ease: "power2.out" }, ev.t + 0.3);
+              tl.to([inSel, ruleSel], { opacity: 0, duration: 0.28, ease: "power2.in" }, end - 0.28);
+            } else if (ev.style === "slam") {
+              tl.fromTo(inSel, { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.out" }, ev.t);
+              tl.fromTo(ruleSel, { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.3, ease: "power2.out" }, ev.t + 0.15);
+              tl.to([inSel, ruleSel], { opacity: 0, scale: 0.96, duration: 0.2, ease: "power2.in" }, end - 0.2);
+            } else {
+              // "rise" and "card": soft rise out of blur
+              tl.fromTo(inSel, { opacity: 0, y: 36, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out" }, ev.t);
+              tl.fromTo(ruleSel, { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.45, ease: "power2.out" }, ev.t + 0.2);
+              tl.to(inSel, { opacity: 0, y: -18, filter: "blur(8px)", duration: 0.3, ease: "power2.in" }, end - 0.3);
+              tl.to(ruleSel, { scaleX: 0, opacity: 0, duration: 0.25, ease: "power2.in" }, end - 0.3);
+            }
+            tl.set(sel, { opacity: 0 }, end + 0.001);
+          });
+          window.__timelines["texts"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,79 @@
+{
+ "id": "synth-grill-12s",
+ "title": "Grill pack music, synthesized, 12 s",
+ "file": "grill.wav",
+ "sha256": "06ece0516b84ab57b0eb526d1220faea1ede95c4e4796405c1bf87eef6d621cd",
+ "source": "made by this engine: render_storyboard.py music --pack grill --seconds 12, then the service's loudness pass (48 kHz)",
+ "licence": "own work: synthesized in code, no samples",
+ "proof": null,
+ "made": "the audio is not committed; make it again with the command in source (the sha256 says whether it is the same file)",
+ "length": 12.0,
+ "tempo": 120,
+ "meter": "4/4",
+ "first_beat": 0.0,
+ "bar_starts": [
+  0.0,
+  2.0,
+  4.0,
+  6.0,
+  8.0,
+  10.0
+ ],
+ "drop": 2.0,
+ "sections": [
+  {
+   "name": "intro",
+   "start": 0.0,
+   "end": 2.0
+  },
+  {
+   "name": "main",
+   "start": 2.0,
+   "end": 8.0
+  },
+  {
+   "name": "ending",
+   "start": 8.0,
+   "end": 12.0
+  }
+ ],
+ "loop": [
+  2.0,
+  6.0
+ ],
+ "ending": {
+  "start": 8.0,
+  "hit": 10.5,
+  "end": 12.0
+ },
+ "key": {
+  "tonic": "D",
+  "hz": 73.42
+ },
+ "loudness_lufs": -13.98,
+ "checked": true,
+ "checked_at": "2026-10-28",
+ "note": "Written by hand from the pack's music plan (exact): drums from 0 s, the reed melody from the second bar (the drop), phrase 1 again is the loop, the ending phrase and the tabl on the button (10.5 s) the ending. 'detected' is what the beat tracker found on the same file.",
+ "detected": {
+  "tempo": 119.962,
+  "meter": "4/4",
+  "first_beat": 0.0,
+  "drop": 1.9983,
+  "loop": [
+   1.9983,
+   5.9996
+  ],
+  "ending": {
+   "start": 10.0009,
+   "hit": 10.501,
+   "end": 12.0
+  },
+  "key": {
+   "tonic": "D",
+   "hz": 73.42,
+   "confidence": 0.63
+  },
+  "timing_spread_ms": 3.0,
+  "first_bar": 0.0
+ }
+}

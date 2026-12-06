@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "style": "food",
+  "note": "Long and calm: a three-word kinetic hook, a closeup, a spotlight, another closeup, the overview with four labels, a last spotlight, then the end card.",
+  "scenes": [
+    { "block": "hook", "beats": 7, "style": "kinetic", "words": ["تمن", "دجاج", "ولحم"], "sub": "بصينية وحدة!" },
+    { "block": "closeup", "beats": 6, "focus": "chicken", "callout": true },
+    { "block": "spotlight", "beats": 6, "focus": "rice" },
+    { "block": "closeup", "beats": 5, "focus": "meat", "callout": true },
+    { "block": "overview", "beats": 9, "callouts": ["rice", "chicken", "meat", "raisins"] },
+    { "block": "spotlight", "beats": 6, "focus": "raisins" },
+    { "block": "end_card", "beats": 10, "summary": "تمن  •  دجاج  •  لحم", "cta": "اطلب هسه" }
+  ],
+  "overlays": [{ "type": "title", "text": "صينية الخير" }, { "type": "watermark" }, { "type": "steam" }]
+}

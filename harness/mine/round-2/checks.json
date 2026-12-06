@@ -1,0 +1,177 @@
+{
+ "video": "mine\\round-2\\reel.mp4",
+ "events_json": "mine\\round-2\\events.json",
+ "mode": "events.json + frames",
+ "duration": 15.0,
+ "beats": {
+  "source": "harness list",
+  "bpm": 100.0
+ },
+ "checks": [
+  {
+   "id": "contract",
+   "title": "events.json is there and complete",
+   "status": "pass",
+   "source": "events.json",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "events_true",
+   "title": "events.json matches the text seen in the video",
+   "status": "pass",
+   "source": "events.json against frames (OCR)",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "text_in_frame",
+   "title": "text fully inside the frame",
+   "status": "pass",
+   "source": "events.json + frames (OCR)",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "text_safe",
+   "title": "text inside the top 80% and left 85%",
+   "status": "pass",
+   "source": "events.json + frames (OCR)",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "text_off_dish",
+   "title": "text not over the dish's central area",
+   "status": "pass",
+   "source": "events.json boxes, dish from frames + frames (OCR)",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "on_beat",
+   "title": "every event within 0.05 s of a beat",
+   "status": "pass",
+   "source": "events.json against the beat list + audio against the beat list",
+   "note": "100% of the listed beats carry an audible hit.",
+   "findings": []
+  },
+  {
+   "id": "hard_cuts",
+   "title": "hard cuts only into the end card",
+   "status": "pass",
+   "source": "frames + events.json",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "shot_length",
+   "title": "shots last 4 to 6 s",
+   "status": "pass",
+   "source": "events.json",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "change_every_2s",
+   "title": "a visible change at least every 2 s",
+   "status": "pass",
+   "source": "video_measure.py + events.json",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "audio_peak",
+   "title": "audio peak under -1 dBFS",
+   "status": "pass",
+   "source": "decoded audio",
+   "note": "peak -1.8 dBFS.",
+   "findings": []
+  }
+ ],
+ "failed": [],
+ "not_checked": [],
+ "passed_checks": [
+  "contract",
+  "events_true",
+  "text_in_frame",
+  "text_safe",
+  "text_off_dish",
+  "on_beat",
+  "hard_cuts",
+  "shot_length",
+  "change_every_2s",
+  "audio_peak"
+ ],
+ "n_findings": 0,
+ "ok": true,
+ "text_seen": [
+  {
+   "words": "جوعان؟",
+   "box": [
+    407,
+    322,
+    673,
+    398
+   ],
+   "t0": 0.73,
+   "t1": 1.23
+  },
+  {
+   "words": "دجاج مشوي",
+   "box": [
+    176,
+    294,
+    904,
+    486
+   ],
+   "t0": 2.23,
+   "t1": 3.73
+  },
+  {
+   "words": "بالأدز",
+   "box": [
+    455,
+    522,
+    625,
+    598
+   ],
+   "t0": 3.23,
+   "t1": 3.73
+  },
+  {
+   "words": "طيب ولذيذ",
+   "box": [
+    337,
+    290,
+    745,
+    370
+   ],
+   "t0": 5.23,
+   "t1": 8.23
+  },
+  {
+   "words": "مطعي الفر",
+   "box": [
+    281,
+    232,
+    801,
+    486
+   ],
+   "t0": 12.73,
+   "t1": 14.73
+  },
+  {
+   "words": "اطلب هسه",
+   "box": [
+    345,
+    586,
+    736,
+    655
+   ],
+   "t0": 13.23,
+   "t1": 14.73
+  }
+ ],
+ "ocr": true
+}

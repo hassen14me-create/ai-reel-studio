@@ -1,0 +1,242 @@
+{
+ "video": "~\\reel-harness\\model-runs\\kimi-k2.6-gated\\round-1\\reel.mp4",
+ "events_json": "~\\reel-harness\\model-runs\\kimi-k2.6-gated\\round-1\\events.json",
+ "mode": "events.json + frames",
+ "duration": 15.0,
+ "beats": {
+  "source": "harness list",
+  "bpm": 100.0
+ },
+ "checks": [
+  {
+   "id": "contract",
+   "title": "events.json is there and complete",
+   "status": "pass",
+   "source": "events.json",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "events_true",
+   "title": "events.json matches the text seen in the video",
+   "status": "fail",
+   "source": "events.json against frames (OCR)",
+   "note": "",
+   "findings": [
+    {
+     "check": "events_true",
+     "t": 9.23,
+     "src": "frames",
+     "fix": "The video shows text at x 31 to 1003, y 378 to 506 (9.23 s) that no text entry in events.json covers. The nearest entry is «مطعم الواحة» with x 260, y 219, width 559, height 282, 12.9 to 15 s. Compute x, y, width and height from the picture you really draw (top-left corner = centre minus half the size, at the final scale) and list every string."
+    },
+    {
+     "check": "events_true",
+     "t": 9.23,
+     "src": "frames",
+     "fix": "The video shows text at x 238 to 842, y 303 to 401 (9.23 to 12.23 s) that no text entry in events.json covers. The nearest entry is «مطعم الواحة» with x 260, y 219, width 559, height 282, 12.9 to 15 s. Compute x, y, width and height from the picture you really draw (top-left corner = centre minus half the size, at the final scale) and list every string."
+    }
+   ]
+  },
+  {
+   "id": "text_in_frame",
+   "title": "text fully inside the frame",
+   "status": "pass",
+   "source": "events.json + frames (OCR)",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "text_safe",
+   "title": "text inside the top 80% and left 85%",
+   "status": "fail",
+   "source": "events.json + frames (OCR)",
+   "note": "",
+   "findings": [
+    {
+     "check": "text_safe",
+     "t": 9.23,
+     "src": "frames",
+     "fix": "The text read as «بالأ» (9.23 s) sits in a phone-UI zone: its right end x = 1003 is in the right 15% (x above 918). Make it narrower (it is 972 px wide; at most 838 px fits between x = 40 and x = 918)."
+    }
+   ]
+  },
+  {
+   "id": "text_off_dish",
+   "title": "text not over the dish's central area",
+   "status": "pass",
+   "source": "events.json boxes, dish from frames + frames (OCR)",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "on_beat",
+   "title": "every event within 0.05 s of a beat",
+   "status": "fail",
+   "source": "events.json against the beat list + audio against the beat list",
+   "note": "79% of the listed beats carry an audible hit.",
+   "findings": [
+    {
+     "check": "on_beat",
+     "t": 12.9,
+     "src": "events.json",
+     "fix": "The text «مطعم الواحة» starts at 12.9 s, 0.30 s off the beat. Move it to 12.6 or 13.2 s (every start time must be one of the beats: 0, 0.6, 1.2, 1.8, 2.4, 3, ...)."
+    }
+   ]
+  },
+  {
+   "id": "hard_cuts",
+   "title": "hard cuts only into the end card",
+   "status": "fail",
+   "source": "frames + events.json",
+   "note": "",
+   "findings": [
+    {
+     "check": "hard_cuts",
+     "t": 4.2,
+     "src": "frames",
+     "fix": "Hard cut at 4.2 s (the whole picture changes inside one frame). A hard cut is allowed only into the end card (12.6 s). Keep the tray drawn through the change and hand over around it: move the background, the light or the camera over 0.3 to 0.6 s instead of swapping the whole picture between two frames."
+    },
+    {
+     "check": "hard_cuts",
+     "t": 8.4,
+     "src": "frames",
+     "fix": "Hard cut at 8.4 s (the whole picture changes inside one frame). A hard cut is allowed only into the end card (12.6 s). Keep the tray drawn through the change and hand over around it: move the background, the light or the camera over 0.3 to 0.6 s instead of swapping the whole picture between two frames."
+    }
+   ]
+  },
+  {
+   "id": "shot_length",
+   "title": "shots last 4 to 6 s",
+   "status": "pass",
+   "source": "events.json",
+   "note": "",
+   "findings": []
+  },
+  {
+   "id": "change_every_2s",
+   "title": "a visible change at least every 2 s",
+   "status": "fail",
+   "source": "video_measure.py + events.json",
+   "note": "",
+   "findings": [
+    {
+     "check": "change_every_2s",
+     "t": 4.2,
+     "src": "events.json",
+     "fix": "Nothing new starts between 4.2 and 8.4 s (4.2 s). Something new must start at least every 2 s: add one change (light, background, camera or a text item) on the beat at 6.6 s and list it in events.json."
+    },
+    {
+     "check": "change_every_2s",
+     "t": 8.4,
+     "src": "events.json",
+     "fix": "Nothing new starts between 8.4 and 12.6 s (4.2 s). Something new must start at least every 2 s: add one change (light, background, camera or a text item) on the beat at 10.2 s and list it in events.json."
+    }
+   ]
+  },
+  {
+   "id": "audio_peak",
+   "title": "audio peak under -1 dBFS",
+   "status": "pass",
+   "source": "decoded audio",
+   "note": "peak -2.5 dBFS.",
+   "findings": []
+  }
+ ],
+ "failed": [
+  "events_true",
+  "text_safe",
+  "on_beat",
+  "hard_cuts",
+  "change_every_2s"
+ ],
+ "not_checked": [],
+ "passed_checks": [
+  "contract",
+  "text_in_frame",
+  "text_off_dish",
+  "shot_length",
+  "audio_peak"
+ ],
+ "n_findings": 8,
+ "ok": false,
+ "text_seen": [
+  {
+   "words": "جوعان؟",
+   "box": [
+    182,
+    218,
+    897,
+    464
+   ],
+   "t0": 0.23,
+   "t1": 0.73
+  },
+  {
+   "words": "دجاج مشوي",
+   "box": [
+    168,
+    183,
+    912,
+    377
+   ],
+   "t0": 2.23,
+   "t1": 3.73
+  },
+  {
+   "words": "ـالأرر وبطاطا وبصل مملى",
+   "box": [
+    238,
+    302,
+    859,
+    413
+   ],
+   "t0": 3.23,
+   "t1": 8.23
+  },
+  {
+   "words": "بالأ",
+   "box": [
+    31,
+    378,
+    1003,
+    506
+   ],
+   "t0": 9.23,
+   "t1": 9.23
+  },
+  {
+   "words": "بالأرز وبطاطا وبصل مفلى",
+   "box": [
+    238,
+    303,
+    842,
+    401
+   ],
+   "t0": 9.23,
+   "t1": 12.23
+  },
+  {
+   "words": "مطعي الفر",
+   "box": [
+    267,
+    184,
+    817,
+    456
+   ],
+   "t0": 13.23,
+   "t1": 14.73
+  },
+  {
+   "words": "اطلب هسه",
+   "box": [
+    369,
+    512,
+    711,
+    572
+   ],
+   "t0": 13.23,
+   "t1": 14.73
+  }
+ ],
+ "ocr": true
+}

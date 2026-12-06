@@ -1,0 +1,13 @@
+{
+  "about": "Hand-written analysis of the reference dish photo (rice, chicken and meat tray, Gemini-enhanced, 1375x1376). Stands in for the vision step: the same fields it will return. Pixel coordinates of the photo as sent; point = where a callout's dot sits, focus = where the camera centres for a closeup (defaults to point).",
+  "size": [1375, 1376],
+  "extend": { "top_band": [0, 160], "bottom_start": 1160 },
+  "plate": { "focus": [687.5, 688] },
+  "steam": [700, 560],
+  "items": [
+    { "id": "chicken", "name": "دجاج محمّر", "point": [770, 610], "focus": [720, 586] },
+    { "id": "meat", "name": "لحم", "point": [900, 420], "focus": [900, 431] },
+    { "id": "rice", "name": "تمن بالشعرية", "point": [520, 1010], "focus": [560, 900] },
+    { "id": "raisins", "name": "زبيب", "point": [970, 980] }
+  ]
+}

@@ -1,0 +1,773 @@
+{
+  "id": "v4IS8mBhovVcG6SA",
+  "name": "RS fal Image",
+  "nodes": [
+    {
+      "id": "bbe8561f-bb25-6eef-acdd-22b6080647fa",
+      "name": "In",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "3e4fd31d-a180-b3d8-bea8-587dd3cc1381",
+      "name": "Ctx",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO exec_context (execution_id, workflow, shop_id, order_id) VALUES ($1, $2, $3::uuid, $4::uuid)\nON CONFLICT (execution_id) DO UPDATE SET shop_id = COALESCE(EXCLUDED.shop_id, exec_context.shop_id), order_id = COALESCE(EXCLUDED.order_id, exec_context.order_id)",
+        "options": {
+          "queryReplacement": "={{ [$execution.id, $workflow.name, $json.shop_id, $json.order_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "4373f889-4a1a-2ed1-59a0-9a268c005226",
+      "name": "Reserve",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH s AS (SELECT fal_daily_cap AS cap FROM shops WHERE id = $1::uuid),\nused AS (SELECT count(*) AS n FROM cost_log WHERE shop_id = $1::uuid AND provider = 'fal' AND created_at >= (date_trunc('day', now() AT TIME ZONE 'Asia/Baghdad') AT TIME ZONE 'Asia/Baghdad')),\nins AS (INSERT INTO cost_log (order_id, shop_id, step, provider, model, cost, endpoint, estimated)\n  SELECT $2::uuid, $1::uuid, $3::text, 'fal', 'alibaba/qwen-image-3/edit', 0, 'alibaba/qwen-image-3/edit', true FROM s, used WHERE used.n < s.cap RETURNING id)\nSELECT (SELECT id FROM ins) AS reservation_id, (SELECT n FROM used) AS used, (SELECT cap FROM s) AS cap",
+        "options": {
+          "queryReplacement": "={{ [$('In').first().json.shop_id, $('In').first().json.order_id, $('In').first().json.step] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "058f506b-5cf1-735a-ee5a-0e070abbaf60",
+      "name": "Reserved",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "22c5e606-6e25-98ec-8218-8bc19c034cb0",
+              "leftValue": "={{ !!($json.reservation_id) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5180dbdd-2bec-ac95-10b5-230385ec7e2f",
+      "name": "Capped",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// The shop's daily limit of image calls is used (RS Reserve said no): nothing was sent to fal. RS Images treats it like a failed image, which has a free backup look.\nconst r = $('Reserve').first().json;\nreturn [{ json: { ...$('In').first().json, ok: false, capped: true, reason: `daily limit of image calls reached (${r.used} of ${r.cap})` } }];\n"
+      }
+    },
+    {
+      "id": "77f23c2a-d3f7-849d-5b16-9190ccc8883f",
+      "name": "Refs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        170
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Local files are not public, so they go to fal as data URIs. URLs (a scene image fal made) go as they are.\nconst j = $('In').first().json;\nreturn j.refs.filter((r) => r.path).map((r) => ({ json: { abs: `<PROJECT_ROOT>/render-service/data/media/${r.path}` } }));\n"
+      }
+    },
+    {
+      "id": "27fb7353-b98d-d30c-ec2f-28499cf1ad1d",
+      "name": "Read Refs",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "={{ $json.abs }}",
+        "options": {
+          "dataPropertyName": "data"
+        }
+      }
+    },
+    {
+      "id": "5fa324e0-49ad-eda6-1d39-d5aca52ee8f1",
+      "name": "To Base64",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        0
+      ],
+      "parameters": {
+        "operation": "binaryToPropery",
+        "binaryPropertyName": "data",
+        "destinationKey": "b64",
+        "options": {}
+      }
+    },
+    {
+      "id": "2fc566f7-b2bf-5006-ca28-5eaec5d228e8",
+      "name": "Body",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// 1088 x 1920, not 1080: the model makes sizes in steps of 16, so it answered a request for 1080 with 1072 px, and the video engine's zoom needs 1080 or more\n// (a picture 1072 wide was refused: \"zoom: 1.0-1.44 for this photo\"). 1088 is the smallest width of 1080 or more the model can make; the height is 1920.\nconst j = $('In').first().json;\nconst data = $input.all().map((i) => `data:image/jpeg;base64,${i.json.b64}`);\nlet n = 0;\nconst image_urls = j.refs.map((r) => (r.path ? data[n++] : r.url));\nreturn [{ json: { body: { prompt: j.prompt, image_urls, image_size: { width: 1088, height: 1920 }, num_images: 1, output_format: 'jpeg', enable_prompt_expansion: false } } }];\n"
+      }
+    },
+    {
+      "id": "41abca14-c252-1a37-b8e4-32b0407bcf70",
+      "name": "Submit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        2080,
+        0
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://queue.fal.run/alibaba/qwen-image-3/edit",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "unOtGzE4VK3qlYaF",
+          "name": "RS fal"
+        }
+      }
+    },
+    {
+      "id": "70afe9e9-e27c-b059-1f5f-6635fc3a26e3",
+      "name": "Wait",
+      "webhookId": "53719247-639e-221d-2b60-457f731c4685",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2340,
+        0
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 6,
+        "unit": "seconds"
+      }
+    },
+    {
+      "id": "436abb4e-39a2-6bd0-858a-600f9949cafa",
+      "name": "Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        2600,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Submit').first().json.status_url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "unOtGzE4VK3qlYaF",
+          "name": "RS fal"
+        }
+      }
+    },
+    {
+      "id": "ad8ab4df-3bbe-6517-95a8-1dfb7422f90a",
+      "name": "Poll Decide",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "const st = $input.first().json.status;\nconst tries = $runIndex + 1;\nconst go = st === 'COMPLETED' ? 'done' : st === 'FAILED' || st === 'ERROR' ? 'fail' : tries >= 40 ? 'fail' : 'wait';\nreturn [{ json: { go, status: st ?? null, tries } }];\n"
+      }
+    },
+    {
+      "id": "69a5cbce-37da-6b97-031f-7425a0ce9c6d",
+      "name": "Poll Route",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        3120,
+        0
+      ],
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "renameOutput": true,
+              "outputKey": "done",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "ea9fbe14-7db8-fdf8-4449-9db5068fcd68",
+                    "leftValue": "={{ $json.go }}",
+                    "rightValue": "done",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "fail",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "b86f9d70-1ca6-5b63-3873-4df5ad205614",
+                    "leftValue": "={{ $json.go }}",
+                    "rightValue": "fail",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "wait",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "loose",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "7f4b52ef-f0f6-0067-eb87-d3f50be5088a",
+                    "leftValue": "={{ $json.go }}",
+                    "rightValue": "wait",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5ffbe391-4f56-420a-e52d-1baaa49dd5f0",
+      "name": "Result",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        3380,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $('Submit').first().json.response_url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "unOtGzE4VK3qlYaF",
+          "name": "RS fal"
+        }
+      }
+    },
+    {
+      "id": "2dba6310-8085-feea-0e20-6e6e253068c3",
+      "name": "Download",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "onError": "continueErrorOutput",
+      "position": [
+        3640,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.images[0].url }}",
+        "options": {
+          "timeout": 60000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "0d0246b1-660b-7d0e-c5e2-e5d1a1ebd360",
+      "name": "Write Image",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        3900,
+        0
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "=<PROJECT_ROOT>/render-service/data/media/{{ $('In').first().json.out }}",
+        "dataPropertyName": "data",
+        "options": {}
+      }
+    },
+    {
+      "id": "3c6264a4-a701-567f-903d-70b414e93e21",
+      "name": "Save Image",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        4160,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH p AS (INSERT INTO photos (shop_id, order_id, file_path, kind, scene, angle, source_photo_id, generation, public_url)\n    VALUES ($1::uuid, $2::uuid, $3, $4, $5, $6, $7::uuid, $8::int, $9) RETURNING id),\nc AS (UPDATE cost_log SET cost = 0.075, request_id = $10 WHERE id = $11::uuid RETURNING id)\nSELECT p.id FROM p, c",
+        "options": {
+          "queryReplacement": "={{ [$('In').first().json.shop_id, $('In').first().json.order_id, $('In').first().json.out, $('In').first().json.kind, $('In').first().json.scene, $('In').first().json.angle ?? null, $('In').first().json.source_photo_id, $('In').first().json.generation, $('Result').first().json.images[0].url, $('Submit').first().json.request_id, $('Reserve').first().json.reservation_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "5ab47f1b-6da9-e8ae-0405-8fdb1de01aee",
+      "name": "Done",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4420,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "const j = $('In').first().json;\nreturn [{ json: { ...j, ok: true, id: $input.first().json.id, rel: j.out, url: $('Result').first().json.images[0].url } }];\n"
+      }
+    },
+    {
+      "id": "456c1e42-5924-3d7b-ec34-870a501148cc",
+      "name": "Fail Facts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        170
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "const j = $input.first().json;\nconst message = String(j.error?.message ?? j.error ?? j.detail ?? (j.status ? `fal status ${j.status} after ${j.tries} checks` : 'fal call failed')).slice(0, 500);\nreturn [{ json: { message } }];\n"
+      }
+    },
+    {
+      "id": "91b6926e-9f9c-775d-f8b5-f8940849bb73",
+      "name": "Log Fail",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "position": [
+        2600,
+        170
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO error_log (workflow, execution_id, shop_id, order_id, level, message) VALUES ('RS fal Image', $3, $1::uuid, $2::uuid, 'fal', $4)",
+        "options": {
+          "queryReplacement": "={{ [$('In').first().json.shop_id, $('In').first().json.order_id, $execution.id, $json.message] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "e9af6f5b-f339-9565-4065-70e606b229b5",
+      "name": "Failed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        170
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { ...$('In').first().json, ok: false, reason: $('Fail Facts').first().json.message } }];\n"
+      }
+    }
+  ],
+  "connections": {
+    "In": {
+      "main": [
+        [
+          {
+            "node": "Ctx",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ctx": {
+      "main": [
+        [
+          {
+            "node": "Reserve",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reserve": {
+      "main": [
+        [
+          {
+            "node": "Reserved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reserved": {
+      "main": [
+        [
+          {
+            "node": "Refs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Capped",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Refs": {
+      "main": [
+        [
+          {
+            "node": "Read Refs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Refs": {
+      "main": [
+        [
+          {
+            "node": "To Base64",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "To Base64": {
+      "main": [
+        [
+          {
+            "node": "Body",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Body": {
+      "main": [
+        [
+          {
+            "node": "Submit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Submit": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fail Facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Status": {
+      "main": [
+        [
+          {
+            "node": "Poll Decide",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll Decide": {
+      "main": [
+        [
+          {
+            "node": "Poll Route",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Poll Route": {
+      "main": [
+        [
+          {
+            "node": "Result",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fail Facts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Result": {
+      "main": [
+        [
+          {
+            "node": "Download",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fail Facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download": {
+      "main": [
+        [
+          {
+            "node": "Write Image",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fail Facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Write Image": {
+      "main": [
+        [
+          {
+            "node": "Save Image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Image": {
+      "main": [
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fail Facts": {
+      "main": [
+        [
+          {
+            "node": "Log Fail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Fail": {
+      "main": [
+        [
+          {
+            "node": "Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true,
+    "errorWorkflow": "Gg2VnHKXqL3SMnB0"
+  }
+}

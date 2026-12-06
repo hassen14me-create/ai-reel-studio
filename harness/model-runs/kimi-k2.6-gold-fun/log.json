@@ -1,0 +1,347 @@
+{
+ "model": "moonshotai/kimi-k2.6",
+ "brief_model": "moonshotai/kimi-k2.6",
+ "started": "2026-11-14 17:41:59",
+ "cap_usd": 0.3,
+ "max_rounds": 3,
+ "vision_model": "qwen/qwen3-vl-235b-a22b-instruct",
+ "dish_ar": "دجاج مشوي بالأرز",
+ "dish_en": "grilled chicken with rice, with potatoes, peas and fried onion",
+ "shop_ar": "مطعم الواحة",
+ "mood": "fun",
+ "photos": {
+  "top": "~\\reel-harness\\assets\\top.jpg",
+  "scene": "~\\reel-harness\\assets\\scene.jpg",
+  "side": "~\\reel-harness\\assets\\side.jpg"
+ },
+ "brief": {
+  "model": "moonshotai/kimi-k2.6",
+  "attempts": [
+   {
+    "usd": 0.00105,
+    "secs": 13.6,
+    "finish": "stop",
+    "words": 156,
+    "prompt_tokens": 583,
+    "completion_tokens": 299,
+    "reasoning_tokens": 0
+   }
+  ],
+  "usd": 0.00105,
+  "secs": 13.6,
+  "words": 156,
+  "text": "**Mood:** Irresistible fun—sizzling energy, friends leaning in, fingers reaching for the best piece. Upbeat, unapologetically Iraqi.\n\n**Photos:** Top = the reveal, whole tray spinning in like a prize; Scene = the drool moment, steam and gloss; Side = the close-up hook, crispy skin crunch, rice grains jumping.\n\n**Palette:** `#1A1A1A` (deep background, makes food explode), `#C75B12` (accent, grilled skin glow), `#F4E4BC` (text, warm rice tone), `#4A7C2A` (glow, pea freshness), `#FFFFFF` (marble trim, clean bounce).\n\n**Highlight:** Viewer's eye: glistening caramelized chicken skin, scattered fried onions catching light, golden rice clumps. On-screen: دجاج مشوي ← الأرز ← والخير كله\n\n**Story:**\nBeat 1: Top photo snaps in with hard zoom—whole tray dominates screen, no words yet, just sizzle anticipation.\nBeat 2: Scene photo glides up, rice grains detach and float 3D, دجاج مشوي slams center with wobble, flavor particles burst.\nBeat 3: Side photo rushes forward, crunch freeze-frame, والخير كله drops, مطعم الواحة locks bottom with pulsing \"تابعونا\" above it."
+ },
+ "rounds": [
+  {
+   "round": 1,
+   "kind": "first",
+   "usage": {
+    "prompt_tokens": 25489,
+    "completion_tokens": 10776,
+    "reasoning_tokens": 0
+   },
+   "usage_raw": {
+    "prompt_tokens": 25489,
+    "completion_tokens": 10776,
+    "total_tokens": 36265,
+    "cost": 0.0607629665,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0607629665,
+     "upstream_inference_prompt_cost": 0.0203529665,
+     "upstream_inference_completions_cost": 0.04041
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "model_usd": 0.1081,
+   "model_secs": 392.4,
+   "finish": "stop",
+   "max_tokens": 24000,
+   "code_chars": 27944,
+   "smoke": [
+    {
+     "attempt": 1,
+     "ok": false,
+     "problem": "`python render.py --job job.json --smoke` exited with code 1.",
+     "secs": 7.7
+    },
+    {
+     "attempt": 2,
+     "ok": false,
+     "problem": "`python render.py --job job.json --smoke` exited with code 1.",
+     "secs": 6.3
+    },
+    {
+     "attempt": 3,
+     "ok": false,
+     "problem": "`python render.py --job job.json --smoke` exited with code 1.",
+     "secs": 6.4
+    }
+   ],
+   "smoke_fixes": 2,
+   "result": "smoke test failed: `python render.py --job job.json --smoke` exited with code 1."
+  },
+  {
+   "round": 2,
+   "kind": "error-fix",
+   "usage": {
+    "prompt_tokens": 36237,
+    "completion_tokens": 10354,
+    "reasoning_tokens": 0
+   },
+   "usage_raw": {
+    "prompt_tokens": 36237,
+    "completion_tokens": 10354,
+    "total_tokens": 46591,
+    "cost": 0.022879148,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 25365,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.022879148,
+     "upstream_inference_prompt_cost": 0.005898588,
+     "upstream_inference_completions_cost": 0.01698056
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "model_usd": 0.04911,
+   "model_secs": 298.5,
+   "finish": "stop",
+   "max_tokens": 24000,
+   "code_chars": 28019,
+   "smoke": [
+    {
+     "attempt": 1,
+     "ok": false,
+     "problem": "`python render.py --job job.json --smoke` exited with code 1.",
+     "secs": 6.3
+    },
+    {
+     "attempt": 2,
+     "ok": true,
+     "problem": "",
+     "secs": 8.9
+    }
+   ],
+   "smoke_fixes": 1,
+   "render_secs": 7.4,
+   "render_wait_secs": 0.0,
+   "exit": 1,
+   "result": "failed: the script exited with code 1"
+  },
+  {
+   "round": 3,
+   "kind": "error-fix",
+   "usage": {
+    "prompt_tokens": 36171,
+    "completion_tokens": 10456,
+    "reasoning_tokens": 0
+   },
+   "usage_raw": {
+    "prompt_tokens": 36171,
+    "completion_tokens": 10456,
+    "total_tokens": 46627,
+    "cost": 0.0236212316,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 23511,
+     "cache_write_tokens": 0,
+     "audio_tokens": 0,
+     "video_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.0236212316,
+     "upstream_inference_prompt_cost": 0.0064733916,
+     "upstream_inference_completions_cost": 0.01714784
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 0,
+     "audio_tokens": 0
+    }
+   },
+   "model_usd": 0.04865,
+   "model_secs": 283.1,
+   "finish": "stop",
+   "max_tokens": 19111,
+   "code_chars": 28042,
+   "smoke": [
+    {
+     "attempt": 1,
+     "ok": false,
+     "problem": "`python render.py --job job.json --smoke` exited with code 1.",
+     "secs": 6.1
+    },
+    {
+     "attempt": 2,
+     "ok": true,
+     "problem": "",
+     "secs": 9.0
+    }
+   ],
+   "smoke_fixes": 1,
+   "render_secs": 243.0,
+   "render_wait_secs": 0.0,
+   "exit": 0,
+   "video": {
+    "bytes": 25852717,
+    "width": 1080,
+    "height": 1920,
+    "codec": "h264",
+    "pix_fmt": "yuv420p",
+    "fps": "30/1",
+    "duration": 15.0,
+    "has_audio": true,
+    "video_duration": 15.0,
+    "mean_volume_db": -21.9,
+    "max_volume_db": -3.8
+   },
+   "result": "ok",
+   "checks": {
+    "ok": false,
+    "failed": [
+     "events_true",
+     "text_in_frame",
+     "text_safe",
+     "text_off_dish",
+     "on_beat",
+     "hard_cuts",
+     "change_every_2s"
+    ],
+    "not_checked": [],
+    "n_findings": 335,
+    "mode": "events.json + frames"
+   }
+  }
+ ],
+ "stop_reason": "max rounds reached",
+ "final_video": "round-3/reel.mp4 (copied to final.mp4)",
+ "vision": true,
+ "price_in_per_mtok": 0.65,
+ "price_out_per_mtok": 3.41,
+ "describe_usd": 0.001062,
+ "total_usd": 0.20797,
+ "cost_items": [
+  {
+   "label": "describe photos",
+   "usd": 0.001062,
+   "estimated": false
+  },
+  {
+   "label": "brief",
+   "usd": 0.00105,
+   "estimated": false
+  },
+  {
+   "label": "round 1 code",
+   "usd": 0.060763,
+   "estimated": false
+  },
+  {
+   "label": "round 1 code (smoke fix 1)",
+   "usd": 0.023682,
+   "estimated": false
+  },
+  {
+   "label": "round 1 code (smoke fix 2)",
+   "usd": 0.023661,
+   "estimated": false
+  },
+  {
+   "label": "round 2 code",
+   "usd": 0.022879,
+   "estimated": false
+  },
+  {
+   "label": "round 2 code (smoke fix 1)",
+   "usd": 0.026226,
+   "estimated": false
+  },
+  {
+   "label": "round 3 code",
+   "usd": 0.023621,
+   "estimated": false
+  },
+  {
+   "label": "round 3 code (smoke fix 1)",
+   "usd": 0.02503,
+   "estimated": false
+  }
+ ],
+ "cost_by_kind": {
+  "describe": 0.00106,
+  "brief": 0.00105,
+  "code": 0.20586,
+  "other": 0.0
+ },
+ "example": {
+  "dir": "~\\reel-harness\\gold",
+  "chars": 51001,
+  "prompt_chars": 62690,
+  "first_300": "# The example: the studio's gold reel\nRECIPE.md and the render code below (reel.py, music.py) made a 15 s, 9:16 dish reel whose quality is the bar for every new reel. They show the quality and the techniques that work on this machine. Read them first.\n\n# RECIPE.md\n# RECIPE: the 15 s, 9:16 dish reel "
+ },
+ "reasoning": "off",
+ "beats": {
+  "bpm": 100,
+  "beat_s": 0.6,
+  "layout": [
+   [
+    0.0,
+    4.2,
+    8.4
+   ],
+   12.6
+  ],
+  "smoke_times": [
+   0.6,
+   4.8,
+   9.0,
+   13.2,
+   14.4
+  ]
+ },
+ "final_round": 3,
+ "summary": {
+  "rounds_used": 3,
+  "total_usd": 0.208,
+  "cost_by_kind": {
+   "describe": 0.00106,
+   "brief": 0.00105,
+   "code": 0.20586,
+   "other": 0.0
+  },
+  "render_secs_per_round": [
+   null,
+   7.4,
+   243.0
+  ],
+  "final_render_secs": 243.0,
+  "valid_videos": 1,
+  "has_final": true,
+  "final_checks": "fail: events_true, text_in_frame, text_safe, text_off_dish, on_beat, hard_cuts, change_every_2s",
+  "checks_by_round": {
+   "3": "events_true,text_in_frame,text_safe,text_off_dish,on_beat,hard_cuts,change_every_2s"
+  },
+  "brief_words": 156
+ },
+ "telegram": "sent: message 67, 0 s, 25852717 bytes"
+}

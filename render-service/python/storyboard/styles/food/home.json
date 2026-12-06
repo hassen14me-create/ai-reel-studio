@@ -1,0 +1,73 @@
+{
+  "name": "home",
+  "about": "Home cooking: the reference reel's look. Dark red-brown and gold, Lalezar + Tajawal, star pattern, line-drawn house; darbuka in maqsum + oud in maqam Hijaz on D, 100 bpm.",
+  "fonts": { "display": "Lalezar-Regular.ttf", "body": "Tajawal-ExtraBold.ttf", "script": "ArefRuqaa-Bold.ttf" },
+  "palette": {
+    "cream": "#FFF4E0", "gold": "#F6B94A", "dark": "#4A140E", "deep": "#2A0A07", "shade": "#1A0603", "ring": "#3A0E09",
+    "tint": "#4A120C", "pattern": "#F6C25B", "particle": "#F7B84B", "sheen": "#FFF6DA", "steam": "#FFFFFF",
+    "button_top": "#FFD27A", "button_bottom": "#F2A532", "text_shadow": "#190503", "leak": "#FFC27A"
+  },
+  "accents": [
+    { "id": "gold", "about": "the reference's gold", "palette": {} },
+    { "id": "saffron", "about": "saffron orange",
+      "palette": { "gold": "#F79A3E", "pattern": "#F7A85A", "particle": "#F8A04E", "sheen": "#FFF0DC", "button_top": "#FFBE78", "button_bottom": "#EC7A2C" } }
+  ],
+  "pattern": "stars",
+  "particles": "dust",
+  "emblem": "house",
+  "end_cards": ["stack", "panel", "arch"],
+  "blocks": ["closeup", "overview", "spotlight", "punch", "split", "list", "price"],
+  "hooks": ["pop", "kinetic", "calligraphy", "phrase"],
+  "labels": ["pill", "bar"],
+  "moves": ["push", "pull", "drift", "tilt", "focus"],
+  "transitions": ["move", "dip", "arch", "push"],
+  "prices": ["drop", "slam"],
+  "transition_len": { "dip": 0.5, "arch": 0.6, "push": 0.45 },
+  "rules": { "min_beats": 4, "max_beats": 12, "calm_after_fast": 1.5, "max_flashes": 4 },
+
+  "music": {
+    "bpm": 100, "start": 0.25, "tail": 1.1, "pattern": ["D", "T", null, "T", "D", null, "T", null],
+    "doum_gain": 0.9, "tek_gain": 0.32, "ghost_gain": 0.12,
+    "notes": { "D3": 146.83, "A3": 220.0, "D4": 293.66, "Eb4": 311.13, "F#4": 369.99, "G4": 392.0, "A4": 440.0, "Bb4": 466.16, "C5": 523.25, "D5": 587.33 },
+    "phrases": [
+      ["A4", "G4", "F#4", "Eb4", "D4", null, "F#4", "G4", "A4", "Bb4", "A4", "G4", "F#4", null, null, null],
+      ["D4", "Eb4", "F#4", "G4", "A4", null, "C5", "Bb4", "A4", "G4", "F#4", "Eb4", "D4", null, null, null]
+    ],
+    "melody": { "len": 1.0, "bright": 0.55, "gain": 0.38, "stop_before_end_card": 0.1 },
+    "drone": { "note": "D3", "every": 2.4, "len": 2.2, "bright": 0.3, "gain": 0.3 },
+    "ending": { "notes": ["A4", "Bb4", "A4", "G4", "F#4", "Eb4", "D4"], "every": 0.15, "len": 1.4, "bright": 0.55, "gain": 0.36 },
+    "final": [{ "note": "D3", "before_button": 0.15, "len": 2.5, "bright": 0.3, "gain": 0.35 }, { "note": "D4", "before_button": 0, "len": 2.5, "bright": 0.5, "gain": 0.3 }],
+    "button_doum": 1.0,
+    "master": { "drive": 1.1, "fade_in": 0.05, "fade_out": 0.7, "peak": 0.89 }
+  },
+
+  "sfx": {
+    "hook_word": { "sound": "pop", "f0": 1100, "f1": 260, "gain": 0.5 },
+    "hook_sub": { "sound": "whoosh", "len": 0.4, "gain": 0.3, "offset": -0.05 },
+    "hook_exit": { "sound": "whoosh", "len": 0.6, "gain": 0.45, "offset": -0.05 },
+    "title": { "sound": "pop", "f0": 900, "f1": 300, "gain": 0.3 },
+    "callout": { "sound": "pop", "f0": 800, "f1": 250, "gain": 0.4 },
+    "callout_group": { "sound": "pop", "f0": 850, "f0_step": 60, "f1": 260, "gain": 0.38 },
+    "camera_pan": { "sound": "whoosh", "len": 0.6, "gain": 0.35, "offset": 0.05, "min_move": 60 },
+    "camera_pull": { "sound": "whoosh", "len": 0.9, "gain": 0.45, "offset": 0, "min_zoom_out": 0.3 },
+    "end_card": { "sound": "whoosh", "len": 0.8, "up": false, "gain": 0.4 },
+    "name": { "sound": "bell", "freqs": [587.33, 739.99, 880.0], "gain": 0.35 },
+    "sheen": { "sound": "bell", "freqs": [1174.66, 1479.98], "gain": 0.18 },
+    "phone": { "sound": "pop", "f0": 1000, "f1": 300, "gain": 0.45 },
+    "location": { "sound": "pop", "f0": 900, "f1": 280, "gain": 0.4 },
+    "button": { "sound": "pop", "f0": 1200, "f1": 400, "gain": 0.5 },
+    "punch": { "sound": "hit", "f0": 120, "f1": 50, "len": 0.32, "noise": 0.35, "gain": 0.75 },
+    "spotlight": { "sound": "bell", "freqs": [440.0, 587.33], "gain": 0.22 },
+    "stamp": { "sound": "hit", "f0": 140, "f1": 55, "len": 0.3, "noise": 0.5, "gain": 0.7 },
+    "script": { "sound": "whoosh", "len": 1.0, "gain": 0.28 },
+    "list_line": { "sound": "pop", "f0": 950, "f1": 300, "gain": 0.32 },
+    "price_badge": { "sound": "pop", "f0": 700, "f1": 220, "gain": 0.45 },
+    "price_digit": { "sound": "pop", "f0": 1300, "f1": 500, "gain": 0.22 },
+    "ribbon": { "sound": "whoosh", "len": 0.5, "gain": 0.32 },
+    "split": { "sound": "whoosh", "len": 0.4, "gain": 0.26 },
+    "focus": { "sound": "bell", "freqs": [880.0, 1174.66], "gain": 0.16 },
+    "t_dip": { "sound": "whoosh", "len": 0.7, "up": false, "gain": 0.3 },
+    "t_arch": { "sound": "whoosh", "len": 0.7, "gain": 0.34 },
+    "t_push": { "sound": "whoosh", "len": 0.5, "gain": 0.38 }
+  }
+}

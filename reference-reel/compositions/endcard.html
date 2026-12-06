@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <title>End card</title>
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face {
+          font-family: "Amiri";
+          src: url("assets/fonts/Amiri-Bold.ttf") format("truetype");
+          font-weight: 700;
+          font-style: normal;
+        }
+        @font-face {
+          font-family: "Readex Pro";
+          src: url("assets/fonts/ReadexPro-VF.ttf") format("truetype");
+          font-weight: 160 700;
+          font-style: normal;
+        }
+        #root {
+          position: absolute;
+          inset: 0;
+          pointer-events: none;
+        }
+        #ec-scrim {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+            180deg,
+            rgba(10, 8, 6, 0.82) 0%,
+            rgba(10, 8, 6, 0.6) 34%,
+            rgba(10, 8, 6, 0.18) 55%,
+            rgba(10, 8, 6, 0) 66%
+          );
+        }
+        #ec-lockup {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 400px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        #ec-title {
+          display: flex;
+          flex-direction: row;
+          gap: 34px;
+          filter: drop-shadow(0 8px 26px rgba(0, 0, 0, 0.55));
+        }
+        /* Metallic gold lettering: a fixed gold ramp plus one moving sheen band. */
+        #ec-title .ec-word {
+          --sheen: -40%;
+          display: block;
+          font-family: "Amiri", serif;
+          font-weight: 700;
+          font-size: 176px;
+          line-height: 1.45;
+          color: #e3c27a;
+          background-image:
+            linear-gradient(
+              112deg,
+              transparent calc(var(--sheen) - 14%),
+              rgba(255, 249, 230, 0.95) var(--sheen),
+              transparent calc(var(--sheen) + 14%)
+            ),
+            linear-gradient(176deg, #f1dca4 8%, #c9a35b 48%, #8a652a 96%);
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+        }
+        #ec-rule {
+          width: 240px;
+          height: 3px;
+          margin-top: 4px;
+          background: #c9a35b;
+          border-radius: 2px;
+        }
+        #ec-cta {
+          margin-top: 34px;
+          font-family: "Readex Pro", sans-serif;
+          font-weight: 300;
+          font-size: 56px;
+          line-height: 1.3;
+          color: #f3ece0;
+          text-shadow: 0 4px 22px rgba(0, 0, 0, 0.6);
+        }
+      </style>
+
+      <div id="root" data-composition-id="endcard" data-width="1080" data-height="1920">
+        <div id="ec-scrim"></div>
+        <div id="ec-lockup">
+          <div id="ec-title" lang="ar" dir="rtl">
+            <span class="ec-word" id="ec-w1">امشِ</span>
+            <span class="ec-word" id="ec-w2">بثقة</span>
+          </div>
+          <div id="ec-rule"></div>
+          <div id="ec-cta" lang="ar" dir="rtl">اطلب الآن</div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          // Local time: host starts at 14.00 s in the reel.
+          const tl = gsap.timeline({ paused: true });
+          tl.fromTo("#ec-scrim", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power1.out" }, 0);
+          // RTL: the first word (on the right) lands first
+          tl.fromTo("#ec-w1", { opacity: 0, y: 44, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 0.05);
+          tl.fromTo("#ec-w2", { opacity: 0, y: 44, filter: "blur(16px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 0.2);
+          tl.fromTo("#ec-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.inOut" }, 0.6);
+          tl.fromTo("#ec-cta", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 1.0);
+          // the gold sheen crosses the line on the resolving chord (16.0 s in the reel)
+          tl.fromTo(".ec-word", { "--sheen": "-40%" }, { "--sheen": "140%", duration: 1.2, ease: "power2.inOut", stagger: 0.12 }, 1.9);
+          window.__timelines["endcard"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

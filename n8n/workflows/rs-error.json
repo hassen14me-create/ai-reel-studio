@@ -1,0 +1,353 @@
+{
+  "id": "Gg2VnHKXqL3SMnB0",
+  "name": "RS Error",
+  "nodes": [
+    {
+      "id": "c8c647c2-b73f-d5e7-8c32-f12e633c5c08",
+      "name": "Error In",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "e9c3a2df-3e0f-1ba5-d1a2-96ade95213a6",
+      "name": "Facts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "const j = $input.first().json;\nconst x = j.execution || {};\nconst e = x.error ?? j.trigger?.error ?? {};\n// n8n's message is often general (\"Bad request\"); the description is the service's own reason (\"chat not found\")\nconst message = [e.message ?? 'unknown error', e.description].filter(Boolean).join(': ');\nreturn [{ json: {\n  workflow: j.workflow?.name ?? 'unknown', execution_id: String(x.id ?? ''), node: x.lastNodeExecuted ?? x.error?.node?.name ?? null,\n  message: message.slice(0, 800),\n} }];\n"
+      }
+    },
+    {
+      "id": "c782fba7-6d0d-da23-9daf-af7e3b07decd",
+      "name": "Who",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT c.shop_id, c.order_id, s.channel, s.external_id, s.language\nFROM exec_context c LEFT JOIN shops s ON s.id = c.shop_id WHERE c.execution_id = $1",
+        "options": {
+          "queryReplacement": "={{ [$json.execution_id] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "82234df7-f0f1-d8ef-e4fc-dc537c3cb9f1",
+      "name": "Log Error",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO error_log (workflow, execution_id, shop_id, order_id, level, message) VALUES ($1, $2, $3::uuid, $4::uuid, 'error', $5)",
+        "options": {
+          "queryReplacement": "={{ [$('Facts').first().json.workflow, $('Facts').first().json.execution_id, $json.shop_id ?? null, $json.order_id ?? null, $('Facts').first().json.message] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "6c17cb2c-400a-1f0c-1cd9-bdb2b90122d7",
+      "name": "Dedupe",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput",
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO error_dedupe (key, at) VALUES ($1, now())\nON CONFLICT (key) DO UPDATE SET at = now() WHERE error_dedupe.at < now() - interval '2 minutes' RETURNING key",
+        "options": {
+          "queryReplacement": "={{ [$('Who').first().json.shop_id ? 'shop:' + $('Who').first().json.shop_id : 'text:' + $('Facts').first().json.message.slice(0, 200)] }}"
+        }
+      },
+      "credentials": {
+        "postgres": {
+          "id": "u7wzFFQ4cKDSJ2xS",
+          "name": "RS Supabase"
+        }
+      }
+    },
+    {
+      "id": "6a37593f-b89f-73af-afff-c8a12518b4fc",
+      "name": "Plan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {
+        "language": "javaScript",
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Hassan gets the error, once per failure (see Dedupe in RS Error). The shop only ever gets the polite line, and never the error's text.\n// What the code itself says to a shop (the agent writes everything else). Keys are the shop's language: ar-iq Iraqi, ar other Arabic, en English.\nconst STRINGS = {\n  'ar-iq': {\n    card: 'هذي الصور. أسوي الفيديو؟', make_it: 'سويه', change: 'أغير شي', approve: 'تمام، عجبني',\n    making: 'تمام، دا أسوي الفيديو هسه. من يخلص أدزه إلك هنا.', busy: 'الفيديو دا ينسوى هسه، من يخلص أدزه إلك هنا.',\n    video_ready: 'خلص الفيديو. شوفه وكلي شرايك.', delivered: 'عاشت إيدك، وصل الفيديو. أي وقت تريد غيره دز الصور.',\n    error: 'صار عندنا خلل بسيط ودا نصلحه هسه. راح أرجعلك من يخلص.',\n    blocked: 'هذا البوت مو متاح لحسابك هسه. تواصل ويانا حتى نفعّله إلك.',\n  },\n  ar: {\n    card: 'هذه الصور. هل أبدأ بتجهيز الفيديو؟', make_it: 'ابدأ', change: 'تغيير شيء', approve: 'موافق',\n    making: 'تمام، جارٍ تجهيز الفيديو الآن. سأرسله إليك هنا فور انتهائه.', busy: 'الفيديو قيد التجهيز الآن، وسأرسله إليك هنا فور انتهائه.',\n    video_ready: 'الفيديو جاهز. شاهده وأخبرني برأيك.', delivered: 'تم، شكرًا لك. أرسل الصور متى أردت فيديو جديدًا.',\n    error: 'حدث خلل بسيط ونعمل على إصلاحه الآن. سأعود إليك فور انتهائه.',\n    blocked: 'هذا البوت غير متاح لحسابك حاليًا. تواصل معنا ليتم تفعيله لك.',\n  },\n  en: {\n    card: 'Here are the images. Shall I make the video?', make_it: 'Make it', change: 'Change something', approve: 'Approve',\n    making: 'Great, I am making the video now. I will send it here when it is ready.', busy: 'The video is being made now. I will send it here when it is ready.',\n    video_ready: 'Your video is ready. Have a look and tell me what you think.', delivered: 'Done, thank you. Send photos any time you want a new one.',\n    error: 'We hit a small problem and are fixing it now. I will get back to you soon.',\n    blocked: 'This bot is not available for your account yet. Please get in touch with us to have it switched on.',\n  },\n};\nconst say = (language, key) => (STRINGS[language] || STRINGS['ar-iq'])[key];\nconst f = $('Facts').first().json;\nconst w = $('Who').first().json;\nconst d = $('Dedupe').first().json;\n// first: this run took the key. A Dedupe that itself failed counts as first: an alert twice is better than none.\nconst first = Boolean(d.key) || Boolean(d.error);\nconst esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst admin = [`⚠️ خلل في: ${f.workflow}`, ...(f.node ? [`الخطوة: ${f.node}`] : []), `الخطأ: ${f.message}`, ...(f.execution_id ? [`التنفيذ: ${f.execution_id}`] : [])].join('\\n');\nreturn [{ json: { first, admin_html: esc(admin), tell_shop: Boolean(first && w.external_id && w.channel === 'telegram'), shop_chat: w.external_id ?? null, shop_html: esc(say(w.language, 'error')) } }];\n"
+      }
+    },
+    {
+      "id": "97cd323a-5190-7643-2181-46d1f4ee5782",
+      "name": "First?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1560,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "fa2e1f20-0cdd-03f0-e41a-3e501ae79670",
+              "leftValue": "={{ !!($json.first) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "338f23cd-a398-35c5-2e3f-62ceb7aab325",
+      "name": "Tell Hassan",
+      "webhookId": "ac1561ce-ee2a-5ecf-1d7f-9e85d0dd23c9",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        1820,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "<TELEGRAM_CHAT_ID>",
+        "text": "={{ $json.admin_html }}",
+        "replyMarkup": "none",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "kqoo87TPe8djSleH",
+          "name": "RS Telegram"
+        }
+      }
+    },
+    {
+      "id": "205bc11d-2b73-7576-0f3c-4eaf125cf85e",
+      "name": "Tell Shop?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2080,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "8f4b3d20-1901-2381-8c7e-1a92ab47e59a",
+              "leftValue": "={{ !!($('Plan').first().json.tell_shop) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "46c47adc-43cd-2f77-d578-7d589d31b7c6",
+      "name": "Tell Shop",
+      "webhookId": "c5ebb509-023f-0cf7-ddcb-fbb78aa14919",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "onError": "continueRegularOutput",
+      "position": [
+        2340,
+        0
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $('Plan').first().json.shop_chat }}",
+        "text": "={{ $('Plan').first().json.shop_html }}",
+        "replyMarkup": "none",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "credentials": {
+        "telegramApi": {
+          "id": "kqoo87TPe8djSleH",
+          "name": "RS Telegram"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Error In": {
+      "main": [
+        [
+          {
+            "node": "Facts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facts": {
+      "main": [
+        [
+          {
+            "node": "Who",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Who": {
+      "main": [
+        [
+          {
+            "node": "Log Error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Error": {
+      "main": [
+        [
+          {
+            "node": "Dedupe",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Dedupe": {
+      "main": [
+        [
+          {
+            "node": "Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Plan": {
+      "main": [
+        [
+          {
+            "node": "First?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "First?": {
+      "main": [
+        [
+          {
+            "node": "Tell Hassan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tell Hassan": {
+      "main": [
+        [
+          {
+            "node": "Tell Shop?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tell Shop?": {
+      "main": [
+        [
+          {
+            "node": "Tell Shop",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "availableInMCP": true
+  }
+}
